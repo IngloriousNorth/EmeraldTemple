@@ -73,6 +73,35 @@ const RamosaProtocol = {
         return this.client;
     },
 
+    async syncWire(wire) {
+        if (!wire?.ramosa || typeof wire.ramosa.send !== 'function') return;
+
+        // Read local records from RamosaBase / IndexedDB and send to the newly connected peer
+        const store = MVC?.Base?.Ramosa || RamosaBase;
+        if (!store) return;
+
+        try {
+            let records = [];
+            if (typeof store.getAll === 'function') {
+                records = await store.getAll();
+            } else if (typeof store.values === 'function') {
+                records = await store.values();
+            } else if (store.db && typeof store.db.getAll === 'function') {
+                records = await store.db.getAll();
+            }
+
+            if (Array.isArray(records)) {
+                records.forEach((record) => {
+                    if (record && record.Sphere) {
+                        wire.ramosa.send(record);
+                    }
+                });
+            }
+        } catch (err) {
+            console.warn("[RAMOSA PROTOCOL] Failed to sync local records on wire connect:", err);
+        }
+    },
+
     bindPEX(cb) {
         const swarm = this.PEX || window.client.torrents[0];
         if (!swarm) {
@@ -84,8 +113,10 @@ const RamosaProtocol = {
         swarm._pexWired = true;
         this.PEX = swarm;
 
-        //TODO: duplicate wire
         const handleWire = (wire, addr) => {
+            if (wire._ramosaBound) return;
+            wire._ramosaBound = true;
+
             console.info(`[PEX IP GRAPH] Connected to peer at ${addr || 'unknown'}.`);
             console.info(`[RAMOSA LISTENING] Listening for wire.ramosa messages at ${new Date().toISOString()}`);
 
@@ -93,15 +124,24 @@ const RamosaProtocol = {
             wire.use(this.RamosaWireExtension);
             console.info("[RAMOSA PROTOCOL SUCCESS] wire.ramosa protocol extension active.");
 
-            // Inside your torrent.on('wire', (wire, addr) => { ... }) handler:
+            // Proactively send stored Sphere records once the BEP 10 handshake finishes
+            wire.once('extended', (extName) => {
+                if (extName === 'handshake') {
+                    this.syncWire(wire);
+                }
+            });
 
-            console.info(`[RAMOSA LISTENING] Listening for wire.ramosa messages at ${new Date().toISOString()}`);
+            // Fallback in case the extended handshake already completed before listener attachment
+            setTimeout(() => {
+                if (wire.peerExtendedMapping && wire.peerExtendedMapping.ramosa !== undefined) {
+                    this.syncWire(wire);
+                }
+            }, 300);
 
             wire.on('extended', (extName, buf) => {
                 if (extName === 'ramosa') {
                     console.info(`[RAMOSA PROTOCOL] Message received on wire.ramosa at ${new Date().toISOString()}`);
                     try {
-                        // Browser-native buffer-to-string conversion using TextDecoder
                         let rawStr = '';
                         if (buf instanceof Uint8Array || buf instanceof ArrayBuffer) {
                             rawStr = new TextDecoder().decode(buf);
@@ -110,7 +150,6 @@ const RamosaProtocol = {
                         } else if (typeof buf === 'string') {
                             rawStr = buf;
                         } else {
-                            // Fallback for array-like objects or uint arrays
                             rawStr = new TextDecoder().decode(new Uint8Array(Object.values(buf)));
                         }
 
@@ -128,10 +167,7 @@ const RamosaProtocol = {
                         const torrent = decoded.Sphere.Doc;
 
                         MVC.Base.Ramosa.put(torrent.RAy, decoded);
-                        //setTimeout(MVC.Control.Table.unfold("#table"), 222);
                         console.info("[RAMOSA BASE] Successfully persisted peer Sphere into IndexedDB:", torrent.RAy);
-
-                        console.info("[TABLE CONTROLLER] Table unfolded and hydrated with peer Sphere.");
                     } catch (err) {
                         console.warn("[RAMOSA PROTOCOL] Failed to parse incoming extended message:", err);
                     }
@@ -144,9 +180,11 @@ const RamosaProtocol = {
         };
 
         swarm.on('wire', handleWire);
-        /*if (swarm.wires && Array.isArray(swarm.wires)) {
+
+        // Attach to any wires that connected before bindPEX ran
+        if (swarm.wires && Array.isArray(swarm.wires)) {
             swarm.wires.forEach(wire => handleWire(wire));
-        }*/
+        }
 
         if (typeof cb === 'function') {
             cb();
