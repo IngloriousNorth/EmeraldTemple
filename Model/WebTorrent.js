@@ -125,11 +125,11 @@ const RamosaProtocol = {
                         const decoded = JSON.parse(cleanJsonStr);
 
                         console.log(decoded);
-                        const torrents = decoded.Sphere.Doc;
+                        const torrent = decoded.Sphere.Doc;
 
-                        window.MVC.Base.Ramosa.put(infoHash, decoded);
+                        MVC.Base.Ramosa.put(torrent.RAy, decoded);
                         //setTimeout(MVC.Control.Table.unfold("#table"), 222);
-                        console.info("[RAMOSA BASE] Successfully persisted peer Sphere into IndexedDB:", infoHash);
+                        console.info("[RAMOSA BASE] Successfully persisted peer Sphere into IndexedDB:", torrent.RAy);
 
                         console.info("[TABLE CONTROLLER] Table unfolded and hydrated with peer Sphere.");
                     } catch (err) {

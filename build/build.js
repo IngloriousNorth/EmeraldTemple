@@ -11,8 +11,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // University-grade static cryptographic constants for 100% deterministic builds
-const STATIC_KEY_HEX = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'; // 32 bytes (256-bit)
-const STATIC_IV_HEX  = 'fedcba9876543210fedcba98'; // 12 bytes (96-bit for AES-GCM)
+const STATIC_KEY_HEX = '0223456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'; // 32 bytes (256-bit)
+const STATIC_IV_HEX  = 'fedcda9876543210fedcba98'; // 12 bytes (96-bit for AES-GCM)
 
 async function runBuild() {
     console.info('[BUILD] Initializing static AES-GCM deterministic esbuild compilation & packaging...');

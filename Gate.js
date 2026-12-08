@@ -6,7 +6,7 @@ import { bytesToHex } from '@noble/hashes/utils';
 // Your hard-coded zero-trust token built into the software
 //"i.e., 'Harvard_#7#@!";
 
-const INSTITUTIONAL_PRIVATE_TOKEN = "Public_Domain_Safe_Harbor";
+const INSTITUTIONAL_PRIVATE_TOKEN = "Open_Academic_Safe_Harbor";
 
 const Gate = {
     initialized: false,

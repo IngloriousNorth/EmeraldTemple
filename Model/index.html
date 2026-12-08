@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Reveal.js Presentation</title>
+    
+    <!-- Reveal.js CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <!-- Choose a theme: black, white, league, beige, sky, night, serif, simple, solarized -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1 -->
+            <section id="slide-1">
+                <h2>Welcome</h2>
+                <p>This is a linear reveal.js slide deck.</p>
+                <p class="fragment">Use your arrow keys to navigate forward.</p>
+            </section>
+
+            <!-- Slide 2 -->
+            <section id="slide-2">
+                <h2>Slide Two</h2>
+                <p>Just keep incrementing the IDs to add more slides in a linear order.</p>
+            </section>
+
+            <!-- Slide 3 -->
+            <section id="slide-3">
+                <h2>The End</h2>
+                <p>Thanks for watching!</p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js JS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,              // Adds URL hashes for each slide (e.g., #/slide-2)
+            navigationMode: 'linear', // Forces a strictly linear left-to-right/down flow
+            transition: 'slide'      // Options: none, fade, slide, convex, concave, zoom
+        });
+    </script>
+</body>
+</html>

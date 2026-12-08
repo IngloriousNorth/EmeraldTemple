@@ -43,7 +43,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
         client.add(magnetURI, {
             name: 'EmeraldTemple Academic Enclave',
             dht: false,
-            announce : ["wss://tracker.openwebtorrent.com", "wss://tracker.webtorrent.dev"],
+            announce : [],
             pex: true,
             lsd : true
         }, (torrent) => {

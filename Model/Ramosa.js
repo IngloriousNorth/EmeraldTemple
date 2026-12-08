@@ -1,7 +1,6 @@
-/**
- * Ramosa Protocol Base (IndexedDB Storage & GraphDB Identifier Manager)
- * Enforces strict transport-layer-neutral Open Protocol architecture with unique constraints.
- */
+// ==========================================
+// src/Base/Ramosa.js - IndexedDB Storage & GraphDB Identifier Manager
+// ==========================================
 
 const RamosaBase = {
     dbName: 'RamosaProtocol',
@@ -13,11 +12,13 @@ const RamosaBase = {
     isLoaded: false,
 
     init() {
-        if (this.db) return Promise.resolve(this.db);
+        if (this.db && this.db.objectStoreNames.contains(this.storeName)) {
+            return Promise.resolve(this.db);
+        }
         if (this.initPromise) return this.initPromise;
 
         this.initPromise = new Promise((resolve, reject) => {
-            const request = indexedDB.open(this.dbName, 1);
+            const request = indexedDB.open(this.dbName);
 
             request.onerror = (event) => {
                 console.error("[RAMOSA BASE ERROR] IndexedDB error:", event.target.error);
@@ -26,7 +27,34 @@ const RamosaBase = {
             };
 
             request.onsuccess = (event) => {
-                this.db = event.target.result;
+                const db = event.target.result;
+                
+                // If the store doesn't exist yet, upgrade the database instance cleanly
+                if (!db.objectStoreNames.contains(this.storeName)) {
+                    db.close();
+                    const upgradeReq = indexedDB.open(this.dbName, db.version + 1);
+                    upgradeReq.onupgradeneeded = (e) => {
+                        const upgradedDb = e.target.result;
+                        if (!upgradedDb.objectStoreNames.contains(this.storeName)) {
+                            upgradedDb.createObjectStore(this.storeName, { keyPath: 'index' });
+                            console.info(`[RAMOSA BASE] Created missing object store "${this.storeName}" with keyPath "index"`);
+                        }
+                    };
+                    upgradeReq.onsuccess = (e) => {
+                        this.db = e.target.result;
+                        this.initPromise = null;
+                        console.info("[RAMOSA BASE] IndexedDB storage initialized successfully.");
+                        resolve(this.db);
+                    };
+                    upgradeReq.onerror = (err) => {
+                        this.initPromise = null;
+                        reject(err.target.error);
+                    };
+                    return;
+                }
+
+                this.db = db;
+                this.initPromise = null;
                 console.info("[RAMOSA BASE] IndexedDB storage initialized successfully.");
                 resolve(this.db);
             };
@@ -44,7 +72,8 @@ const RamosaBase = {
     },
 
     async ensureDB() {
-        if (!this.db) {
+        if (!this.db || !this.db.objectStoreNames.contains(this.storeName)) {
+            this.db = null;
             return await this.init();
         }
         return this.db;
@@ -55,6 +84,7 @@ const RamosaBase = {
         if (RAy) {
             const found = records.find(r => 
                 r.index === RAy ||
+                r.RAy === RAy ||
                 r.Doc?.RAy === RAy ||
                 (Array.isArray(r.Sphere?.Doc) && r.Sphere.Doc.some(d => d.RAy === RAy)) ||
                 (r.Sphere?.edition?.torrents && r.Sphere.edition.torrents.some(t => t.infoHash === RAy))
@@ -76,9 +106,7 @@ const RamosaBase = {
         if (this.isLoaded) return this.Base;
 
         try {
-            if (!this.db) {
-                this.db = await this.init();
-            }
+            await this.ensureDB();
             return await this._executeLoadAll();
         } catch (err) {
             console.error("[RAMOSA BASE ERROR] loadAll failed:", err);
@@ -92,8 +120,8 @@ const RamosaBase = {
                 return resolve(this.Base);
             }
 
-            if (!this.db) {
-                return reject(new Error("IndexedDB instance (this.db) is null during transaction."));
+            if (!this.db || !this.db.objectStoreNames.contains(this.storeName)) {
+                return reject(new Error("IndexedDB instance or 'records' object store is missing during transaction."));
             }
 
             const transaction = this.db.transaction([this.storeName], "readonly");
@@ -115,21 +143,19 @@ const RamosaBase = {
         });
     },
 
-    /**
-     * Puts a record into IndexedDB and anchors it to memory state.
-     * Enforces strict uniqueness constraints on:
-     * 1. source_name (Sphere.source.name)
-     * 2. edition_apa (Sphere.edition.APA)
-     * 3. torrent_infoHash / RAy (index / Doc.RAy)
-     */
     async put(RAy, rayPayload) {
         try {
-            // Ensure memory store is fully hydrated before checking constraints
             if (!this.isLoaded) {
                 await this.loadAll();
             }
 
             const db = await this.ensureDB();
+            
+            if (!db.objectStoreNames.contains(this.storeName)) {
+                console.error("[RAMOSA BASE ERROR] Store 'records' missing. Cannot put record.");
+                return;
+            }
+
             const transaction = db.transaction([this.storeName], "readwrite");
             const store = transaction.objectStore(this.storeName);
             
@@ -150,12 +176,10 @@ const RamosaBase = {
                 }
             }
 
-            // Extract unique identifiers from incoming payload for strict enforcement
             const incomingSourceName = record.Sphere?.source?.name?.trim().toLowerCase();
             const incomingApa = record.Sphere?.edition?.APA?.trim();
             const incomingRay = RAy;
 
-            // Check against existing records in memory for duplicates across all three constraints
             const duplicateRecord = this.Base.find(r => {
                 const existingSourceName = r.Sphere?.source?.name?.trim().toLowerCase();
                 const existingApa = r.Sphere?.edition?.APA?.trim();
@@ -176,17 +200,14 @@ const RamosaBase = {
             const request = store.put(record);
 
             request.onsuccess = () => {
-                console.info(`[RAMOSA BASE] Successfully stored new unique record with index/RAy: ${RAy}`);
-                this.Base.push(record);
-                
-                if (window.MVC?.Control?.Table) {
-                    if (typeof window.MVC.Control.Table.refresh === 'function') {
-                        window.MVC.Control.Table.refresh();
-                    }
-                    if (typeof window.MVC.Control.Table.unfold === 'function') {
-                        window.MVC.Control.Table.unfold("#table");
-                    }
+                console.info(`[RAMOSA BASE] Successfully stored record with index: ${RAy}`);
+                const existingIdx = this.Base.findIndex(r => r.index === RAy);
+                if (existingIdx >= 0) {
+                    this.Base[existingIdx] = record;
+                } else {
+                    this.Base.push(record);
                 }
+                    
             };
 
             request.onerror = (event) => {
@@ -195,6 +216,7 @@ const RamosaBase = {
         } catch (err) {
             console.error("[RAMOSA BASE ERROR] Cannot put record due to database state:", err);
             this.db = null;
+            this.initPromise = null;
         }
     }
 };

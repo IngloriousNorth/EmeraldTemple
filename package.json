@@ -6,7 +6,7 @@
   "type": "module",
   "devDependencies": {
     "@huggingface/transformers": "^4.3.2",
-    "@noble/hashes": "1.7",
+    "@noble/hashes": "1.6",
     "async": "^3.2.6",
     "babelify": "^10.0.0",
     "browserify": "^17.0.1",
@@ -42,6 +42,7 @@
     ]
   },
   "dependencies": {
+    "build": "^0.1.4",
     "datatables.net-rowgroup-bs5": "^2.1.1"
   }
 }
