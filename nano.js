@@ -78,6 +78,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
                 pex: true
               },
               (seededTorrent) => {
+                console.log("[SEED]:", seededTorrent.infoHash)
                 client.removeListener("error", onError);
                 if (!seededTorrent?.torrentFile) {
                   reject(new Error("WebTorrent did not generate torrent.torrentFile."));
@@ -94,10 +95,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
             return { torrentBuffer, torrent: existing };
           }
 
-          const addedTorrent = await new Promise((resolve, reject) => {
-            const onError = (err) => reject(err);
-            client.once("error", onError);
-
+       
             client.add(
               torrentBuffer,
               {
@@ -108,6 +106,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
                 pex: true
               },
               (torrent) => {
+                console.log(torrent.infoHash);
                 client.removeListener("error", onError);
                 resolve(torrent);
                 torrent.on('wire', (wire, addr) => {
@@ -118,7 +117,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
                 });
               }
             );
-          });
+          
 
           return { torrentBuffer, torrent: addedTorrent };
         }
