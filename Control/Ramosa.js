@@ -270,13 +270,13 @@ const RamosaControl = {
         }
         const fileBytes = new Uint8Array(arrayBuffer.slice(0));
 
-        const parsedResult = await this.parseMetadata(pdfFile, userClasses, webSeedUrl);
+        //const parsedResult = await this.parseMetadata(pdfFile, userClasses, webSeedUrl);
         let rayPayload = this.parseSpheres(
-            parsedResult.apaString, 
+            "Dummy Title", 
             userClasses, 
-            parsedResult.metadata.source_date, 
-            parsedResult.metadata.edition_date,
-            parsedResult.metadata.title
+            "1000", //parsedResult.metadata.source_date, 
+            "2000", //parsedResult.metadata.edition_date,
+            "title" //parsedResult.metadata.title
         );
         
         const cover_img = await this.extractCompressedCoverArt(pdfFile);
