@@ -143,7 +143,7 @@ const RamosaBase = {
         });
     },
 
-    async put(RAy, rayPayload) {
+    async insert(RAy, rayPayload) {
         try {
             if (!this.isLoaded) {
                 await this.loadAll();

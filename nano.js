@@ -40,12 +40,97 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
         // 3. Anchor swarm via magnet URI using the verified deterministic RIPEMD-160 infoHash
         const magnetURI = `magnet:?xt=urn:btih:${computedHashHex}&dn=Gate.bundle.enc`;
 
-        client.add(magnetURI, {
+        const externalLANFileURL = "https://raw.githubusercontent.com/IngloriousNorth/EmeraldTemple/refs/heads/main/src/Gate.bundle.enc"
+
+        const response = await fetch(externalLANFileURL)
+
+        const buffer = response.arrayBuffer();
+        const bufferBytes = new Uint8Array(buffer);
+
+        async function fetchAndCreate(externalLANFileURL, fileName = "Gate.bundle.enc", client = window.client || window.webtorrentClient) {
+          if (!client) {
+            throw new Error("WebTorrent client not found on window.client or window.webtorrentClient.");
+          }
+          if (!externalLANFileURL) {
+            throw new Error("externalLANURL is required.");
+          }
+
+          // 1. Fetch file from external LAN URL into a buffer
+          const res = await fetch(externalLANFileURL);
+          if (!res.ok) {
+            throw new Error(`Failed to fetch LAN file (${res.status} ${res.statusText}) from ${externalLANFileURL}`);
+          }
+          const buffer = new Uint8Array(await res.arrayBuffer());
+
+          // 2. Create .torrent buffer (torrent.torrentFile) from the buffer
+          const torrentBuffer = await new Promise((resolve, reject) => {
+            const onError = (err) => reject(err);
+            client.once("error", onError);
+
+            client.seed(
+              buffer,
+              {
+                name: fileName,
+                urlList: [externalLANFileURL],
+                dht: false,
+                tracker: false,
+                announce : [],
+                pex: true
+              },
+              (seededTorrent) => {
+                client.removeListener("error", onError);
+                if (!seededTorrent?.torrentFile) {
+                  reject(new Error("WebTorrent did not generate torrent.torrentFile."));
+                  return;
+                }
+                resolve(new Uint8Array(seededTorrent.torrentFile));
+              }
+            );
+          });
+
+          // 3. Add the .torrent buffer with the LAN webseed and PEX enabled
+          const existing = client.get(torrentBuffer);
+          if (existing) {
+            return { torrentBuffer, torrent: existing };
+          }
+
+          const addedTorrent = await new Promise((resolve, reject) => {
+            const onError = (err) => reject(err);
+            client.once("error", onError);
+
+            client.add(
+              torrentBuffer,
+              {
+                urlList: [externalLANFileURL],
+                dht: false,
+                tracker: false,
+                announce : [],
+                pex: true
+              },
+              (torrent) => {
+                client.removeListener("error", onError);
+                resolve(torrent);
+                torrent.on('wire', (wire, addr) => {
+                    console.info(`[IP GRAPH PEX] Connected to peer via ${wire.type} at address: ${addr}`);
+                    wire.on('close', () => {
+                        console.info(`[IP GRAPH PEX] Peer disconnected: ${addr}`);
+                    });
+                });
+              }
+            );
+          });
+
+          return { torrentBuffer, torrent: addedTorrent };
+        }
+
+        fetchAndCreate(externalLANFileURL);
+
+        /*client.add("a81cde6892c91adf0d1afc693b11dcc80973d6b3", {
             name: 'EmeraldTemple Academic Enclave',
-            dht: false,
+            dht: true,
             announce : [],
             pex: true,
-            lsd : true
+            urlList : [externalLANFileURL]
         }, (torrent) => {
             torrent.ripemd160IntegrityHash = computedHashHex;
             console.info(`[nano.js KERNEL] Swarm anchored via magnet: ${torrent.infoHash}`);
@@ -56,7 +141,7 @@ console.info("[nano.js KERNEL] Initialized sovereign PEX seed & decryption engin
                     console.info(`[IP GRAPH PEX] Peer disconnected: ${addr}`);
                 });
             });
-        });
+        });*/
 
         // 4. Decrypt via browser-native SubtleCrypto
         const encryptedData = new Uint8Array(rawCiphertext.length + authTag.length);
