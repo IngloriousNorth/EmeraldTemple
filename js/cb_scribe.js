@@ -45,34 +45,17 @@ export default {
 	    	query += sentinel;
 	    }*/
 
-	    query += `MATCH (n {uuid : $uuid})--(c:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)->[:TAGS]->(n2:Source)
-	    WHERE (n2:Source OR n2:Author OR n2:Class OR n2:Publisher) 
-	          AND s <> n2 
-	          AND c <> n2
-	          
-	        // Bounded schema-aware check: ensures n connects to a valid, non-deleted torrent 
-	        // without triggering a global graph explosion.
+	    query += `MATCH (n {uuid : $uuid})--(c:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)-[:TAGS]->(n2:Source)
+	    	  -[]->(:Edition)-[]->(t:Torrent) WHERE t.deleted = false
+	          AND n <> n2 
+	          AND c <> c2
 	        
-		    AND (
-		        (n2:Source AND (n2)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-		        OR 
-		        (n2:Class AND (n2)-[:TAGS]->(:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-		        OR 
-		        (n2:Author AND (n2)-[:AUTHOR]->(:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-		        OR 
-		        (n2:Publisher AND (n2)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent{deleted : false}))
-		    )
-	        
-	        WITH n2, count(DISTINCT h2) AS glyphCount
-	        ORDER BY glyphCount DESC 
-	        LIMIT 256 
-	        
-	        RETURN n2
+	        RETURN n2 LIMIT 256
 	    `;
 		
 
 		const session = driver.session();
-		session.run(query, { notion : propositional_content })
+		session.run(query, { uuid : uuid })
         .then(data => {
         	console.log(data.records[0])
             session.close();
