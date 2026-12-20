@@ -274,112 +274,172 @@ function advAutocomplete(){
     }
 }
 
-function uploadAutocomplete(){
+function uploadAutocomplete() {
+    var $modal = $("#uploadModal");
+    var appendTarget = $modal.length ? "#uploadModal" : "body";
+
     // --- EDITION PUBLISHER (Dark Violet) ---
     $("#edition_publisher").css("color", "darkviolet");
-    let edPubAuto = $("#edition_publisher").autocomplete({
+    var edPubAuto = $("#edition_publisher").autocomplete({
         scroll: true,
-        source: function( request, response ) {
+        appendTo: appendTarget,
+        source: function (request, response) {
             $.ajax({
                 data: { term: request.term },
-                url: '/search?field=search_publishers',
+                url: "/search?field=search_publishers",
                 type: "get",
-                success: function(data) {
-                    response($.map(data, function(item) {
+                success: function (data) {
+                    response($.map(data, function (item) {
                         return { label: toTitleCase(decodeEntities(decodeEntities(item.label))), value: item.value };
                     }));
                 }
             });
         },
-        select : function(event, ui){
+        select: function (_event, ui) {
             $(".mobile_menu").hide();
             $("#edition_publisher").val(ui.item.label).css("color", "darkviolet");
+            uploadModel.edition.edition_publisher = ui.item.label;
             return false;
         }
     }).autocomplete("instance");
     if (edPubAuto) {
-        edPubAuto._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: darkviolet !important; font-weight: bold;">${item.label}</div>`).appendTo(ul);
+        edPubAuto._renderItem = function (ul, item) {
+            return $("<li>").append('<div class="ui-menu-item-wrapper" style="color: darkviolet !important; font-weight: bold;">' + item.label + "</div>").appendTo(ul);
+        };
     }
 
-    // --- UPLOAD SOURCES (Black) ---
-    $(".search_upload_sources_input").css("color", "#000");
-    let upSrcAuto = $(".search_upload_sources_input").autocomplete({
+    // --- UPLOAD PUBLISHERS (Dark Violet) ---
+    $("#publisher, .search_upload_publishers_input").css("color", "darkviolet");
+    var upPubAuto = $("#publisher, .search_upload_publishers_input").autocomplete({
         scroll: true,
-        source: function( request, response ) {
+        appendTo: appendTarget,
+        source: function (request, response) {
             $.ajax({
                 data: { term: request.term },
-                url: '/search?field=search_sources',
+                url: "/search?field=search_publishers",
                 type: "get",
-                success: function(data) {
-                    response($.map(data, function(item) {
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: toTitleCase(decodeEntities(decodeEntities(item.label))), value: item.value };
+                    }));
+                }
+            });
+        },
+        select: function (_event, ui) {
+            $(".mobile_menu").hide();
+            $("#publisher, .search_upload_publishers_input").val(ui.item.label).css("color", "darkviolet").trigger("change");
+            window.uploadModel = window.uploadModel || {};
+            uploadModel.edition = uploadModel.edition || {};
+            uploadModel.edition.edition_publisher = ui.item.label;
+            uploadModel.publisher = ui.item.label;
+            return false;
+        }
+    }).autocomplete("instance");
+    if (upPubAuto) {
+        upPubAuto._renderItem = function (ul, item) {
+            return $("<li>").append('<div class="ui-menu-item-wrapper" style="color: darkviolet !important; font-weight: bold;">' + item.label + "</div>").appendTo(ul);
+        };
+    }
+
+    // --- UPLOAD SOURCES (Black) -> opens modal with editions for selected UUID ---
+    $(".search_upload_sources_input").css("color", "#000");
+    var upSrcAuto = $(".search_upload_sources_input").autocomplete({
+        scroll: true,
+        appendTo: appendTarget,
+        source: function (request, response) {
+            $.ajax({
+                data: { term: request.term },
+                url: "/search?field=search_sources",
+                type: "get",
+                success: function (data) {
+                    response($.map(data, function (item) {
                         return { label: decodeEntities(decodeEntities(item.label)), value: item.value };
                     }));
                 }
             });
         },
-        select : function(event, ui){
+        select: function (_event, ui) {
             $(".mobile_menu").hide();
-            $(".search_upload_sources_input").css("color", "#000");
-            TEMPEST.route("#upload?uuid=" + ui.item.value);             
+            $(".search_upload_sources_input").val(ui.item.label).css("color", "#000");
+            uploadModel.title = ui.item.label;
+            if (ui.item && ui.item.value) {
+                if (typeof openSourceUploadModal === "function") {
+                    setTimeout(function () {
+                        openSourceUploadModal(ui.item.value);
+                    }, 0);
+                } else {
+                    TEMPEST.route("#upload?uuid=" + ui.item.value);
+                }
+            }
+            return false;
         }
     }).autocomplete("instance");
     if (upSrcAuto) {
-        upSrcAuto._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: #000 !important;">${item.label}</div>`).appendTo(ul);
+        upSrcAuto._renderItem = function (ul, item) {
+            return $("<li>").append('<div class="ui-menu-item-wrapper" style="color: #000 !important;">' + item.label + "</div>").appendTo(ul);
+        };
     }
 
     // --- UPLOAD AUTHORS (Goldenrod) ---
     $(".search_upload_authors_input").css("color", "goldenrod");
-    let upAuthAuto = $(".search_upload_authors_input").autocomplete({
+    var upAuthAuto = $(".search_upload_authors_input").autocomplete({
         scroll: true,
-        source: function( request, response ) {
+        appendTo: appendTarget,
+        source: function (request, response) {
             $.ajax({
                 data: { term: request.term.split(",")[0] },
-                url: '/search?field=search_authors&upload=true',
+                url: "/search?field=search_authors&upload=true",
                 type: "get",
-                success: function(data) {
-                    response($.map(data, function(item) {
+                success: function (data) {
+                    response($.map(data, function (item) {
                         return { label: decodeEntities(decodeEntities(item.label)), value: item.value };
                     }));
                 }
             });
         },
-        select : function(event, ui){
+        select: function (_event, ui) {
             $(".mobile_menu").hide();
             $(".search_upload_authors_input").val("").css("color", "goldenrod");
-            addAuthor({uuid : ui.item.value, name : ui.item.label});
-            return false;             
+            addAuthor({ uuid: ui.item.value, name: ui.item.label });
+            return false;
         }
     }).autocomplete("instance");
     if (upAuthAuto) {
-        upAuthAuto._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: goldenrod !important;">${item.label}</div>`).appendTo(ul);
+        upAuthAuto._renderItem = function (ul, item) {
+            return $("<li>").append('<div class="ui-menu-item-wrapper" style="color: goldenrod !important;">' + item.label + "</div>").appendTo(ul);
+        };
     }
 
     // --- UPLOAD CLASSES (Cyan) ---
     $(".search_upload_classes_input").css("color", "cyan");
-    let upClassAuto = $(".search_upload_classes_input").autocomplete({
+    var upClassAuto = $(".search_upload_classes_input").autocomplete({
         scroll: true,
-        source: function( request, response ) {
+        appendTo: appendTarget,
+        source: function (request, response) {
             $.ajax({
                 data: { term: getCommaSplice(".search_upload_classes_input", request.term) },
-                url: '/search?field=search_classes',
+                url: "/search?field=search_classes",
                 type: "get",
-                success: function(data) {
-                    response($.map(data, function(item) {
+                success: function (data) {
+                    response($.map(data, function (item) {
                         return { label: decodeEntities(decodeEntities(item.label)), value: item.value };
                     }));
                 }
             });
         },
-        select : function(event, ui){
+        select: function (_event, ui) {
             $(".mobile_menu").hide();
-            var arr = $(".search_upload_classes_input").val().split(",");
-            arr[j] = ui.item.label;
-            var value = arr.toString();
-            $(".search_upload_classes_input").val(value).css("color", "cyan");
-            return false;          
+            var raw = $(".search_upload_classes_input").val() || "";
+            var parts = raw.split(",");
+            parts[parts.length - 1] = (parts.length > 1 ? " " : "") + ui.item.label;
+            var value = parts.join(",");
+            $(".search_upload_classes_input").val(value).css("color", "cyan").trigger("change");
+            return false;
         }
     }).autocomplete("instance");
     if (upClassAuto) {
-        upClassAuto._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: cyan !important;">${item.label}</div>`).appendTo(ul);
+        upClassAuto._renderItem = function (ul, item) {
+            return $("<li>").append('<div class="ui-menu-item-wrapper" style="color: cyan !important;">' + item.label + "</div>").appendTo(ul);
+        };
     }
 }

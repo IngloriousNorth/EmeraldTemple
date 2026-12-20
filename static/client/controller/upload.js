@@ -1,753 +1,973 @@
 var upload;
 var initialized;
+var caller;
+var uploadModalControllerBound = false;
+var uploadBodyDragDepth = 0;
+var authorCount = 0;
 
-function initializeUpload(){
+function getTorrentModelArrays() {
+	var tm = (typeof torrentModel !== "undefined" && torrentModel) ? torrentModel : {};
+	return {
+		types: tm.types || (typeof types !== "undefined" ? types : []),
+		media: tm.media || (typeof media !== "undefined" ? media : []),
+		formats: tm.formats || (typeof formats !== "undefined" ? formats : []),
+		music_resolutions: tm.music_resolutions || (typeof music_resolutions !== "undefined" ? music_resolutions : []),
+		video_resolutions: tm.video_resolutions || (typeof video_resolutions !== "undefined" ? video_resolutions : []),
+		pdf_resolutions: tm.pdf_resolutions || (typeof pdf_resolutions !== "undefined" ? pdf_resolutions : [])
+	};
+}
+
+function safeDestroyAutocomplete($el) {
+	$el.each(function () {
+		var $input = $(this);
+		if ($input.data("ui-autocomplete")) {
+			try {
+				$input.autocomplete("destroy");
+			} catch (_) {}
+		}
+	});
+}
+
+function ensureUploadModal() {
+	var modal = document.getElementById("uploadModal");
+	if (modal) return modal;
+
+	if (!document.getElementById("uploadModalStyles")) {
+		var style = document.createElement("style");
+		style.id = "uploadModalStyles";
+		style.textContent = `
+			#uploadModal.upload-modal-backdrop {
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			background: rgba(15, 23, 42, 0.65);
+			backdrop-filter: blur(3px);
+			overflow: hidden;
+		}
+		#uploadModal.upload-modal-backdrop.is-open {
+			display: flex;
+		}
+		#uploadModal .upload-modal-dialog {
+			flex: 0 0 auto;
+			width: min(860px, 100%);
+			max-height: 90vh;
+			overflow-y: auto;
+			overflow-x: hidden;
+			background: #fff;
+			color: #111827;
+			border-radius: 12px;
+			box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+			padding: 24px;
+			position: relative;
+			transform: translateZ(0);
+		}
+		.ui-autocomplete,
+		.ui-autocomplete.ui-front {
+			position: fixed !important;
+			z-index: 10050 !important;
+			max-height: 260px;
+			overflow-y: auto;
+		}
+			#uploadModal .upload-modal-header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				margin-bottom: 16px;
+			}
+			#uploadModal .upload-modal-close {
+				border: 0;
+				background: #f3f4f6;
+				color: #111827;
+				width: 36px;
+				height: 36px;
+				border-radius: 8px;
+				font-size: 20px;
+				cursor: pointer;
+			}
+			#uploadModal #uploadForm {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+			#uploadModal #uploadForm input[type="text"],
+			#uploadModal #uploadForm input[type="url"],
+			#uploadModal #uploadForm select {
+				padding: 8px 10px;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				font-size: 14px;
+			}
+			#uploadModal .author-row {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			#uploadModal .author-row input {
+				flex: 1;
+			}
+			#uploadModal #authors_area {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+			#uploadModal .author_entry {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			#uploadModal .ui-autocomplete,
+			.ui-autocomplete.ui-front {
+				z-index: 10050 !important;
+				max-height: 260px;
+				overflow-y: auto;
+			}
+		`;
+		document.head.appendChild(style);
+	}
+
+	modal = document.createElement("div");
+	modal.id = "uploadModal";
+	modal.className = "upload-modal-backdrop";
+	modal.setAttribute("role", "dialog");
+	modal.setAttribute("aria-modal", "true");
+	modal.setAttribute("aria-hidden", "true");
+
+	modal.innerHTML = `
+		<div class="upload-modal-dialog">
+			<div class="upload-modal-header">
+				<div id="uploadHeading"><a href="#upload">Upload</a></div>
+				<button type="button" id="closeUploadModalBtn" class="upload-modal-close" aria-label="Close">&times;</button>
+			</div>
+			<div id="errorsDiv"></div>
+			<div id="newUploadHeader"><a></a></div>
+			<form id="uploadForm">
+				<input type="text" id="uuid" placeholder="Source UUID (auto-filled when editing)" />
+				<input type="text" id="title" class="search_upload_sources_input" placeholder="Title (e.g., The Republic)" />
+				<input type="text" id="date" placeholder="Original publication year (e.g., 1968)" />
+
+				<div class="author-row">
+					<input type="text" id="author_input" class="search_upload_authors_input" placeholder="Author (Last name, Initials)" />
+					<button type="button" id="create_author">Create Author</button>
+				</div>
+				<div id="authors_area"></div>
+				<div id="author_importance"></div>
+
+				<input type="text" id="classes_input" class="search_upload_classes_input" placeholder="Classes / tags (comma-separated, e.g., Philosophy, History)" />
+
+				<select id="type"></select>
+				<select id="media"></select>
+				<select id="format"></select>
+				<select id="pdf_resolutions" class="resolutions"></select>
+				<select id="music_resolutions" class="resolutions"></select>
+				<select id="video_resolutions" class="resolutions"></select>
+				<input type="text" id="image_resolutions" class="resolutions" placeholder="Image resolution (e.g., 1920x1080)" />
+
+				<label>
+					<input type="checkbox" id="edition_check" />
+					Include edition details
+				</label>
+				<div id="edition">
+					<div class="existing_edition">
+						<select id="edition_select"></select>
+					</div>
+					<div id="newEdition">
+						<input type="text" id="publisher" class="search_upload_publishers_input" placeholder="Publisher (e.g., Penguin Classics)" />
+						<input type="text" id="edition_title" placeholder="Edition / volume title (e.g., 2nd Revised Edition)" />
+						<input type="text" id="edition_no" placeholder="Issue / volume number (e.g., Vol. 1, No. 3)" />
+						<input type="text" id="edition_date" placeholder="Edition year (e.g., 2021)" />
+						<input type="text" id="edition_pages" placeholder="Page count or range (e.g., 416 pp. or 12–45)" />
+					</div>
+				</div>
+
+				<input type="url" id="webseed" placeholder="WebSeed URL (optional, https://example.com/file.pdf)" />
+				<input type="url" id="edition_img" placeholder="Cover image URL (https://...)" />
+				<input type="file" id="upload_files" multiple />
+				<div class="torrentArea"></div>
+				<div id="MG"></div>
+
+				<div class="DMCA">DMCA: Only public domain ebooks, anything on Internet Archive OR Project Gutenberg, and any US-based .edu files are allowed.</div>
+				<div class="newUpload"></div>
+				<button type="submit" id="up_submit">Contribute</button>
+			</form>
+		</div>
+	`;
+
+	document.body.appendChild(modal);
+	return modal;
+}
+
+function openUploadModal(overrideUuid) {
+	var modal = ensureUploadModal();
+	window.uploadModel = window.uploadModel || {};
+	if (overrideUuid) {
+		uploadModel.uuid = overrideUuid;
+	}
+	if (!initialized) {
+		initializeUpload(overrideUuid);
+	} else if (overrideUuid) {
+		loadSourceForUploadModal(overrideUuid);
+	}
+	modal.classList.add("is-open");
+	modal.setAttribute("aria-hidden", "false");
+	document.body.style.overflow = "hidden";
+}
+
+function openSourceUploadModal(sourceUuid) {
+	if (!sourceUuid) return;
+	safeDestroyAutocomplete($("#uploadModal .ui-autocomplete-input, #title, #author_input, #classes_input, #publisher, #edition_publisher"));
+	$(".ui-autocomplete").remove();
+	var existing = document.getElementById("uploadModal");
+	if (existing) {
+		existing.remove();
+	}
+	initialized = false;
+	openUploadModal(sourceUuid);
+}
+
+function closeUploadModal() {
+	var modal = document.getElementById("uploadModal");
+	if (!modal) return;
+	if (caller) {
+		clearTimeout(caller);
+		caller = null;
+	}
+	uploadBodyDragDepth = 0;
+	modal.classList.remove("is-open");
+	modal.setAttribute("aria-hidden", "true");
+	document.body.style.overflow = "";
+}
+
+function hasDraggedFiles(e) {
+	var dt = e.dataTransfer;
+	return Boolean(dt && dt.types && Array.from(dt.types).includes("Files"));
+}
+
+function syncUploadFileInput(fileList) {
+	var input = document.getElementById("upload_files");
+	if (!input || typeof DataTransfer === "undefined") return;
+	try {
+		var dt = new DataTransfer();
+		Array.from(fileList).forEach(function (file) {
+			dt.items.add(file);
+		});
+		input.files = dt.files;
+	} catch (_) {}
+}
+
+function seedUploadFiles(fileList) {
+	if (!fileList || !fileList.length) return;
+
+	var totalSize = 0;
+	for (var i = 0; i < fileList.length; i++) {
+		totalSize += fileList[i].size;
+	}
+
+	window.uploadModel = window.uploadModel || {};
+	uploadModel.torrent = uploadModel.torrent || {};
+	uploadModel.torrent.size = totalSize;
+
+	var webseedVal = ($("#webseed").val() || "").trim();
+	uploadModel.torrent.webseed = webseedVal;
+
+	var defaultWsTrackers = (window.WebTorrent && window.WebTorrent.WEBTORRENT_ANNOUNCE)
+		? window.WebTorrent.WEBTORRENT_ANNOUNCE
+		: [
+			"wss://tracker.openwebtorrent.com",
+			"wss://tracker.btorrent.xyz"
+		];
+
+	var udpTrackers = [
+		"udp://tracker.opentrackr.org:1337/announce",
+		"udp://explodie.org:6969/announce"
+	];
+
+	var allTrackers = defaultWsTrackers.concat(udpTrackers, [
+		"wss://tracker.webtorrent.dev"
+	]);
+
+	var seedOptions = { announce: allTrackers };
+	if (webseedVal) {
+		seedOptions.urlList = [webseedVal];
+	}
+
+	client.seed(fileList, seedOptions, function (torrent) {
+		uploadModel.torrent.infoHash = torrent.infoHash;
+		uploadModel.torrent.webseed = webseedVal;
+
+		var torrentBlob = new Blob([torrent.torrentFile], { type: "application/x-bittorrent" });
+		var torrentBlobURL = URL.createObjectURL(torrentBlob);
+		var fileName = (torrent.name || torrent.infoHash) + ".torrent";
+
+		$("#MG").empty();
+		$("#MG").append('<br><a href="' + torrentBlobURL + '" download="' + fileName + '">[Torrent]</a>');
+		$("#MG").append("&nbsp;<a href='" + getMagnetURI(torrent.infoHash) + "'>[magnetURI]</a>");
+	});
+}
+
+function submitUploadPost() {
+	var targetUuid = uploadModel.uuid || "";
+	var webseedVal = ($("#webseed").val() || "").trim();
+	var coverUrl = ($("#edition_img").val() || "").trim();
+
+	window.uploadModel = window.uploadModel || {};
+	uploadModel.torrent = uploadModel.torrent || {};
+	uploadModel.edition = uploadModel.edition || {};
+
+	uploadModel.torrent.webseed = webseedVal;
+	uploadModel.edition.edition_img = coverUrl;
+	uploadModel.coverUrl = coverUrl;
+
+	$("#up_submit").prop("disabled", true);
+	$("body").css("cursor", "progress");
+
+	$.post("/upload/" + targetUuid, {
+		size: uploadModel.torrent.size,
+		webseed: webseedVal,
+		coverUrl: coverUrl,
+		edition_img: coverUrl,
+		type: uploadModel.type,
+		edition_pages: uploadModel.edition.edition_pages,
+		edition_publisher: uploadModel.edition.edition_publisher,
+		date: uploadModel.date,
+		title: uploadModel.title,
+		authors: JSON.stringify(uploadModel.authors),
+		torrent: JSON.stringify(uploadModel.torrent),
+		edition_date: $("#edition_date").val(),
+		edition_uuid: uploadModel.edition.edition_uuid,
+		edition_title: uploadModel.edition.edition_title,
+		edition_no: uploadModel.edition.edition_no,
+		classes: JSON.stringify(uploadModel.classes)
+	}, function (data) {
+		$("body").css("cursor", "default");
+		if (data && data.errors && data.errors.length > 0) {
+			addError(data.errors[0].msg);
+			alert(data.errors[0].msg);
+			$("#up_submit").prop("disabled", false);
+			return;
+		}
+		resetUpload();
+		closeUploadModal();
+		if (data && data.uuid) {
+			TEMPEST.route("#node?label=source&uuid=" + data.uuid);
+		}
+	}).fail(function () {
+		$("body").css("cursor", "default");
+		$("#up_submit").prop("disabled", false);
+	});
+}
+
+function bindUploadModalController() {
+	if (uploadModalControllerBound) return;
+	uploadModalControllerBound = true;
+
+	ensureUploadModal();
+
+	document.body.addEventListener("dragenter", function (e) {
+		if (!hasDraggedFiles(e)) return;
+		e.preventDefault();
+		uploadBodyDragDepth++;
+		openUploadModal();
+	});
+
+	document.body.addEventListener("dragover", function (e) {
+		if (!hasDraggedFiles(e)) return;
+		e.preventDefault();
+		if (e.dataTransfer) {
+			e.dataTransfer.dropEffect = "copy";
+		}
+	});
+
+	document.body.addEventListener("dragleave", function (e) {
+		if (!hasDraggedFiles(e)) return;
+		if (e.relatedTarget === null || !document.body.contains(e.relatedTarget)) {
+			uploadBodyDragDepth = 0;
+			return;
+		}
+		uploadBodyDragDepth = Math.max(0, uploadBodyDragDepth - 1);
+	});
+
+	document.body.addEventListener("drop", function (e) {
+		if (!hasDraggedFiles(e)) return;
+		e.preventDefault();
+		uploadBodyDragDepth = 0;
+
+		var files = e.dataTransfer && e.dataTransfer.files;
+		if (!files || !files.length) return;
+
+		openUploadModal();
+		syncUploadFileInput(files);
+		seedUploadFiles(files);
+	});
+
+	$(document).on("click", "#closeUploadModalBtn", function () {
+		closeUploadModal();
+	});
+
+	$(document).on("keydown", function (e) {
+		if (e.key === "Escape" && $("#uploadModal").hasClass("is-open")) {
+			closeUploadModal();
+		}
+	});
+}
+
+function populateSelectOptions(record) {
+	var tm = getTorrentModelArrays();
+	$("#type, #media, #format, #pdf_resolutions, #music_resolutions, #video_resolutions").empty();
+
+	tm.types.forEach(function (val) {
+		var option = document.createElement("option");
+		$(option).val(val);
+		$(option).text(decodeEntities(decodeEntities(val)));
+		$("#type").append(option);
+	});
+	if (record && record._fields && record._fields[6]) {
+		$("#type").val(record._fields[6]);
+	}
+	uploadModel.type = $("#type").val();
+
+	tm.media.forEach(function (val) {
+		var option = document.createElement("option");
+		$(option).val(val);
+		$(option).text(decodeEntities(decodeEntities(val)));
+		$("#media").append(option);
+	});
+	uploadModel.torrent.media = $("#media").val();
+
+	tm.formats.forEach(function (val) {
+		var option = document.createElement("option");
+		$(option).val(val);
+		$(option).text(decodeEntities(decodeEntities(val)));
+		$("#format").append(option);
+	});
+	uploadModel.torrent.format = $("#format").val();
+
+	tm.pdf_resolutions.forEach(function (val) {
+		$("#pdf_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
+	});
+	tm.music_resolutions.forEach(function (val) {
+		$("#music_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
+	});
+	tm.video_resolutions.forEach(function (val) {
+		$("#video_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
+	});
+
+	uploadModel.torrent.res = $(".resolutions:visible").val() || $("#pdf_resolutions").val();
+}
+
+function loadSourceForUploadModal(sourceUuid) {
+	if (!sourceUuid) return;
+
+	uploadModel.uuid = sourceUuid;
+	$("#uploadHeading a").text("Editing");
+	$("#uploadHeading a").attr("href", "#upload?uuid=" + uploadModel.uuid);
+	$("#uuid").show().val(uploadModel.uuid).prop("disabled", true);
+
+	$(".DMCA, .merge_source").show();
+	$(".newUpload").hide();
+
+	if (caller) clearTimeout(caller);
+	caller = setTimeout(function () {
+		$.get("/upload/" + uploadModel.uuid, function (data) {
+			$("#up_submit").prop("disabled", false);
+			if (!data || !data.record) {
+				resetUpload();
+				return;
+			}
+
+			$("#newUploadHeader a")
+				.text(" " + toTitleCase(decodeEntities(decodeEntities(data.record._fields[0]))))
+				.attr("href", "#node?label=source&uuid=" + uploadModel.uuid)
+				.addClass("TEMPEST source")
+				.off("click")
+				.on("click", function (e) {
+					e.preventDefault();
+					TEMPEST.route("#source?uuid=" + uploadModel.uuid);
+				});
+
+			$("#title").val(decodeEntities(decodeEntities(data.record._fields[0]))).trigger("change");
+			$("#date").val(decodeEntities(decodeEntities(data.record._fields[3]))).trigger("change");
+
+			$("#authors_area").empty();
+			uploadModel.authors = [];
+			authorCount = 0;
+			(data.record._fields[1] || []).forEach(function (author) {
+				addAuthor(author);
+			});
+
+			if (data.record._fields[2] && data.record._fields[2].length > 0) {
+				$("#classes_input").val(data.record._fields[2].join(", ")).trigger("change");
+			}
+
+			$("#edition_check").prop("checked", true);
+			$("#edition").show();
+			$("#edition_select").empty();
+			uploadModel.editions = [];
+			$("#edition_select").append("<option value='new'>New Edition</option>").val("new").trigger("change");
+			$(".existing_edition").show();
+			$("#edition_select").show();
+
+			(data.record._fields[4] || []).forEach(function (edition) {
+				var option = document.createElement("option");
+				var publisherHtml = edition.publisher ? decodeEntities(decodeEntities(edition.publisher)) : "";
+				var editionField = "";
+
+				(data.record._fields[1] || []).forEach(function (field, i) {
+					editionField += field.name ? decodeEntities(decodeEntities(field.name)) : "";
+					if (data.record._fields[1][i + 1]) {
+						editionField += ", ";
+					} else if (field.name && !field.name.endsWith(".")) {
+						editionField += ". ";
+					} else {
+						editionField += " ";
+					}
+				});
+
+				editionField += data.record._fields[3]
+					? "(" + decodeEntities(decodeEntities(data.record._fields[3])) + (edition.date ? "-" + decodeEntities(decodeEntities(edition.date)) + "). " : "). ")
+					: "";
+				editionField += decodeEntities(decodeEntities(data.record._fields[0])) + ". ";
+
+				if (edition.title) {
+					editionField += decodeEntities(decodeEntities(edition.title)) + (!edition.title.endsWith(".") ? ". " : " ");
+				}
+				editionField += publisherHtml;
+				if (edition.no) {
+					editionField += "(" + decodeEntities(decodeEntities(edition.no)) + ")";
+					if (edition.pages) editionField += ", ";
+				}
+				if (edition.pages) {
+					editionField += decodeEntities(decodeEntities(edition.pages)) + ".";
+				}
+
+				$(option).val(editionField).text(editionField);
+				$("#edition_select").append(option);
+				uploadModel.editions.push(edition);
+			});
+
+			$("#edition_select").off("change").on("change", function () {
+				var selectedVal = $(this).val();
+				if (selectedVal !== "new") {
+					var pos = $("#edition_select").prop("selectedIndex") - 1;
+					var targetEdition = data.record._fields[4][pos];
+					uploadModel.edition.edition_uuid = targetEdition.uuid;
+					uploadModel.edition.edition_img = targetEdition.img || targetEdition.edition_img || "";
+					$("#edition_title").val(decodeEntities(targetEdition.title || "")).trigger("change");
+					$("#edition_no").val(decodeEntities(targetEdition.no || "")).trigger("change");
+					$("#edition_date").val(decodeEntities(targetEdition.date || "")).trigger("change");
+					$("#edition_publisher").val(decodeEntities(targetEdition.publisher || "")).trigger("change");
+					$("#edition_pages").val(decodeEntities(targetEdition.pages || "")).trigger("change");
+					$("#edition_img").val(decodeEntities(uploadModel.edition.edition_img)).trigger("change");
+					$("#newEdition").hide();
+				} else {
+					uploadModel.edition = {
+						edition_uuid: null,
+						edition_title: "",
+						edition_no: "",
+						edition_date: "",
+						edition_publisher: "",
+						edition_pages: "",
+						edition_img: ""
+					};
+					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages, #edition_img").val("").trigger("change");
+					$("#newEdition").show();
+				}
+			});
+
+			populateSelectOptions(data.record);
+		});
+	}, 100);
+}
+
+function initializeUpload(overrideUuid) {
+	bindUploadModalController();
 	htmlUpload();
 	$("#errorsDiv").empty();
-	var uuid;
-	var params = TEMPEST.paramREC();
 
+	var params = TEMPEST.paramREC();
+	var targetUuid = overrideUuid || (!$.isEmptyObject(params) && params.uuid);
 	$("#uuid").hide();
 
-	//editing edition
-	if(!$.isEmptyObject(params)){
-		//source has a uuid, autofilling from .get("/upload")
-		if(params.uuid){
-			//this comes from the href
-			uploadModel.uuid = params.uuid;
-			$("#uploadHeading a").text("Editing");
-			$("#uploadHeading a").attr("href", "#upload?uuid=" + uploadModel.uuid);
-			$("#uuid").show()
-			$("#uuid").val(uploadModel.uuid)
-			$("#uuid").prop("disabled", true)
-			
-			$(".DMCA").show();
-			$(".merge_source").show();
-
-			$(".newUpload").hide();
-			//get the data for this uuid, it's a new format being added
-			
-			caller = setTimeout(function(){
-				//retreives source, class, author nodes from TEMPEST.uuid
-				$.get("/upload/" + uploadModel.uuid, function(data){
-					$("#up_submit").prop("disabled", false)
-					if(!data.record){
-						resetUpload();
-	
-						return;
-					}
-					
-					$("#newUploadHeader a").text(" " + toTitleCase(decodeEntities(decodeEntities(data.record._fields[0]))))
-          $("#newUploadHeader a").attr("href", "#node?label=source&uuid=" + uploadModel.uuid);
-          $("#newUploadHeader a").addClass("TEMPEST")
-          $("#newUploadHeader a").addClass("source")
-					$("#newUploadHeader a").click(function(e){
-						e.preventDefault();
-						TEMPEST.route("#source?uuid=" + uploadModel.uuid)
-					})
-					$("#title").val(decodeEntities(decodeEntities(data.record._fields[0]))).trigger("change")
-					$("#date").val(decodeEntities(decodeEntities(data.record._fields[3]))).trigger("change");
-					data.record._fields[1].forEach(function(author){
-						addAuthor(author);
-					})
-					
-					if(data.record._fields[2] && data.record._fields[2].length > 0){
-						$("#classes_input").val(data.record._fields[2].join(", ")).trigger("change");
-					}
-
-					$("#edition_select").empty();
-					uploadModel.editions = [];
-					$("#edition_select").append("<option value='new'>New Edition</option>")
-					$("#edition_select").val("new").trigger("change");
-					$(".existing_edition").show();
-					$("#edition_select").show();
-					$("#edition_select").change(function(){
-						if($("#edition_select").val() !== 'new'){
-							$("#newEdition").hide();
-						}
-						else{
-							//shows new edition input=text
-							$("#newEdition").show();
-						}
-					})
-					//iterates over each edition node from .get/upload
-					data.record._fields[4].forEach(function(edition, j){
-						var option = document.createElement("option");
-						var publisherHtml = "";
-						var editionField = "";
-			      	data.record._fields[1].forEach(function(field, i){
-				      	editionField += field.name ? decodeEntities(decodeEntities(field.name)) : ""
-				      	if(data.record._fields[1][i+1]){
-				      		editionField += ", "
-				      	}
-								else if(field.name && !field.name.endsWith(".")){
-									editionField += ". "
-								}
-								else{
-									editionField += " "
-								}
-				      })
-			      		//for rome i need to decodeEntities two or even three times
-				      editionField += data.record._fields[3] ? "(" + decodeEntities(decodeEntities(data.record._fields[3])) + (edition.date ? "-" + 
-				      	decodeEntities(decodeEntities(edition.date)) + "). " : "). ") : ""
-				      editionField += decodeEntities(decodeEntities(data.record._fields[0])) + ". "
-
-
-				      if(edition.publisher){
-				        publisherHtml += edition.publisher  ? decodeEntities(decodeEntities(edition.publisher)) : "";
-				      }
-				     
-				      if(edition.title){
-				      	if(!edition.title.endsWith(".")){
-				      		editionField += decodeEntities(decodeEntities(edition.title)) + ". "
-				      	}
-				      	else{
-				      		editionField += decodeEntities(decodeEntities(edition.title)) + " ";
-				      	}
-				      }
-				      editionField += publisherHtml;
-				      if(edition.no){
-				      	editionField += "(" + decodeEntities(decodeEntities(edition.no)) + ")"
-				      	if(edition.pages){
-				      		editionField += ", "
-				      	}
-				      }
-				      if(edition.pages){
-				      	editionField += decodeEntities(decodeEntities(edition.pages)) + "."
-				      }
-						
-						$(option).val(editionField);
-						$(option).text(editionField);
-						$("#edition_select").append(option);
-						//pushes the literal edition node (server) to the uploadModel (client). then the server processes that node in .post/upload existing condition
-						uploadModel.editions.push(edition);
-					})
-				
-					$("#edition_title").val("");
-					$("#edition_title").trigger("change");
-
-					$("#edition_date").trigger("change");
-
-					$("#edition_date").val("").trigger("change");
-
-			
-					//$("#edition_title").val($("#edition_select").val());
-
-					//$("#edition_select").off();
-
-
-					$("#edition_select option").each(function(){
-					})
-
-					/*$("#edition_select").change(function(){
-						if($("#edition_select").val() !== "new"){
-							var pos = $("#edition_select").prop('selectedIndex') - 1;
-
-							//edition array holds old selection
-							uploadModel.editions[pos].uuid = data.record._fields[4][pos].uuid;
-							uploadModel.edition.edition_uuid = data.record._fields[4][pos].uuid;
-
-							$("#edition_title").val(decodeEntities(uploadModel.editions[pos].title || "")).trigger("change");
-							$("#edition_no").val(decodeEntities(uploadModel.editions[pos].no || "")).trigger("change");
-							$("#edition_date").val(decodeEntities(uploadModel.editions[pos].date || "")).trigger("change");
-							$("#edition_publisher").val(decodeEntities(uploadModel.editions[pos].publisher || "")).trigger("change");
-							$("#edition_pages").val(decodeEntities(uploadModel.editions[pos].pages || "")).trigger("change");
-							uploadModel.editions[pos].title = data.record._fields[4][pos].title;
-							uploadModel.editions[pos].no = data.record._fields[4][pos].no
-							uploadModel.editions[pos].date = data.record._fields[4][pos].date 
-							uploadModel.editions[pos].publisher = data.record._fields[4][pos].publisher
-							uploadModel.editions[pos].pages = data.record._fields[4][pos].pages
-
-						}
-						else{
-							uploadModel.edition.edition_uuid = "";
-							
-						}
-
-					})*/
-					$("#edition_select").change(function () {
-					  var selectedVal = $(this).val();
-
-					  if (selectedVal !== "new") {
-					    var pos = $("#edition_select").prop("selectedIndex") - 1;
-					    var targetEdition = data.record._fields[4][pos];
-
-					    // Lock edition UUID to existing node
-					    uploadModel.edition.edition_uuid = targetEdition.uuid;
-
-					    // Populate inputs and sync uploadModel
-					    $("#edition_title")
-					      .val(decodeEntities(targetEdition.title || ""))
-					      .trigger("change");
-					    $("#edition_no")
-					      .val(decodeEntities(targetEdition.no || ""))
-					      .trigger("change");
-					    $("#edition_date")
-					      .val(decodeEntities(targetEdition.date || ""))
-					      .trigger("change");
-					    $("#edition_publisher")
-					      .val(decodeEntities(targetEdition.publisher || ""))
-					      .trigger("change");
-					    $("#edition_pages")
-					      .val(decodeEntities(targetEdition.pages || ""))
-					      .trigger("change");
-
-					    $("#newEdition").hide();
-					  } else {
-					    // RESET model for a NEW edition
-					    uploadModel.edition = {
-					      edition_uuid: null, // Use null instead of string "null"
-					      edition_title: "",
-					      edition_no: "",
-					      edition_date: "",
-					      edition_publisher: "",
-					      edition_pages: "",
-					      edition_img: "",
-					    };
-
-					    // Clear input fields
-					    $("#edition_title").val("").trigger("change");
-					    $("#edition_no").val("").trigger("change");
-					    $("#edition_date").val("").trigger("change");
-					    $("#edition_publisher").val("").trigger("change");
-					    $("#edition_pages").val("").trigger("change");
-
-					    $("#newEdition").show();
-					  }
-					});
-
-
-					$("#edition_publisher").change(function(){
-						uploadModel.edition.edition_publisher = $("#edition_publisher").val();
-					})
-
-					$("#edition_pages").change(function(){
-						uploadModel.edition.edition_pages = $("#edition_pages").val();
-					})
-
-					$("#edition_img").change(function(){
-						uploadModel.edition.edition_img = $("#edition_img").val();
-					})
-
-					$("#edition_date").change(function(){
-						uploadModel.edition.edition_date = $("#edition_date").val();
-					})
-
-					$("#edition_title").change(function(){ //this is the edition or volume, not the publisher
-						uploadModel.edition.edition_title = $("#edition_title").val();
-					})
-
-
-					types.forEach(function(val){
-						var option = document.createElement("option");
-						$(option).val(val);
-						$(option).text(decodeEntities(decodeEntities(decodeEntities(val))));
-						$("#type").append(option);
-						$("#type").val(data.record._fields[6]);
-						uploadModel.type = $("#type").val();
-					})
-
-					media.forEach(function(val){
-							var option = document.createElement("option");
-							$(option).val(val);
-							$(option).text(decodeEntities(decodeEntities(val)));
-							$("#media").append(option);
-							uploadModel.torrent.media = $("#media").val();
-						})
-
-					formats.forEach(function(val){
-							var option = document.createElement("option");
-							$(option).val(val);
-							$(option).text(decodeEntities(decodeEntities(val)));
-							$("#format").append(option);
-							uploadModel.torrent.format = $("#format").val();
-					})
-
-										// Populate dropdown options without immediately assigning uploadModel.torrent.res
-					pdf_resolutions.forEach(function(val){
-					    $("#pdf_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-					});
-
-					music_resolutions.forEach(function(val){
-					    $("#music_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-					});
-
-					video_resolutions.forEach(function(val){
-					    $("#video_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-					});
-
-					// Set resolution based on whichever dropdown is currently visible/active
-					uploadModel.torrent.res = $('.resolutions:visible').val() || $("#pdf_resolutions").val();
-
-
-			
-				})
-			},100)			
-			
-		}
+	if (targetUuid) {
+		loadSourceForUploadModal(targetUuid);
+	} else {
+		populateSelectOptions(null);
 	}
-	if($.isEmptyObject(params)){
-			types.forEach(function(val){
-				var option = document.createElement("option");
-				$(option).val(val);
-				$(option).text(decodeEntities(decodeEntities(val)));
-				$("#type").append(option);
-				uploadModel.type = $("#type").val();
-			})
-
-			media.forEach(function(val){
-				var option = document.createElement("option");
-				$(option).val(val);
-				$(option).text(decodeEntities(decodeEntities(val)));
-				$("#media").append(option);
-				uploadModel.torrent.media = $("#media").val();
-
-			})
-
-			formats.forEach(function(val){
-				var option = document.createElement("option");
-				$(option).val(val);
-				$(option).text(decodeEntities(decodeEntities(val)));
-				$("#format").append(option);
-				uploadModel.torrent.format = $("#format").val();
-
-			})
-
-			// Populate dropdown options without immediately assigning uploadModel.torrent.res
-			pdf_resolutions.forEach(function(val){
-			    $("#pdf_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-			});
-
-			music_resolutions.forEach(function(val){
-			    $("#music_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-			});
-
-			video_resolutions.forEach(function(val){
-			    $("#video_resolutions").append(new Option(decodeEntities(decodeEntities(val)), val));
-			});
-
-			// Set resolution based on whichever dropdown is currently visible/active
-			uploadModel.torrent.res = $('.resolutions:visible').val() || $("#pdf_resolutions").val();
-
-
-	}
-
-
-
-		
-
 }
 
-function addAuthor(data){
-	if(!data || !data.name){
-		return false;
-	}
-	uploadModel.authors.push({
-		uuid : data.uuid,
-		name : data.name
+function addAuthorArea(id, author, cb) {
+	var a = document.createElement("a");
+	$(a).text(decodeEntities(decodeEntities(author)) + " ");
+	$(a).attr("href", "#node?label=author&uuid=" + encodeURIComponent(id));
+	$(a).on("click", function (e) {
+		e.preventDefault();
+		if (window.TEMPEST && TEMPEST.route) {
+			TEMPEST.route("#node?label=author&uuid=" + encodeURIComponent(id));
+		}
 	});
 
-	addAuthorArea(uploadModel.authors[uploadModel.authors.length - 1].uuid, uploadModel.authors[uploadModel.authors.length - 1].name, function(err, div, select, remove, id){
+	var div = document.createElement("div");
+	div.className = "author_entry";
+	div.setAttribute("data-id", id);
 
-		$(remove).click(function(){
+	if (authorCount === 0) {
+		$(div).append("<label class='authors_grid grid_0'>Authors: </label>");
+	}
+	$("#authors_area").append(div);
+	authorCount++;
+
+	$(div).append(a);
+
+	var select = document.createElement("select");
+	select.className = "author_importance";
+	$(div).append(select);
+
+	$("#author_input").val("");
+
+	var remove = document.createElement("a");
+	$(remove).addClass("removeAuthor");
+	$(remove).text("[RM]");
+	$(remove).attr("href", "javascript:;");
+	$(div).append(remove);
+
+	if (typeof cb === "function") {
+		cb(null, div, select, remove, id);
+	}
+}
+
+function removeAuthorArea(div, _id) {
+	$(div).remove();
+	if ($("#authors_area .author_entry").length === 0) {
+		authorCount = 0;
+	}
+}
+
+function addAuthor(data) {
+	if (!data || !data.name) return false;
+	var exists = uploadModel.authors.some(function (obj) {
+		return obj.uuid && data.uuid && obj.uuid === data.uuid;
+	});
+	if (exists) return false;
+
+	uploadModel.authors.push({ uuid: data.uuid, name: data.name });
+
+	addAuthorArea(data.uuid, data.name, function (_err, div, _select, remove, id) {
+		$(remove).on("click", function () {
 			removeAuthorArea(div, id);
-			uploadModel.authors = uploadModel.authors.filter(function( obj ) {
-			    return obj.uuid !== data.uuid;
+			uploadModel.authors = uploadModel.authors.filter(function (obj) {
+				return obj.uuid !== data.uuid;
 			});
-		})
+		});
 	});
-
 	return false;
-
 }
 
-function htmlUpload(){
+function htmlUpload() {
+	ensureUploadModal();
 	resetUpload();
-	TEMPEST.DOM();
-	 //updateUpload();
+	if (window.TEMPEST && typeof TEMPEST.DOM === "function") {
+		TEMPEST.DOM();
+	}
+	uploadAutocomplete();
 
-	$("#newEdition").hide();
-	$("#edition_select").hide();
+	$("#newEdition, #edition_select, #edition, #author_importance").hide();
 
-	$("#edition").hide();
-	$("#edition_check").click(function(){
-		if($(this).is(":checked")){
-			$("#edition").show();
-			$("#newEdition").show();
-		}
-		else{
-			$("#newEdition").hide();
-			$("#edition").hide()
-		}
-	})
-
-
-	$("#author_importance").hide();
-	$("#author_role").hide();
-  var apa;
-	$("#APA").click(function(e){
-		e.preventDefault();
-    apa = APA();
-		copyToClipboard(apa);
-		function copyToClipboard(name) {
-		    var $temp = $("<input>");
-		    $("body").append($temp);
-		    $temp.val(name).select();
-		    document.execCommand("copy");
-		    $temp.remove();
-		}
-		function APA(){
-		
-
-
-		  	var publisherHtml = "";
-		  	var editionField = "";
-		   uploadModel.authors.forEach(function(field, i){
-		      	editionField += decodeEntities(decodeEntities(field.name))
-		      	if(uploadModel.authors[i+1]){
-		      		editionField += ", "
-		      	}
-					else if(field.name && !field.name.endsWith(".")){
-						editionField += ". "
-					}
-					else{
-						editionField += " "
-					}
-		      })
-		      if(!uploadModel.date && $("#edition_date").val()){
-		      	editionField += "(" + $("#edition_date").val() + "). ";
-		      }
-		      else{
-		     	 editionField += uploadModel.date ? "(" + 
-		     	 uploadModel.date + ($("#edition_date").val() && $("#edition_date").val() !== 
-		     	 	uploadModel.date ? "-" + 
-		     	 	$("#edition_date").val() + "). " : "). ") : ""
-
-		      }
-		      editionField += uploadModel.title + '. '
-		      editionField = editionField.replaceAll(':', " - ");
-		      editionField = editionField.replaceAll("/", "_");
-		      editionField = editionField.replaceAll("\\", "_")
-          editionField = editionField.substring(0,150)
-		   		if(editionField.length === 150){
-		   			editionField = editionField + "..."
-		   		}
-
-		      if(uploadModel.edition.edition_publisher){
-		      	if(uploadModel.edition.edition_publisher && uploadModel.edition.edition_publisher.endsWith(".")){
-		        	publisherHtml += uploadModel.edition.edition_publisher ? uploadModel.edition.edition_publisher + " " : " "
-		      	}
-		      	else{
-		        	publisherHtml += (uploadModel.edition.edition_publisher ? uploadModel.edition.edition_publisher : " ") + 
-		        	(uploadModel.type !== "Journal Article" ? ". " : (uploadModel.edition.edition_title ? ", " : "."))
-		      	}
-		      }
-		     if(uploadModel.type === "Journal Article"){
-		     	  editionField += publisherHtml;
-		     }
-		      if(uploadModel.edition.edition_title && uploadModel.edition.edition_title !== ""){
-		      	if(!uploadModel.edition.edition_title.endsWith(".")){
-		      		editionField += uploadModel.edition.edition_title + (uploadModel.type !== "Journal Article" ? ". " : "")
-		      	}
-		      	else{
-		      		editionField += uploadModel.edition.edition_title + " ";
-		      	}
-		      }
-		      if(uploadModel.type !== "Journal Article"){
-		      	editionField += publisherHtml;
-		      }
-		      if(uploadModel.edition.edition_no){
-		      	editionField += "(" + uploadModel.edition.edition_no + ")"
-		      	if(uploadModel.edition.edition_pages){
-		      		editionField += ", "
-		      	}
-		      }
-		      if(uploadModel.edition.edition_pages){
-		      	editionField += uploadModel.edition.edition_pages + "."
-		      }
-		  
-		   		
-		   		
-		   		
-		      return editionField.trim()
-		}
-
-	})
-
-    $('input:file').change(function() {
-    // Reference the underlying HTMLInputElement
-	    var fileList = this.files;
-	    var totalSize = 0;
-
-	    for (var i = 0; i < fileList.length; i++) {
-	        totalSize += fileList[i].size;
-	    }
-	    const files = this.files;
-
-  		uploadModel.torrent.size = totalSize;
-  		// Get default browser WebSocket trackers
-		var defaultWsTrackers = (window.WebTorrent && window.WebTorrent.WEBTORRENT_ANNOUNCE) ? window.WebTorrent.WEBTORRENT_ANNOUNCE : [
-		    'wss://tracker.openwebtorrent.com',
-		    'wss://tracker.btorrent.xyz'
-		];
-
-		// Define traditional UDP / HTTP trackers for desktop clients
-		var udpTrackers = [
-		    'udp://tracker.opentrackr.org:1337/announce',
-		    'udp://explodie.org:6969/announce'
-		];
-
-		// Combine all trackers together
-		var allTrackers = defaultWsTrackers.concat(udpTrackers, [
-		    'wss://tracker.webtorrent.dev'
-		]);
-
-		client.seed(files, { announce: allTrackers }, function(torrent) {
-  			console.log(torrent);
-			uploadModel.torrent.infoHash = torrent.infoHash;
-			// 1. Create a Blob from the raw torrent file buffer
-			const torrentBlob = new Blob([torrent.torrentFile], { type: 'application/x-bittorrent' });
-			const torrentBlobURL = URL.createObjectURL(torrentBlob);
-
-			// 2. Format custom download filename (fallback to infoHash if name missing)
-			const fileName = (torrent.name || torrent.infoHash) + '.torrent';
-			$("#MG").empty();
-
-			// 3. Append the download link using the valid Blob URL
-			$("#MG").append('<br><a href="' + torrentBlobURL + '" download="' + fileName + '">[Torrent]</a>');
-            $("#MG").append("&nbsp;<a href='" + getMagnetURI(torrent.infoHash) + "'>[magnetURI]</a>");     		
-		});
-  	})
-
-	$("#title").change(function(){
-		uploadModel.title = $("#title").val();
-	})
-
-
-	$("#date").change(function(){
-		uploadModel.date = $("#date").val();
-	})
-
-
-	$("#type").change(function(){
-		uploadModel.type = $("#type").val();
-	})
-
-	$("#media").change(function(){
-		uploadModel.torrent.media = $(this).val();
-	})
-	
-	$("#format").change(function() {
-	    var selectedFormat = $(this).val();
-	    uploadModel.torrent.format = selectedFormat;
-
-	    // Hide all first
-	    $(".resolutions").hide();
-
-	    // Show the specific one based on format
-	    switch (selectedFormat) {
-	        case "mp3":
-	        case "FLAC":
-	            $("#music_resolutions").show();
-	            break;
-	        case "mp4":
-	        case "mkv (x264)":
-	        case "mkv":
-	            $("#video_resolutions").show();
-	            break;
-	        case "png":
-	        case "JPEG":
-	            $("#image_resolutions").show();
-	            break;
-	        case "PDF":
-	            $("#pdf_resolutions").show();
-	            break;
-	    }
-
-	    // Use the :visible selector instead of a custom attribute
-	        uploadModel.torrent.res = $('.resolutions:visible').val();
-	        console.log("Current Resolution:", uploadModel.torrent.res);
+	$("#publisher").off("change input").on("change input", function () {
+		var val = $(this).val().trim();
+		uploadModel.publisher = val;
+		uploadModel.edition.edition_publisher = val;
 	});
 
-	$(".resolutions").change(function(){
-		console.log($(this).val())
-		var res = $(this).val();
-		uploadModel.torrent.res = res;
-	})
+	$("#edition_check").off("click").on("click", function () {
+		if ($(this).is(":checked")) {
+			$("#edition, #newEdition").show();
+		} else {
+			$("#newEdition, #edition").hide();
+		}
+	});
 
-	$("#edition_publisher").change(function(){
-		uploadModel.edition.edition_publisher = $("#edition_publisher").val();
-	})
+	$("input:file").off("change").on("change", function () {
+		seedUploadFiles(this.files);
+	});
 
-	$("#edition_title").change(function(){
-		uploadModel.edition.edition_title = $("#edition_title").val();
+	$("#webseed").off("change input").on("change input", function () {
+		uploadModel.torrent.webseed = $(this).val().trim();
+	});
 
-	})
+	$("#edition_img").off("change input").on("change input", function () {
+		uploadModel.edition.edition_img = $(this).val().trim();
+	});
 
-	$("#edition_date").change(function(){
-		uploadModel.edition.edition_date = $("#edition_date").val();
-	})
+	$("#title").off("change").on("change", function () { uploadModel.title = $("#title").val(); });
+	$("#date").off("change").on("change", function () { uploadModel.date = $("#date").val(); });
+	$("#type").off("change").on("change", function () { uploadModel.type = $("#type").val(); });
+	$("#media").off("change").on("change", function () { uploadModel.torrent.media = $(this).val(); });
 
-	$("#edition_pages").change(function(){
-		uploadModel.edition.edition_pages = $("#edition_pages").val();
-	})
+	$("#format").off("change").on("change", function () {
+		var selectedFormat = $(this).val();
+		uploadModel.torrent.format = selectedFormat;
+		$(".resolutions").hide();
 
-	$("#edition_img").change(function(){
-		uploadModel.edition.edition_img = $("#edition_img").val();
-	})
+		switch (selectedFormat) {
+			case "mp3":
+			case "FLAC":
+				$("#music_resolutions").show();
+				break;
+			case "mp4":
+			case "mkv (x264)":
+			case "mkv":
+				$("#video_resolutions").show();
+				break;
+			case "png":
+			case "JPEG":
+				$("#image_resolutions").show();
+				break;
+			case "PDF":
+				$("#pdf_resolutions").show();
+				break;
+		}
+		uploadModel.torrent.res = $(".resolutions:visible").val();
+	});
 
-	$("#edition_no").change(function(){
-		uploadModel.edition.edition_no = $("#edition_no").val()
-	})
+	$(".resolutions").off("change").on("change", function () {
+		uploadModel.torrent.res = $(this).val();
+	});
 
-	
+	$("#edition_publisher").off("change").on("change", function () { uploadModel.edition.edition_publisher = $("#edition_publisher").val(); });
+	$("#edition_title").off("change").on("change", function () { uploadModel.edition.edition_title = $("#edition_title").val(); });
+	$("#edition_date").off("change").on("change", function () { uploadModel.edition.edition_date = $("#edition_date").val(); });
+	$("#edition_pages").off("change").on("change", function () { uploadModel.edition.edition_pages = $("#edition_pages").val(); });
+	$("#edition_no").off("change").on("change", function () { uploadModel.edition.edition_no = $("#edition_no").val(); });
 
-	$("#add_author").click(function(e){
+	$("#create_author").off("click").on("click", function (e) {
 		e.preventDefault();
-
-      $("body").css("cursor", "progress");
-		$.post("/add_author", {name : $("#author_input").val()}, function(data){
-        $("body").css("cursor", "default");
-			addAuthor(data);
-		})
-	})
-
-
-	$("#create_author").off("click");
-	$("#create_author").click(function(e){
-		e.preventDefault();
-       $("body").css("cursor", "progress");
-		var retVal = confirm("Are you sure this author does not exist? Please create Author using APA format: Last name, Initials");
-           if( retVal === false ) {
-              return false;
-          }
-		$.post("/create_author", {name : $("#author_input").val()}, function(data){
-         $("body").css("cursor", "default");
-			addAuthor(data);
-		})
-	})
-
-	$("#classes_input").change(function(){
-		uploadModel.classes = $("#classes_input").val().split(",");		
-	})
-
-	$("#up_submit").off("click");
-	$("#up_submit").click(function(e){
-		e.preventDefault();
-    /*if($("#link_address").val() === ""){
-      alert("You must enter a valid LINK address, even if your torrent is in the Public Domain.")
-      return;
-    }*/
-		$("#up_submit").prop("disabled", true)
+		var nameVal = ($("#author_input").val() || "").trim();
+		if (!nameVal) return false;
 		$("body").css("cursor", "progress");
-		$.post("/upload/" + uploadModel.uuid, {size: uploadModel.torrent.size, APA : apa, type: uploadModel.type, edition_pages : uploadModel.edition.edition_pages, edition_publisher : uploadModel.edition.edition_publisher,
-		 date: uploadModel.date, title : uploadModel.title, authors : JSON.stringify(uploadModel.authors), torrent : JSON.stringify(uploadModel.torrent), 
-			edition_date : $("#edition_date").val(), edition_uuid : uploadModel.edition.edition_uuid, 
-			edition_title : uploadModel.edition.edition_title, edition_no : uploadModel.edition.edition_no, classes : JSON.stringify(uploadModel.classes)},
-			 function(data){
-			 	$("body").css("cursor", "default");
-			if(data.errors && data.errors.length > 0){
-				console.log(data.errors)
-				addError(data.errors[0].msg);
-       			alert(data.errors[0].msg)
-				$("#up_submit").prop("disabled", false)
-        return;
-			}
-			else{				
-				resetUpload();
-			}
-			if(data.uuid)
-				//postHealth();
-				TEMPEST.route("#node?label=source&uuid=" + data.uuid);
-			return false; 
-		})
-	})
+		var retVal = confirm("Are you sure this author does not exist? Please create Author using APA format: Last name, Initials");
+		if (retVal === false) {
+			$("body").css("cursor", "default");
+			return false;
+		}
+		$.post("/create_author", { name: nameVal }, function (data) {
+			$("body").css("cursor", "default");
+			addAuthor(data);
+		});
+	});
 
+	$("#classes_input").off("change").on("change", function () {
+		uploadModel.classes = $("#classes_input").val().split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+	});
+
+	$("#up_submit").off("click").on("click", function (e) {
+		e.preventDefault();
+		submitUploadPost();
+	});
 
 	initialized = true;
-
 }
 
-function resetUpload(){
+function resetUpload() {
 	$(".resolutions").hide();
 	$("#pdf_resolutions").show();
 	$(".newUpload").show();
-	$("#newUploadHeader a").text("")
+	$("#newUploadHeader a").text("");
 	authorCount = 0;
 
-	$("#edition_select").empty();
-	$("#edition_select").off("change");
+	$("#authors_area").empty();
+	$("#edition_select").empty().off("change").hide();
 	$(".torrentArea").empty();
-	uploadModel.torrent = {infoHash : "", media : "", format : ""};
+
+	window.uploadModel = window.uploadModel || {};
+	uploadModel.torrent = { infoHash: "", media: "", format: "", size: 0, webseed: "" };
 	uploadModel.uuid = undefined;
 	uploadModel.edition = {
-	edition_date : "",
-	edition_title : "",
-	edition_img : "",
-	edition_publisher : "",
-	edition_no : "",
-	edition_pages : "",
-	edition_uuid : null
+		edition_date: "",
+		edition_title: "",
+		edition_img: "",
+		edition_publisher: "",
+		edition_no: "",
+		edition_pages: "",
+		edition_uuid: null
 	};
-
 	uploadModel.editions = [];
 	uploadModel.date = "";
 	uploadModel.authors = [];
-	uploadModel.classes = []
+	uploadModel.classes = [];
 	uploadModel.title = "";
-
-	$(".merge_source").hide();
-	$("#merge_source_input").val("");
-	$("#uploadHeading a").text("Upload")
-
-	$("#MG").empty();
-
-	$(".torrent_a").remove();
-
-	$("#title").val("");
-	$("#date").val("");
-
-	$("#author_input").val("");
-	$(".removeAuthor").click();
-	$(".author_break").remove();
-
-	$("#upload_files").val(null);
-	$("#classes_input").val("");
-
-
-	$("#edition_publisher").val("");
-	$("#edition_pages").val("");
-	$("#edition_title").val("");
-	$("#edition_date").val("");
-	$("#edition_img").val("");
-	$("#edition_no").val("");
-
-	$("#edition_title").prop("disabled",false)
-	$("#edition_date").prop("disabled",false)
-	$("#edition_no").prop("disabled",false)
-	$("#edition_publisher").prop("disabled",false)
-	$("#edition_pages").prop("disabled",false)
-
-	//$("#tags_select").val("----")
-
-	$("#edition_check").prop("checked", false)
-	$("#edition").hide();
-
-	//$("#edition_select").append("<option selected value='Standard Edition'>Standard Edition</option>")
-	$("#edition_select").hide();
-	$(".existing_edition").hide();
-	//$("#media").val("ebook");
-	//$("#format").val("PDF")
-
-	$(".break").remove();
-
-	$("#type").empty();
-	$("#media").empty();
-	$("#format").empty();
-	$(".resolutions").empty();
-	$("#image_resolutions").val("");
-	$("#up_submit").prop("disabled", false)
-
-	//$("#errorsDiv").empty();
-}
+	uploadModel.publisher = "";
+	uploadModel.torrent.webseed = ""
+	uploadModel.coverUrl = "";
 	
+	$(".merge_source, .existing_edition, #edition").hide();
+	$("#merge_source_input, #MG").empty();
+	$("#uploadHeading a").text("Upload");
+	$(".torrent_a, .author_break, .break").remove();
+
+	$("#title, #date, #author_input, #classes_input, #publisher, #webseed, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_img, #edition_no, #image_resolutions").val("");
+	$("#upload_files").val(null);
+
+	$("#edition_title, #edition_date, #edition_no, #edition_publisher, #edition_pages").prop("disabled", false);
+	$("#edition_check").prop("checked", false);
+	$("#up_submit").prop("disabled", false);
+
+	populateSelectOptions(null);
+}
+
+function attachStyledAutocomplete($selector, appendTarget, ajaxConfig, colorCss, fontWeight, onSelect) {
+	var $targets = $($selector);
+	if (!$targets.length || !$.fn.autocomplete) return;
+
+	safeDestroyAutocomplete($targets);
+	$targets.css("color", colorCss);
+
+	$targets.each(function () {
+		var $input = $(this);
+		var instance = $input.autocomplete({
+			scroll: true,
+			appendTo: appendTarget,
+			minLength: 1,
+			source: function (request, response) {
+				$.ajax({
+					data: ajaxConfig.getParams(request, $input),
+					url: ajaxConfig.url,
+					type: "get",
+					success: function (data) {
+						response($.map(data || [], function (item) {
+							return {
+								label: ajaxConfig.formatLabel(item),
+								value: item.value
+							};
+						}));
+					}
+				});
+			},
+			select: function (event, ui) {
+				$(".mobile_menu").hide();
+				return onSelect(event, ui, $input);
+			}
+		}).autocomplete("instance");
+
+		if (instance) {
+			instance._renderItem = function (ul, item) {
+				var weightStyle = fontWeight ? "font-weight: " + fontWeight + ";" : "";
+				return $("<li>")
+					.append('<div class="ui-menu-item-wrapper" style="color: ' + colorCss + " !important; " + weightStyle + '">' + item.label + "</div>")
+					.appendTo(ul);
+			};
+		}
+	});
+}
+
+function uploadAutocomplete() {
+	var appendTarget = $("body");
+
+	attachStyledAutocomplete(
+		"#edition_publisher",
+		appendTarget,
+		{
+			url: "/search?field=search_publishers",
+			getParams: function (request) { return { term: request.term }; },
+			formatLabel: function (item) { return toTitleCase(decodeEntities(decodeEntities(item.label))); }
+		},
+		"darkviolet",
+		"bold",
+		function (_event, ui, $input) {
+			$input.val(ui.item.label).css("color", "darkviolet").trigger("change");
+			uploadModel.edition.edition_publisher = ui.item.label;
+			return false;
+		}
+	);
+
+	attachStyledAutocomplete(
+		"#publisher, .search_upload_publishers_input",
+		appendTarget,
+		{
+			url: "/search?field=search_publishers",
+			getParams: function (request) { return { term: request.term }; },
+			formatLabel: function (item) { return toTitleCase(decodeEntities(decodeEntities(item.label))); }
+		},
+		"darkviolet",
+		"bold",
+		function (_event, ui) {
+			var $pubs = $("#publisher, .search_upload_publishers_input");
+			$pubs.val(ui.item.label).css("color", "darkviolet").trigger("change");
+			uploadModel.edition.edition_publisher = ui.item.label;
+			uploadModel.publisher = ui.item.label;
+			return false;
+		}
+	);
+
+	attachStyledAutocomplete(
+		".search_upload_sources_input",
+		appendTarget,
+		{
+			url: "/search?field=search_sources",
+			getParams: function (request) { return { term: request.term }; },
+			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
+		},
+		"#000",
+		null,
+		function (_event, ui, $input) {
+			$input.val(ui.item.label).css("color", "#000");
+			uploadModel.title = ui.item.label;
+			if (ui.item && ui.item.value) {
+				setTimeout(function () {
+					openSourceUploadModal(ui.item.value);
+				}, 0);
+			}
+			return false;
+		}
+	);
+
+	attachStyledAutocomplete(
+		".search_upload_authors_input",
+		appendTarget,
+		{
+			url: "/search?field=search_authors&upload=true",
+			getParams: function (request) { return { term: (request.term || "").split(",")[0] }; },
+			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
+		},
+		"goldenrod",
+		null,
+		function (_event, ui) {
+			$(".search_upload_authors_input").val("").css("color", "goldenrod");
+			addAuthor({ uuid: ui.item.value, name: ui.item.label });
+			return false;
+		}
+	);
+
+	attachStyledAutocomplete(
+		".search_upload_classes_input",
+		appendTarget,
+		{
+			url: "/search?field=search_classes",
+			getParams: function (request) {
+				if (typeof getCommaSplice === "function") {
+					return { term: getCommaSplice(".search_upload_classes_input", request.term) };
+				}
+				var parts = (request.term || "").split(",");
+				return { term: parts[parts.length - 1].trim() };
+			},
+			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
+		},
+		"cyan",
+		null,
+		function (_event, ui, $input) {
+			var raw = $input.val() || "";
+			var parts = raw.split(",");
+			parts[parts.length - 1] = (parts.length > 1 ? " " : "") + ui.item.label;
+			$input.val(parts.join(",")).css("color", "cyan").trigger("change");
+			return false;
+		}
+	);
+}
+
+$(function () {
+	bindUploadModalController();
+});

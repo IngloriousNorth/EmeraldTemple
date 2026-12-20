@@ -150,6 +150,7 @@ function go() {
     $.get("../client/fragment/header.html", function(data){
         $("header").html(data);            
         headerAutocomplete();
+        uploadAutocomplete();
         assertSentinel();
 
         $.get("../client/fragment/hero.html", function(data){

@@ -1423,7 +1423,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
   check("date").trim().escape().isLength({max:256}), check("classes").trim().escape().toLowerCase().isLength({max:3000}), 
   check("torrent").trim().escape(),
    check("edition_title").trim().escape().isLength({max:256}), check("authors").trim().escape().isLength({max : 9000}), 
-   check("edition_uuid").trim().escape(),
+   check("edition_uuid").trim().escape(),check("coverUrl").trim().escape(),
    check("title").trim().escape().not().isEmpty().isLength({max : 256}).withMessage("Primary Source Title must be >0<= 256 characters"), async function(req,res){
   const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -1535,7 +1535,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {size : $size, res: $res, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {size : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
@@ -1554,6 +1554,8 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
           params["media"] = torrent.media;
           params["format"] = torrent.format;
           params["res"] = torrent.res;
+          params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
+          params["coverUrl"] = he.encode(req.body.coverUrl);
 
           if(authors && authors.length > 0){
             authors.forEach(function(author, i){  
@@ -1632,10 +1634,11 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), coverUrl : $coverUrl, created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
-            "})<-[di:DIST_AS]-(e) " 
+            "})"
+            query += "MERGE (t)<-[di:DIST_AS]-(e) " 
         }
         //(:Source)->(:Edition)->(:Torrent), also (:Publisher)->(:Edition). A Publisher is distinct from an Edition (since one publisher may connect to multiple Editions)
        
@@ -1655,6 +1658,8 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
       params["torrentRes"] = torrent.res;
       params["torrentSize"] = torrent.size;
       params["sourceType"] = he.encode(req.body.type)
+      params["coverUrl"] = he.encode(req.body.coverUrl);
+      params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
 
       var authors = JSON.parse(he.decode(req.body.authors));
 

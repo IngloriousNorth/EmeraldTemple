@@ -27,7 +27,7 @@
 	</ul><br>
 	<ul class="mobile_panel">
 		<!--<li><a class="TEMPEST upload" href="#upload">Upload</a></li>	!-->
-		
+		<li><a class="upload">Easy Upload</a></li>
 		<li><a class="TEMPEST privacy" href="#privacy">Privacy</a></li>
 		<li ><a class="DMCA" href="#">DMCA</a></li>
 		<!--<li><a class="TEMPEST mission" href="#mission">Mission Statement</a></li>!-->
@@ -38,6 +38,7 @@
 <div class="panel">
 	<ul>
 		<!--<li><a class="TEMPEST upload" href="#upload">Upload</a></li>!-->
+		<li><a class="upload">Easy Upload</a></li>
 
 		<li><a class="TEMPEST privacy" href="#privacy">Privacy</a></li>
 		<li ><a class="DMCA" href="#">DMCA</a></li>
@@ -76,4 +77,8 @@
 	e.preventDefault();
 	alert("This is a legal torrent site which is intended to educate the public thru the indexing of public domain infoHashes. Please send DMCA complaints, including the torrent infoHash, to the Designated Copyright Agent at: ingloriousnorth@gmail.com, and propagate.info will promptly remove the infoHash from view.")
 })
+
+	$(".upload").on("click", function(e){
+		alert("Simply drag-drop a public domain File, and fill out the Upload Form.")
+	})
 </script>
