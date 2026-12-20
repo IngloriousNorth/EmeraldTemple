@@ -4,7 +4,7 @@ function DL(infoHash, webseed) {
     console.log("Downloading: " + infoHash)
 
 
-    client.add(getMagnetURI(infoHash), {urlList : webseed, announce : ["wss://tracker.openbittorrent.com", "wss://tracker.webtorrent.dev"]}, (torrent) => {
+    client.add(getMagnetURI(infoHash, webseed), {urlList : webseed, announce : ["wss://tracker.openbittorrent.com", "wss://tracker.webtorrent.dev"]}, (torrent) => {
         insertTorrent(infoHash, torrent);
 
         const interval = setInterval(function(){

@@ -310,7 +310,6 @@ function assertTr(record, edition_torrent, apaHtml){
         timeSince(edition_torrent.torrent.properties.created_at) +
         " ago</td>";*/
 
-      console.log(edition_torrent.torrent.properties.webseed)
       tr +=
         "<td>" +
           "<a" +

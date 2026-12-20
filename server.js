@@ -1041,10 +1041,6 @@ app.get("/search", check("term").trim().escape(), check("field").not().isEmpty()
         term = remove_stopwords(term);
     }
 
-    if (term.toLowerCase() === "propagate" || term.toLowerCase() === "propagateinfo") {
-        term = "propagate.info";
-    }
-
     // 2. Clean and Sanitize
     term = term.replace(/[:!;]/g, "");
 
@@ -1065,12 +1061,12 @@ app.get("/search", check("term").trim().escape(), check("field").not().isEmpty()
 
     switch (req.query.field) {
         case "search_sources":
-            query = "CALL db.index.fulltext.queryNodes('source_name', $sourceName) YIELD node " +
+            query = "CALL db.index.fulltext.queryNodes('sourceName', $sourceName) YIELD node " +
                     "MATCH (s:Source)-[]->(e:Edition)-[]->(t:Torrent {deleted : false}) WHERE s.uuid = node.uuid " +
                     "RETURN DISTINCT s";
             break;
         case "search_authors":
-            query = "CALL db.index.fulltext.queryNodes('authorSearch', $authorName) YIELD node " +
+            query = "CALL db.index.fulltext.queryNodes('authorName', $authorName) YIELD node " +
                     "MATCH (a:Author)-[:AUTHOR]->(:Source) ";
             if (req.query.upload !== "true") {
                 query += "-[]->(e:Edition)-[]->(t:Torrent {deleted : false}) ";
@@ -1078,8 +1074,7 @@ app.get("/search", check("term").trim().escape(), check("field").not().isEmpty()
             query += "WHERE a.uuid = node.uuid RETURN DISTINCT a";
             break;
         case "search_classes":
-            query = "CALL db.index.fulltext.queryNodes('classes', $className) YIELD node " +
-                    "MATCH (c:Class)-[]->(s:Source)-[]->(e:Edition)-[]->(t:Torrent {deleted : false}) WHERE c.uuid = node.uuid " +
+            query = "MATCH (c:Class {name : $className})-[]->(s:Source)-[]->(e:Edition)-[]->(t:Torrent {deleted : false}) WHERE c.uuid = node.uuid " +
                     "RETURN DISTINCT c";
             break;
         case "search_publishers":
