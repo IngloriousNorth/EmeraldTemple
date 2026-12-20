@@ -15,11 +15,23 @@ import neo4j from 'neo4j-driver'
 
 import he from "he";
 
-import {uri, user, password} from './config.js'
 import cb_scribe from "./js/cb_scribe.js"
 
-const driver = neo4j.driver(uri, neo4j.auth.basic(user, password))
+import fs from 'fs';
 
+if (fs.existsSync('.env')) {
+  process.loadEnvFile('.env');
+}
+
+const uri = process.env.URI;
+const user = process.env.USER;
+const password = process.env.PASSWORD;
+
+if (!uri || !user || !password) {
+  throw new Error('Missing required env vars: URI, USER, PASSWORD');
+}
+
+const driver = neo4j.driver(uri, neo4j.auth.basic(user, password));
 import path from 'path';
 
 import bodyParser from 'body-parser'
@@ -33,7 +45,15 @@ app.use(express.static(path.join(__dirname, 'static')));
 
 import { check, query, validationResult } from 'express-validator';
 
-
+// Helper so errors don't leak Neo4j sessions across warm invocations
+async function runQuery(cypher, params = {}) {
+  const session = driver.session();
+  try {
+    return await session.run(cypher, params);
+  } finally {
+    await session.close();
+  }
+}
 
 var stopwords = ['i','me','my','myself','we','our','ours','ourselves','you','your','yours','yourself','yourselves','he','him','his','himself','she','her','hers','herself','it','its','itself','they','them','their','theirs','themselves','what','which','who','whom','this','that','these','those','am','is','are','was','were','be','been','being','have','has','had','having','do','does','did','doing','a','an','the','and','but','if','or','because','as','until','while','of','at','by','for','with','about','against','between','into','through','during','before','after','above','below','to','from','up','down','in','out','on','off','over','under','again','further','then','once','here','there','when','where','why','how','all','any','both','each','few','more','most','other','some','such','no','nor','not','only','own','same','so','than','too','very','s','t','can','will','just','don','should','now']
 
@@ -1717,11 +1737,12 @@ app.get('/procWeltgeist', async (req, res) => {
     }
 });
 
-app.get('*', function(req, res, next) {
+export default app;
 
-  res.sendFile(path.join(__dirname, '/static/index.html'));
-
-});
-
-app.listen(3000, "0.0.0.0");
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Server started at http://localhost:${port}`);
+  });
+}
 console.log('Server started at http://localhost:3000');
