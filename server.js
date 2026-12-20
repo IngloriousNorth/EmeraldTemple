@@ -125,11 +125,11 @@ app.post("/sentinel/:uuid", check("obelisk").trim().escape(), check("uuid").trim
       return res.json({ errors: errors.array() });
   }
 
-  var propositional_content = []
+  /*var propositional_content = []
   const aten = JSON.parse(he.decode(req.body.obelisk));
   aten.forEach(function(sol){
     propositional_content.push(sol.name);
-  })
+  })*/
 
   const uuid = req.params.uuid;
 
@@ -156,6 +156,7 @@ app.post("/sentinel/:uuid", check("obelisk").trim().escape(), check("uuid").trim
 
 function quantumMermaid(len, cb) {
     if (len === 0) {
+        console.error("len === 0"); 
         return cb(0, false);
     }
     
@@ -164,7 +165,7 @@ function quantumMermaid(len, cb) {
         path: '/qrng_api/qrng?length=1&format=HEX'
     };
 
-    let finished = false;
+    let finished = false;   
 
     const fallbackRandom = (errorType) => {
         if (finished) return;
@@ -198,7 +199,7 @@ function quantumMermaid(len, cb) {
             try {
                 const json = JSON.parse(body);
                 if (json.qrn) {
-                    console.info(json.qrn);
+                    console.info(json.qrn)
                     cb(mermaidHex(json.qrn, len), true);
                 } else {
                     fallbackRandom('JSON parsing was incomplete or missing data');

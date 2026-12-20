@@ -1158,11 +1158,15 @@ h1 a, h1 a:visited{
     box-sizing: border-box;
 }
 
+#city{
+  font-family:"Noto Sans Egyptian Hieroglyphs";
+}
+
 /* Place the <a> link underneath, spanning across both columns */
 #road {
     position:fixed;
     font-size:16px;
-    background-color:seagreen;
+    background-color:navy !important;
     color:goldenrod;
     border-radius:7px;
     right:5px;
