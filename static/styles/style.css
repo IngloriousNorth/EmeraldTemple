@@ -1107,7 +1107,7 @@ h1 a, h1 a:visited{
 }
 
 .adv_show input::placeholder{
-  color:gold !important;
+  color:goldenrod !important;
 }
 
 .adv_show input{
@@ -1234,8 +1234,8 @@ h1 a, h1 a:visited{
 #road {
     position:fixed;
     font-size:16px;
-    background-color:navy !important;
-    color:goldenrod;
+    background-color:darkgoldenrod !important;
+    color:navy !important;
     border-radius:7px;
     right:5px;
     top:52px;
@@ -1853,7 +1853,7 @@ h2 span a{
 }
 
 .panel li a, .panel li a:visited, .mobile_panel li a, .mobile_panel li a:visited{
-  color:goldenrod;
+  color:darkgoldenrod;
   font-family:"JetBrains Mono", sans-serif;
 }
 

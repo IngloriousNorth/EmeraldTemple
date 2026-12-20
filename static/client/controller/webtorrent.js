@@ -1,10 +1,10 @@
-function DL(infoHash) {    
+function DL(infoHash, webseed) {    
     assertProgress();
     assertOutput(infoHash);
     console.log("Downloading: " + infoHash)
 
 
-    client.add(getMagnetURI(infoHash), (torrent) => {
+    client.add(getMagnetURI(infoHash), {urlList : webseed, announce : ["wss://tracker.openbittorrent.com", "wss://tracker.webtorrent.dev"]}, (torrent) => {
         insertTorrent(infoHash, torrent);
 
         const interval = setInterval(function(){

@@ -311,7 +311,7 @@ function seedUploadFiles(fileList) {
 }
 
 function submitUploadPost() {
-	var targetUuid = uploadModel.uuid || "";
+	var targetUuid = uploadModel.uuid || "undefined";
 	var webseedVal = ($("#webseed").val() || "").trim();
 	var coverUrl = ($("#edition_img").val() || "").trim();
 

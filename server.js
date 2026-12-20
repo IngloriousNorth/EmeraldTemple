@@ -436,14 +436,14 @@ app.post("/torrents/adv_search", check("res").trim().escape().isLength({max : 25
         query += "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false AND s.type = $type ";
     }
     if (sTitle) {
-        query += "CALL db.index.fulltext.queryNodes('source_name', $title) YIELD node AS nodeTitle " +
+        query += "CALL db.index.fulltext.queryNodes('sourceName', $title) YIELD node AS nodeTitle " +
                  "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false AND s.uuid = nodeTitle.uuid ";
     } else {
         query += "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false ";
     }
 
     if (sAuthor) {
-        query += "WITH s CALL db.index.fulltext.queryNodes('authorSearch', $author) YIELD node AS nodeAuthor " +
+        query += "WITH s CALL db.index.fulltext.queryNodes('authorName', $author) YIELD node AS nodeAuthor " +
                  "MATCH (a1:Author)-[:AUTHOR]->(s) WHERE a1.uuid = nodeAuthor.uuid ";
     }
 
@@ -488,7 +488,7 @@ app.post("/torrents/adv_search", check("res").trim().escape().isLength({max : 25
 
         // --- TITLE MATCH ---
         query += (sTitle && sTitle.trim().length > 0) ? `
-            CALL db.index.fulltext.queryNodes('source_name', $title) YIELD node AS titleNode
+            CALL db.index.fulltext.queryNodes('sourceName', $title) YIELD node AS titleNode
             WHERE titleNode = s
             RETURN s AS result
         ` : 'RETURN null AS result ';
@@ -498,7 +498,7 @@ app.post("/torrents/adv_search", check("res").trim().escape().isLength({max : 25
         // --- AUTHOR MATCH ---
         query += (sAuthor && sAuthor.trim().length > 0) ? `
             WITH s
-            CALL db.index.fulltext.queryNodes('authorSearch', $author) YIELD node AS a
+            CALL db.index.fulltext.queryNodes('authorName', $author) YIELD node AS a
             MATCH (a)-[:AUTHOR]->(authorSource:Source)
             WHERE authorSource = s
             RETURN s AS result
@@ -520,7 +520,7 @@ app.post("/torrents/adv_search", check("res").trim().escape().isLength({max : 25
         // --- CLASS MATCH ---
         query += (req.body.classes && req.body.classes.length > 0) ? `
             WITH s
-            MATCH (c:Class)-[:TAGS]->(classSource:Source) 
+            MATCH (c:Class)-[:TAGS]->(className:Source) 
             WHERE c.name IN $classes AND classSource = s
             RETURN s AS result
         ` : 'RETURN null AS result ';
@@ -1718,11 +1718,7 @@ app.get('/procWeltgeist', async (req, res) => {
     }
 });
 
-export default app;
-
-if (!process.env.VERCEL) {
   const port = process.env.PORT || 3000;
   app.listen(port, "0.0.0.0", () => {
     console.log(`Server started at http://localhost:${port}`);
   });
-}

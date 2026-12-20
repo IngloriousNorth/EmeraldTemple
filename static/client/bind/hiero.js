@@ -27,7 +27,7 @@ function assertHero(currentFile) {
     $("#hero").append($option);
 
     // Trigger the download immediately when the file is first added
-    DL(currentFile.infohash);
+    DL(currentFile.infohash, currentFile.webseed);
 
     const $hero = $("#hero");
     const $aten = $(".hiero");
