@@ -178,10 +178,10 @@ function ensureUploadModal() {
 					</div>
 					<div id="newEdition">
 						<input type="text" id="publisher" class="search_upload_publishers_input" placeholder="Publisher (e.g., Penguin Classics)" />
-						<input type="text" id="edition_title" placeholder="Edition / volume title (e.g., 2nd Revised Edition)" />
-						<input type="text" id="edition_no" placeholder="Issue / volume number (e.g., Vol. 1, No. 3)" />
+						<input type="text" id="edition_title" placeholder="Ed./Trans./Vol." />
+						<input type="text" id="edition_no" placeholder="No. (e.g. No. 3)" />
 						<input type="text" id="edition_date" placeholder="Edition year (e.g., 2021)" />
-						<input type="text" id="edition_pages" placeholder="Page count or range (e.g., 416 pp. or 12–45)" />
+						<input type="text" id="edition_pages" placeholder="Page range (e.g., 416 pp. or 12–45)" />
 					</div>
 				</div>
 
