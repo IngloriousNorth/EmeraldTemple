@@ -698,7 +698,7 @@ input{
 }
 
 .ui-autocomplete .ui-menu-item {
-  background-color: #03fc6c;
+  background-color: lightseagreen;
   text-align: justify;
   font-size: 19px;
   padding: 0px;
@@ -1116,7 +1116,7 @@ h1 a, h1 a:visited{
 
 .adv_show select{
   background-color:goldenrod;
-  color:#03fc6c;
+  color:palevioletred;
 }
 
 .adv_search{
@@ -1162,16 +1162,16 @@ h1 a, h1 a:visited{
 #road {
     position:fixed;
     font-size:16px;
-    background-color:goldenrod;
-    color:gold;
+    background-color:seagreen;
+    color:goldenrod;
     border-radius:7px;
-    padding:13px;
     right:5px;
-    top:55px;
+    top:52px;
 }
 
 #road:hover{
-  color:#50C777;
+  color:gold;
+  font-weight:bold;
 }
 
 #pyr{
@@ -1625,7 +1625,7 @@ div.TEMPEST {
   font-family:"Rationale", sans-serif !important;
   font-size:18px !important;
   text-shadow:none !important;
-  color:darkgoldenrod !important;
+  color:#000 !important;
   text-align:left !important;
 }
 
@@ -1708,14 +1708,14 @@ canvas:-webkit-full-screen {
 
 
 
-#enter, #graph_search, #adv_submit, .upload button, #sentinel{
+#enter, #graph_search, #adv_submit, .upload button, #sentinel, #road{
   border:2px solid #03fc6c;
   background:dimgray;
   box-shadow:2px 2px 3px gold !important;
   color:#42f58c;
   font-family:"JetBrains Mono", system-ui;
   font-size:21px;
-  width:101px;
+  width:200px;
   margin-bottom:13px;
   font-variant:small-caps;
   margin:0 auto;
@@ -1725,7 +1725,7 @@ canvas:-webkit-full-screen {
   text-align:center;
 }
 
-#enter:hover, #graph_search:hover, #adv_submit:hover, .upload button:hover, #sentinel:hover{
+#enter:hover, #graph_search:hover, #adv_submit:hover, .upload button:hover, #sentinel:hover, #road{
   box-shadow:3px 4px 3px skyblue;  
   font-weight:bold;
   background-color:darkgoldenrod;
