@@ -12,7 +12,7 @@ function resolveCoverUrl(record, sourceUuid, defaultImg) {
         if (sourceNode.coverUrl === "NO_COVER") {
             return defaultImg;
         }
-        return sourceNode.coverUrl;
+        return decodeEntities(sourceNode.coverUrl);
     }
 
     // 2. Fallback to default asset if no cover exists yet

@@ -1517,7 +1517,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
       async function newUpload(){
 
-          query += 'MERGE (s:Source {name : $sourceTitle, snatches: toFloat(0), top10: DATETIME(), count : 0, ' +
+          query += 'MERGE (s:Source {name : $sourceTitle, coverUrl : $coverUrl, snatches: toFloat(0), top10: DATETIME(), count : 0, ' +
           'type: $sourceType, date: $sourceDate, adjDate : $adjDate, uuid : randomUUID(), updated : toFloat(TIMESTAMP()), ' +
           'created_at: toFloat(TIMESTAMP())}) ' +
 
@@ -1616,7 +1616,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
        if(torrent.infoHash){
             query += 'MATCH (s:Source {uuid : $uniqueID}) ' +
-            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME() " +
+            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
             'WITH s ' +
             // 1. Find or create the node based on the UUID provided
             "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
@@ -1634,7 +1634,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), webseed : $webseed, coverUrl : $coverUrl, created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), webseed : $webseed, created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
             "})"
