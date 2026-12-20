@@ -1535,7 +1535,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {size : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {size : $size, res: $res, webseed : $webseed, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
@@ -1634,7 +1634,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), coverUrl : $coverUrl, created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {snatches: toFloat(0), webseed : $webseed, coverUrl : $coverUrl, created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
             "})"
