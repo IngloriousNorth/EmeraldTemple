@@ -198,6 +198,7 @@ function quantumMermaid(len, cb) {
             try {
                 const json = JSON.parse(body);
                 if (json.qrn) {
+                    console.info(json.qrn);
                     cb(mermaidHex(json.qrn, len), true);
                 } else {
                     fallbackRandom('JSON parsing was incomplete or missing data');

@@ -47,10 +47,8 @@ export default {
 
 	    query += `MATCH (n {uuid : $uuid})--(c:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)-[:TAGS]->(n2:Source)
 	    	  -[]->(:Edition)-[]->(t:Torrent) WHERE t.deleted = false
-	          AND n <> n2 
-	          AND c <> c2
-	        
-	        RETURN n2 LIMIT 256
+	        AND c2 <> c AND n <> n2
+	        RETURN DISTINCT n2 LIMIT 30
 	    `;
 		
 
