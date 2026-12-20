@@ -60,7 +60,7 @@ function graph(data) {
             let label = (field.labels && field.labels.length > 0) ? field.labels[0] : "";
             let rawName = decodeEntities(decodeEntities(field.properties.name || ""));
             
-            if (isHieroglyph) {
+            /*if (isHieroglyph) {
                 let tempDiv = document.createElement('div');
                 tempDiv.innerHTML = field.properties.html_entity || "";
                 let glyphSymbol = tempDiv.textContent || tempDiv.innerText || rawName;
@@ -74,8 +74,8 @@ function graph(data) {
                     color: "darkgoldenrod", 
                     val: 4 
                 });
-            }
-            else if (label === "Source") {
+            }*/
+            if (label === "Source") {
                 nodeUUIDs.push(id);
                 var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#000" });
@@ -163,14 +163,14 @@ function graph(data) {
     if (data && data.gData) {
         data.gData.forEach(function(record) {
             var s            = record._fields[0];
-            var h            = record._fields[1];
+            //var h            = record._fields[1];
             var authorPairs  = record._fields[2];
             var classPairs   = record._fields[3];
             var publisherPairs = record._fields[4];
             var connectedSources = record._fields[5];
 
             // Primary Source links
-            if (h) addSafeLinkEntity(s, h);
+            //if (h) addSafeLinkEntity(s, h);
             processPairs(authorPairs, s, false);  // author -> s
             processPairs(classPairs, s, true);    // s -> class
             processPairs(publisherPairs, s, true); // s -> publisher
@@ -180,9 +180,9 @@ function graph(data) {
                 connectedSources.forEach(item => {
                     if (!item || !item.source) return;
                     let s2 = item.source;
-                    let h_s2 = item.hieroglyph;
+                    //let h_s2 = item.hieroglyph;
 
-                    if (h_s2) addSafeLinkEntity(s2, h_s2);
+                    //if (h_s2) addSafeLinkEntity(s2, h_s2);
                     processPairs(item.authorPairs, s2, false);
                     processPairs(item.classPairs, s2, true);
                     processPairs(item.publisherPairs, s2, true);

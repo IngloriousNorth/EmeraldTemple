@@ -1746,4 +1746,3 @@ if (!process.env.VERCEL) {
     console.log(`Server started at http://localhost:${port}`);
   });
 }
-console.log('Server started at http://localhost:3000');
