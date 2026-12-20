@@ -497,19 +497,33 @@ function graphRenderAR(selector) {
 
 function enableMouseRaycaster(sceneEl) {
     const cameraEl = sceneEl.querySelector('[camera]') || (sceneEl.camera && sceneEl.camera.el);
-    
-    if (cameraEl) {
-        cameraEl.setAttribute('cursor', 'rayOrigin: mouse');
-        cameraEl.setAttribute('raycaster', 'objects: *');
+    if (!cameraEl) return;
 
-        if (sceneEl.resize) {
-            sceneEl.resize();
+    // Tag A-Frame entities that wrap graph nodes/objects if present
+    const candidates = sceneEl.querySelectorAll('a-entity');
+    let taggedCount = 0;
+    candidates.forEach((el) => {
+        if (el === cameraEl || el.hasAttribute('camera')) return;
+        const obj = el.object3D;
+        if (obj && obj.children && obj.children.length > 0) {
+            el.setAttribute('data-raycastable', '');
+            taggedCount++;
         }
-        
-        const cursorComp = cameraEl.components.cursor;
-        if (cursorComp && cursorComp.updateCanvasBounds) {
-            cursorComp.updateCanvasBounds();
-        }
+    });
+
+    cameraEl.setAttribute('cursor', 'rayOrigin: mouse');
+    cameraEl.setAttribute(
+        'raycaster',
+        taggedCount > 0 ? 'objects: [data-raycastable]' : 'objects: a-entity'
+    );
+
+    if (sceneEl.resize) {
+        sceneEl.resize();
+    }
+
+    const cursorComp = cameraEl.components && cameraEl.components.cursor;
+    if (cursorComp && cursorComp.updateCanvasBounds) {
+        cursorComp.updateCanvasBounds();
     }
 }
 

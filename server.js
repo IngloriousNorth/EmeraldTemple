@@ -17,12 +17,8 @@ import he from "he";
 
 import cb_scribe from "./js/cb_scribe.js"
 
-import fs from 'fs';
-
-if (fs.existsSync('.env')) {
-  process.loadEnvFile('.env');
-}
-
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env', override: true });
 const uri = process.env.URI;
 const user = process.env.USER;
 const password = process.env.PASSWORD;
@@ -46,14 +42,6 @@ app.use(express.static(path.join(__dirname, 'static')));
 import { check, query, validationResult } from 'express-validator';
 
 // Helper so errors don't leak Neo4j sessions across warm invocations
-async function runQuery(cypher, params = {}) {
-  const session = driver.session();
-  try {
-    return await session.run(cypher, params);
-  } finally {
-    await session.close();
-  }
-}
 
 var stopwords = ['i','me','my','myself','we','our','ours','ourselves','you','your','yours','yourself','yourselves','he','him','his','himself','she','her','hers','herself','it','its','itself','they','them','their','theirs','themselves','what','which','who','whom','this','that','these','those','am','is','are','was','were','be','been','being','have','has','had','having','do','does','did','doing','a','an','the','and','but','if','or','because','as','until','while','of','at','by','for','with','about','against','between','into','through','during','before','after','above','below','to','from','up','down','in','out','on','off','over','under','again','further','then','once','here','there','when','where','why','how','all','any','both','each','few','more','most','other','some','such','no','nor','not','only','own','same','so','than','too','very','s','t','can','will','just','don','should','now']
 
@@ -145,7 +133,7 @@ app.post("/sentinel/:uuid", check("obelisk").trim().escape(), check("uuid").trim
 
   const uuid = req.params.uuid;
 
-  cb_scribe.warp(driver, uuid, propositional_content, function(data){
+  cb_scribe.warp(driver, uuid, function(data){
               console.log(data.records[0])
     
       quantumMermaid(data.records.length, function(index, isQuantum){

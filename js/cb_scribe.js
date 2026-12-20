@@ -1,10 +1,10 @@
 export default {
 	// 1. Source-based recommendation (Original)
-	 warp: function(driver, uuid, propositional_content, cb){
+	 warp: function(driver, uuid, cb){
 	 	const mahoo = this.mahoo;
 	 	var query = ""
 	 	
-	 	const sentinel = `
+	 	/*const sentinel = `
 	 		UNWIND $notion AS hName
 	 		MATCH (h:Hieroglyph {name : hName})<-[:CB_SCRIBE]-(c:Class)
 	 		MATCH (c)-[:TAGS]->(s:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]-(t:Torrent) WHERE t.deleted = false
@@ -43,9 +43,9 @@ export default {
 	    }
 	    else{
 	    	query += sentinel;
-	    }
+	    }*/
 
-	    query += `-[:CB_SCRIBE]->(h:Hieroglyph)<-[:CB_SCRIBE]-(n)-[:CB_SCRIBE]->(h2:Hieroglyph)<-[:CB_SCRIBE]-(n2)
+	    query += `MATCH (n {uuid : $uuid})--(c:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)->[:TAGS]->(n2:Source)
 	    WHERE (n2:Source OR n2:Author OR n2:Class OR n2:Publisher) 
 	          AND s <> n2 
 	          AND c <> n2
