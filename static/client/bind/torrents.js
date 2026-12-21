@@ -442,10 +442,9 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-apa='" + cleanApa + "'" + // Store the citation here
            " data-format='" + edition_torrent.torrent.properties.format + "'" +
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
-           " data-webseed='" + JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))) + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
            " class='webtorrent' href='webtorrent'>WebTorrent</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))), cleanApa) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
            "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>.Torrent</a> " +
            "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"
       tr += "<td>" +

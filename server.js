@@ -1423,7 +1423,7 @@ app.get("/upload/:uuid", check("uuid").trim().escape().isLength({max:256}), func
   "WITH s,p,a,e,c, {title : e.title, date: e.date, pages : e.pages, img: e.img, uuid: e.uuid, publisher: p.name} AS edition " +
   "OPTIONAL MATCH (t:Torrent)<-[:DIST_AS]-(e) " +
   "RETURN s.name AS title, COLLECT(DISTINCT {uuid: a.uuid, name : a.name}) AS author, COLLECT(DISTINCT c.name) AS classes, s.date AS date, " +
-  "collect(DISTINCT edition) AS editions, COLLECT(DISTINCT t) AS torrents, s.type AS type, s.coverUrl AS coverUrl"
+  "collect(DISTINCT edition) AS editions, COLLECT(DISTINCT t) AS torrents, s.type AS type"
 
   params["uniqueID"] = req.params.uuid;
 
@@ -1457,6 +1457,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
     var torrent = JSON.parse(he.decode(req.body.torrent));
 
+    console.log(util.inspect(torrent));
     if(!torrent.infoHash){
         return res.json({errors : [{msg: "No infoHash found, please upload a legal file to be processed by WebTorrent!"}]})
     }
@@ -1636,7 +1637,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
        if(torrent.infoHash){
             query += 'MATCH (s:Source {uuid : $uniqueID}) ' +
-            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
+            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME() " +
             'WITH s ' +
             // 1. Find or create the node based on the UUID provided
             "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
@@ -1678,7 +1679,6 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
       params["torrentRes"] = torrent.res;
       params["torrentSize"] = torrent.size;
       params["sourceType"] = he.encode(req.body.type)
-      params["coverUrl"] = he.encode(req.body.coverUrl);
       params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
       params["hex"] = torrent.hex;
 

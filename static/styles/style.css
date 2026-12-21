@@ -672,10 +672,6 @@ thead tr{
   margin-right:0px !important;
 }
 
-.torrentsTable td{
-  border-bottom:1px dotted silver;
-}
-
 .child{
   border-bottom:3px solid lightseagreen;
 }
@@ -1403,7 +1399,7 @@ h2 span a{
   color:black;
   text-shadow:1px 2px gold;
   font-size:18px !important;
-  font-family:"Headland One", serif !important;
+  font-family:"Cinzel Decorative", serif !important;
   text-align:center !important;
   font-variant:small-caps;
   width:111px;
@@ -1426,7 +1422,7 @@ a.TEMPEST:hover{
 }
 
 .ui-menu .ui-menu-item-wrapper.ui-state-active {
-    background: #777 !important;
+    background: palegoldenrod !important;
     font-weight:italic !important;
     color:gold !important; /* Adjust text color for readability */
 }
@@ -1683,7 +1679,7 @@ header{
 }
 
 .silver{
-  color:silver !important; /* EXTREMELY IMPORTANT */
+  color:dimgray; !important; /* EXTREMELY IMPORTANT */
 }
 
 table.dataTable tr.dtrg-group th{
@@ -1752,7 +1748,11 @@ div.TEMPEST {
 .torrentsTable a{
   letter-spacing:2px;
   text-decoration:underline;
+  font-size:15px;
+  padding-bottom:14px;
+  display:block;
   font-family:"Cinzel Decorative", system-ui !important;
+  text-shadow:2px 2px dimgray;
 }
 
 .authors_area div a{
@@ -1865,6 +1865,7 @@ h2 span a{
   padding-top:14px;
   text-shadow: 1px 2px darkgoldenrod;
   letter-spacing:4px;
+  font-variant:small-caps;
 }
 
 .dt-length{

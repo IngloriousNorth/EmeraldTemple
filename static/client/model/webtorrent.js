@@ -4,7 +4,7 @@ var interval = null;
 var wired = false;
 
 
-function getMagnetURI(infoHash, webseed, APA) {
+function getMagnetURI(infoHash) {
     var trackers = [
         'wss://tracker.webtorrent.dev',
         'wss://tracker.openwebtorrent.com',
@@ -16,16 +16,5 @@ function getMagnetURI(infoHash, webseed, APA) {
         return '&tr=' + encodeURIComponent(tr);
     }).join('');
 
-    var wsParams = '';
-    var seeds = Array.isArray(webseed) ? webseed : (webseed ? [webseed] : []);
-    seeds.forEach(function(url) {
-        var trimmed = (url || '').trim();
-        if (trimmed) {
-            wsParams += '&ws=' + encodeURIComponent(trimmed);
-        }
-    });
-
-    console.info(APA);
-
-    return 'magnet:?xt=urn:btih:' + encodeURIComponent(infoHash) + trParams + wsParams + "&dn=" + APA;
+    return 'magnet:?xt=urn:btih:' + encodeURIComponent(infoHash) + trParams;
 }
