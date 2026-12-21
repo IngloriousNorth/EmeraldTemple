@@ -2369,7 +2369,7 @@ div.TEMPEST.webtorrent{
     border-collapse: separate !important; 
     border-spacing: 0; /* Prevents gaps between cells when separate */
     
-    box-shadow: 2px 3px 2px black;
+    box-shadow: 2px 3px 2px dimgray;
     
     /* 2. Set your border radius */
     border-radius: 13px; 
