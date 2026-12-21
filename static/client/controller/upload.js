@@ -498,10 +498,7 @@ function patchTorrentUrlListOnTheFly(torrentMeta, webseedVal, cleanApa) {
 		: (typeof getMagnetURI === "function" ? getMagnetURI(torrentMeta.infoHash, trimmedSeed) : "#");
 
 	$("#MG")
-		.data("torrentBlobUrl", torrentBlobURL)
-		.empty()
-		.append('<br><a href="' + torrentBlobURL + '" download="' + safeFileName + '">[Torrent]</a>')
-		.append("&nbsp;<a href='" + magnetHref + "'>[magnetURI]</a>");
+		.append("Please download and seed the MagnetURI or .Torrent on the subsequent page, using a WebTorrent-enabled Desktop client.")
 }
 
 function seedUploadFiles(fileList) {
