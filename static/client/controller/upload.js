@@ -44,7 +44,6 @@ function createEmptyUploadModel() {
 			format: "",
 			res: "",
 			size: 0,
-			webseed: "",
 			hex: "",
 			rawBytes: null
 		}
@@ -84,27 +83,8 @@ function safeDestroyAutocomplete($el) {
 	});
 }
 
-function extractSourceCoverUrl(data, record) {
-	var editions = (record && Array.isArray(record._fields) && Array.isArray(record._fields[4]))
-		? record._fields[4]
-		: [];
-	var firstEdition = editions[0] || {};
-	var candidate =
-		(data && (data.coverUrl || data.edition_img || data.img)) ||
-		(record && (record.coverUrl || record.edition_img || record.img)) ||
-		(record && Array.isArray(record._fields) && (record._fields[5] || record._fields[7])) ||
-		firstEdition.img ||
-		firstEdition.edition_img ||
-		firstEdition.coverUrl ||
-		"";
-	if (typeof candidate !== "string") return "";
-	var trimmed = candidate.trim();
-	if (!trimmed || trimmed === "null" || trimmed === "undefined") return "";
-	try {
-		return decodeEntities(decodeEntities(trimmed));
-	} catch (_) {
-		return trimmed;
-	}
+function extractSourceCoverUrl(record) {
+	return decodeEntities(decodeEntities(record._fields[7].coverUrl));
 }
 
 function setEditionSectionVisible(show, showNewEdition) {
@@ -302,7 +282,6 @@ function ensureUploadModal() {
 					</div>
 				</div>
 
-				<input type="url" id="webseed" placeholder="WebSeed URL (optional, https://example.com/file.pdf)" />
 				<input type="url" id="edition_img" placeholder="Cover image URL (https://...)" />
 				<input type="file" id="upload_files" multiple />
 				<div class="torrentArea"></div>
@@ -513,45 +492,6 @@ function bencodeEncode(value) {
 	return out;
 }
 
-function patchTorrentUrlListOnTheFly(torrentMeta, webseedVal, cleanApa) {
-	var sourceBytes = torrentMeta.rawBytes || hexToBytes(torrentMeta.hex);
-	if (!sourceBytes) return;
-
-	var decoded = bencodeDecode(sourceBytes);
-	var trimmedSeed = String(webseedVal || "").trim();
-	var resolvedName = String(cleanApa || torrentMeta.name || torrentMeta.infoHash || "torrent").trim();
-
-	if (trimmedSeed) {
-		decoded["url-list"] = [trimmedSeed];
-	} else {
-		delete decoded["url-list"];
-	}
-
-	var patchedBytes = bencodeEncode(decoded);
-	torrentMeta.name = resolvedName;
-	torrentMeta.rawBytes = patchedBytes;
-	torrentMeta.hex = hex(patchedBytes);
-
-	var prevUrl = $("#MG").data("torrentBlobUrl");
-	if (prevUrl) {
-		URL.revokeObjectURL(prevUrl);
-	}
-	var torrentBlob = new Blob([patchedBytes], { type: "application/x-bittorrent" });
-	var torrentBlobURL = URL.createObjectURL(torrentBlob);
-	var safeFileName = resolvedName.replace(/[<>:"/\\|?*]+/g, "_") + ".torrent";
-
-	var magnetHref = (typeof getMagnetURI === "function" && getMagnetURI.length >= 3)
-		? getMagnetURI(torrentMeta.infoHash, trimmedSeed, resolvedName)
-		: (typeof getMagnetURI === "function" ? getMagnetURI(torrentMeta.infoHash, trimmedSeed) : "#");
-
-	$("#MG")
-		.data("torrentBlobUrl", torrentBlobURL)
-		.empty()
-		.append('<br><a href="' + torrentBlobURL + '" download="' + safeFileName + '">[Torrent]</a>')
-		.append("&nbsp;<a href='" + magnetHref + "'>[magnetURI]</a>")
-		.append("<br>Please download and seed the MagnetURI or .Torrent on the subsequent page, using a WebTorrent-enabled Desktop client.");
-}
-
 function seedUploadFiles(fileList) {
 	if (!fileList || !fileList.length) return;
 
@@ -564,8 +504,6 @@ function seedUploadFiles(fileList) {
 	uploadModel.torrent = uploadModel.torrent || {};
 	uploadModel.torrent.size = totalSize;
 
-	var webseedVal = ($("#webseed").val() || "").trim();
-	uploadModel.torrent.webseed = webseedVal;
 
 	var defaultWsTrackers = (window.WebTorrent && window.WebTorrent.WEBTORRENT_ANNOUNCE)
 		? window.WebTorrent.WEBTORRENT_ANNOUNCE
@@ -589,38 +527,31 @@ function seedUploadFiles(fileList) {
 	}
 
 	client.seed(fileList, seedOptions, function (torrent) {
-		var currentWebseed = ($("#webseed").val() || "").trim() || webseedVal;
 		var rawBytes = torrent.torrentFile ? new Uint8Array(torrent.torrentFile) : null;
 		var cleanApa = buildUploadCleanApa() || torrent.name || torrent.infoHash;
 
 		uploadModel.torrent.infoHash = torrent.infoHash;
 		uploadModel.torrent.name = cleanApa;
-		uploadModel.torrent.webseed = currentWebseed;
 		uploadModel.torrent.rawBytes = rawBytes;
 		uploadModel.torrent.hex = hex(rawBytes);
 
-		patchTorrentUrlListOnTheFly(uploadModel.torrent, currentWebseed, cleanApa);
 	});
 }
 
 function submitUploadPost() {
 	var targetUuid = uploadModel.uuid || "undefined";
-	var webseedVal = ($("#webseed").val() || "").trim();
 	var coverUrl = ($("#edition_img").val() || "").trim();
 
 	window.uploadModel = window.uploadModel || createEmptyUploadModel();
 	uploadModel.torrent = uploadModel.torrent || {};
 	uploadModel.edition = uploadModel.edition || {};
 
-	uploadModel.torrent.webseed = webseedVal;
 	uploadModel.edition.edition_img = coverUrl;
 	uploadModel.coverUrl = coverUrl;
 
 	var cleanApa = buildUploadCleanApa() || uploadModel.torrent.name || uploadModel.torrent.infoHash;
 	uploadModel.torrent.name = cleanApa;
-	uploadModel.torrent.webseed = webseedVal;
 
-	patchTorrentUrlListOnTheFly(uploadModel.torrent, webseedVal, cleanApa);
 
 	var torrentPayload = Object.assign({}, uploadModel.torrent);
 	delete torrentPayload.rawBytes;
@@ -630,7 +561,6 @@ function submitUploadPost() {
 
 	$.post("/upload/" + targetUuid, {
 		size: uploadModel.torrent.size,
-		webseed: webseedVal,
 		coverUrl: coverUrl,
 		edition_img: coverUrl,
 		type: uploadModel.type,
@@ -796,9 +726,7 @@ function loadSourceForUploadModal(sourceUuid) {
 			$("#title").val(decodeEntities(decodeEntities(data.record._fields[0]))).trigger("change");
 			$("#date").val(decodeEntities(decodeEntities(data.record._fields[3]))).trigger("change");
 
-			var matchedCoverUrl = extractSourceCoverUrl(data, data.record);
-			uploadModel.coverUrl = matchedCoverUrl;
-			uploadModel.edition.edition_img = matchedCoverUrl;
+			var matchedCoverUrl = extractSourceCoverUrl(data.record);
 			$("#edition_img").val(matchedCoverUrl).trigger("change");
 
 			$("#authors_area").empty();
@@ -999,10 +927,6 @@ function htmlUpload() {
 		seedUploadFiles(this.files);
 	});
 
-	$("#webseed").off("change input").on("change input", function () {
-		uploadModel.torrent.webseed = $(this).val().trim();
-	});
-
 	$("#edition_img").off("change input").on("change input", function () {
 		var val = $(this).val().trim();
 		uploadModel.edition.edition_img = val;
@@ -1098,7 +1022,7 @@ function resetUpload() {
 	$("#uploadHeading a").text("Upload").attr("href", "#upload");
 	$(".torrent_a, .author_break, .break").remove();
 
-	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #webseed, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_img, #edition_no, #image_resolutions")
+	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_img, #edition_no, #image_resolutions")
 		.val("")
 		.removeAttr("data-uuid")
 		.css("color", "");

@@ -1423,14 +1423,14 @@ app.get("/upload/:uuid", check("uuid").trim().escape().isLength({max:256}), func
   "WITH s,p,a,e,c, {title : e.title, date: e.date, pages : e.pages, img: e.img, uuid: e.uuid, publisher: p.name} AS edition " +
   "OPTIONAL MATCH (t:Torrent)<-[:DIST_AS]-(e) " +
   "RETURN s.name AS title, COLLECT(DISTINCT {uuid: a.uuid, name : a.name}) AS author, COLLECT(DISTINCT c.name) AS classes, s.date AS date, " +
-  "collect(DISTINCT edition) AS editions, COLLECT(DISTINCT t) AS torrents, s.type AS type"
+  "collect(DISTINCT edition) AS editions, COLLECT(DISTINCT t) AS torrents, s.type AS type, s.coverUrl AS coverUrl"
 
   params["uniqueID"] = req.params.uuid;
 
   session.run(query , params).then(data => {
     session.close();
 
-    return res.json({record : data.records[0], captcha: res.recaptcha, atlsd: req.user ? req.user.atlsd : ""});
+    return res.json({record : data.records[0]});
   })
 })
 
@@ -1554,7 +1554,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {torrentHex : $hex, size : $size, res: $res, webseed : $webseed, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {torrentHex : $hex, size : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
@@ -1654,7 +1654,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, snatches: toFloat(0), webseed : $webseed, created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
             "})"
