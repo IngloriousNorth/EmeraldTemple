@@ -147,7 +147,7 @@ function initializeTorrents(table ,cb) {
                     
                     var numPeers = 0;
                     record._fields[2].forEach(function(edition_torrent) {
-                        var currentApa = assertAPACitation(record, edition_torrent);
+                        var currentApa = formatAPACitationHTML(record, edition_torrent);
                         
                         // 1. Generate ONLY the single <tr> for THIS specific torrent
                         var singleTrRow = assertTr(record, edition_torrent, currentApa);

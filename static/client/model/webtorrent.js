@@ -4,7 +4,7 @@ var interval = null;
 var wired = false;
 
 
-function getMagnetURI(infoHash, webseed) {
+function getMagnetURI(infoHash, webseed, APA) {
     var trackers = [
         'wss://tracker.webtorrent.dev',
         'wss://tracker.openwebtorrent.com',
@@ -25,5 +25,7 @@ function getMagnetURI(infoHash, webseed) {
         }
     });
 
-    return 'magnet:?xt=urn:btih:' + encodeURIComponent(infoHash) + trParams + wsParams;
+    console.info(APA);
+
+    return 'magnet:?xt=urn:btih:' + encodeURIComponent(infoHash) + trParams + wsParams + "&dn=" + APA;
 }

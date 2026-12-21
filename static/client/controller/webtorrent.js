@@ -1,23 +1,44 @@
-function DL(infoHash, webseed) {    
+function DL(currentFile) {
     assertProgress();
-    assertOutput(infoHash);
-    console.log("Downloading: " + infoHash)
+    console.log("[WT] Downloading.");
 
+    function hexToBytes(hex) {
+        if(!hex || hex === "undefined") throw new Error("No Hex");
+        var clean = String(hex || "").trim().replace(/^0x/i, "");
+        if (!clean || clean.length % 2 !== 0 || /[^0-9a-f]/i.test(clean)) {
+            return null;
+        }
+        var out = new Uint8Array(clean.length / 2);
+        for (var i = 0; i < out.length; i++) {
+            out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+        }
+        return out;
+    }
 
-    client.add(getMagnetURI(infoHash, webseed), {urlList : webseed, announce : ["wss://tracker.openbittorrent.com", "wss://tracker.webtorrent.dev"]}, (torrent) => {
-        insertTorrent(infoHash, torrent);
+    let torrent;
+    try{
+        torrent = hexToBytes(currentFile.hex);
+    }
+    catch(err){
+        console.error(err);
+        torrent = getMagnetURI(currentFile.infohash, currentFile.webseed, currentFile.apa)
+    }
 
-        const interval = setInterval(function(){
+    console.info(torrent);
+    // intended with public domain, educational use-case --> Open Source = Legal
+    client.add(torrent, (torrent) => {
+        assertOutput(torrent.infoHash);
+
+        insertTorrent(torrent.infoHash, torrent);
+
+        torrent._progressInterval = setInterval(function () {
             onProgress(torrent);
+        }, 500);
 
-        },500);
-
-        console.log("DOWNLOADED METADATA")
-
-        
+        console.log("DOWNLOADED METADATA");
 
         // Sort files by sequence number
-        torrent.files.sort(function(a, b) {
+        torrent.files.sort(function (a, b) {
             const matchA = a.name.match(/_(\d+)_/) || a.name.match(/(\d+)/);
             const matchB = b.name.match(/_(\d+)_/) || b.name.match(/(\d+)/);
             const valA = matchA ? parseInt(matchA[1], 10) : 0;
@@ -26,18 +47,14 @@ function DL(infoHash, webseed) {
         });
 
         // Initial render of files
-        torrent.files.forEach(function(file, index) {
+        torrent.files.forEach(function (file, index) {
             assertFile(file, torrent.infoHash, index);
         });
 
-        torrent.on('done', function(){
-           onDone(torrent);
-
+        torrent.on("done", function () {
+            onDone(torrent);
         });
-    })        
-
-    
-    
+    });
 }
 
 function onDone(torrent) {  

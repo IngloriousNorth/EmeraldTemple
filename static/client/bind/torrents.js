@@ -98,67 +98,108 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
   ];
 }
 
+function normalizeNoSpacing(text) {
+  return String(text || "").replace(/\b(No\.)(?=[^\s])/gi, "$1 ");
+}
 
-function assertAPACitation(record, edition_torrent){
+function stripHtmlToPlainText(html) {
+  var raw = normalizeNoSpacing(html || "");
+  if (typeof document !== "undefined") {
+    var temp = document.createElement("div");
+    temp.innerHTML = raw;
+    return normalizeNoSpacing(temp.textContent || temp.innerText || "")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,:;)\]])/g, "$1")
+      .replace(/([(\[])\s+/g, "$1")
+      .trim();
+  }
+  return normalizeNoSpacing(raw.replace(/<[^>]*>/g, ""))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function formatAPACitationHTML(record, edition_torrent) {
+  var source = record._fields[0].properties || {};
+  var authors = record._fields[1] || [];
+  var edition = (edition_torrent && edition_torrent.edition && edition_torrent.edition.properties) || {};
+  var publisher = (edition_torrent && edition_torrent.publisher) || null;
+
   var publisherHtml = "";
   var formerPart = ""; // Authors + Date + Title
 
   // 1. Build Former Part (Authors)
-  record._fields[1].forEach(function(field, i) {
-      formerPart += decodeEntities(field.properties.name);
-      if (record._fields[1][i + 1]) formerPart += ", ";
-      else formerPart += (field.properties.name && !field.properties.name.endsWith(".")) ? ". " : " ";
+  authors.forEach(function (field, i) {
+    var authorName = normalizeNoSpacing(decodeEntities(field.properties.name || ""));
+    formerPart += authorName;
+    if (authors[i + 1]) {
+      formerPart += ", ";
+    } else {
+      formerPart += (field.properties.name && !field.properties.name.endsWith(".")) ? ". " : " ";
+    }
   });
 
   // 2. Build Former Part (Date)
-  if (!record._fields[0].properties.date && edition_torrent.edition.properties.date) {
-      formerPart += "(" + decodeEntities(edition_torrent.edition.properties.date) + "). ";
-  } else {
-      formerPart += record._fields[0].properties.date ?
-          "(" + decodeEntities(record._fields[0].properties.date) +
-          (edition_torrent.edition.properties.date && edition_torrent.edition.properties.date !== record._fields[0].properties.date ?
-              "/" + decodeEntities(edition_torrent.edition.properties.date) + "). " : "). ") : "";
+  var sourceDate = source.date ? normalizeNoSpacing(decodeEntities(source.date)) : "";
+  var editionDate = edition.date ? normalizeNoSpacing(decodeEntities(edition.date)) : "";
+
+  if (!sourceDate && editionDate) {
+    formerPart += "(" + editionDate + "). ";
+  } else if (sourceDate) {
+    formerPart += "(" + sourceDate +
+      (editionDate && editionDate !== sourceDate ? "/" + editionDate + "). " : "). ");
   }
 
   // 3. Build Former Part (Source Title)
-  formerPart += !["Journal Article", "Essay"].includes(record._fields[0].properties.type) ?
-      "<span class='italics'>" + decodeEntities(record._fields[0].properties.name) + "</span>. " :
-      decodeEntities(record._fields[0].properties.name) + ". ";
+  var sourceTitle = normalizeNoSpacing(decodeEntities(source.name || ""));
+  formerPart += !["Journal Article", "Essay"].includes(source.type)
+    ? "<span class='italics'>" + sourceTitle + "</span>. "
+    : sourceTitle + ". ";
 
   // 4. Build Publisher HTML
-  if (edition_torrent.publisher && edition_torrent.publisher.properties.name) {
-      var pubName = toTitleCase(decodeEntities(decodeEntities(edition_torrent.publisher.properties.name)));
-      publisherHtml = "<a id='edition_span_publisher' class='TEMPEST node publisher' href='#node?label=publisher&uuid=" +
-          edition_torrent.publisher.properties.uuid + "'>" + toTitleCase(pubName) + "</a>" +
-          (pubName.endsWith(".") ? "" : (record._fields[0].properties.type !== "Journal Article" ? ". " : ", "));
+  if (publisher && publisher.properties && publisher.properties.name) {
+    var pubName = normalizeNoSpacing(toTitleCase(decodeEntities(decodeEntities(publisher.properties.name))));
+    publisherHtml = "<a id='edition_span_publisher' class='TEMPEST node publisher' href='#node?label=publisher&uuid=" +
+      publisher.properties.uuid + "'>" + toTitleCase(pubName) + "</a>" +
+      (pubName.endsWith(".") ? "" : (source.type !== "Journal Article" ? ". " : ", "));
   }
 
   // 5. Build Remainder (Edition info)
   var remainderPart = "";
-  if (edition_torrent.edition.properties.title && edition_torrent.edition.properties.title !== "") {
-      remainderPart += decodeEntities(edition_torrent.edition.properties.title);
-      if (!edition_torrent.edition.properties.title.endsWith(".")) remainderPart += (record._fields[0].properties.type !== "Journal Article" ? ". " : "");
-      else remainderPart += " ";
+  if (edition.title && edition.title !== "") {
+    var editionTitle = normalizeNoSpacing(decodeEntities(edition.title));
+    remainderPart += editionTitle;
+    if (!edition.title.endsWith(".")) {
+      remainderPart += (source.type !== "Journal Article" ? ". " : "");
+    } else {
+      remainderPart += " ";
+    }
   }
 
-  if (edition_torrent.edition.properties.no) {
-      remainderPart += "(" + decodeEntities(edition_torrent.edition.properties.no) + ")";
-      if (edition_torrent.edition.properties.pages) remainderPart += ": ";
+  var editionNo = edition.no ? normalizeNoSpacing(decodeEntities(edition.no)) : "";
+  var editionPages = edition.pages ? normalizeNoSpacing(decodeEntities(edition.pages)) : "";
+
+  if (editionNo) {
+    remainderPart += "(" + editionNo + ") ";
+    if (editionPages) remainderPart += ": ";
   }
-  if (edition_torrent.edition.properties.pages) {
-      remainderPart += edition_torrent.edition.properties.no ?
-          decodeEntities(edition_torrent.edition.properties.pages) + "." :
-          ", " + edition_torrent.edition.properties.pages + ".";
+  if (editionPages) {
+    remainderPart += editionNo
+      ? editionPages + "."
+      : ", " + editionPages + ".";
   }
 
   // Construct Final APA Segmented Logic
   var citationHtml = "<span class='apa-former'>" + formerPart + "</span>";
-  if (record._fields[0].properties.type === "Journal Article") {
-      citationHtml += " <span class='apa-publisher-wrap'>" + publisherHtml + remainderPart + "</span>";
+  if (source.type === "Journal Article") {
+    citationHtml += " <span class='apa-publisher-wrap'>" + publisherHtml + remainderPart + "</span>";
   } else {
-      citationHtml += " <span class='apa-publisher-wrap'>" + remainderPart + publisherHtml + "</span>";
+    citationHtml += " <span class='apa-publisher-wrap'>" + remainderPart + publisherHtml + "</span>";
   }
   return citationHtml;
+}
+
+function assertAPACitation(record, edition_torrent) {
+  return stripHtmlToPlainText(formatAPACitationHTML(record, edition_torrent));
 }
 
 
@@ -299,6 +340,51 @@ function assertAdvButton(){
   })
 }
 
+function hexToBytes(hex) {
+  var clean = String(hex || "").trim().replace(/^0x/i, "");
+  if (!clean || clean.length % 2 !== 0 || /[^0-9a-f]/i.test(clean)) {
+    return null;
+  }
+  var out = new Uint8Array(clean.length / 2);
+  for (var i = 0; i < out.length; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+function downloadTorrentHex(hex, fileName) {
+  var bytes = hexToBytes(hex);
+  if (!bytes) return false;
+
+  var blob = new Blob([bytes], { type: "application/x-bittorrent" });
+  var url = URL.createObjectURL(blob);
+
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = (fileName || "download") + ".torrent";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+  return true;
+}
+
+if (typeof document !== "undefined" && !window._torrentHexDownloadBound) {
+  window._torrentHexDownloadBound = true;
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest("a.torrent_download") : null;
+    if (!link) return;
+    e.preventDefault();
+    var hex = link.getAttribute("data-hex") || "";
+    var name = link.getAttribute("data-filename") || link.getAttribute("data-infohash") || "download";
+    downloadTorrentHex(hex, name);
+  });
+}
+
 function assertTr(record, edition_torrent, apaHtml){
   if(edition_torrent.torrent){
     const cleanApa = apaHtml.replace(/<[^>]*>?/gm, '');
@@ -309,7 +395,6 @@ function assertTr(record, edition_torrent, apaHtml){
         "<td class='here'>" +
         timeSince(edition_torrent.torrent.properties.created_at) +
         " ago</td>";*/
-
       tr +=
         "<td>" +
           "<a" +
@@ -319,9 +404,12 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-apa='" + cleanApa + "'" + // Store the citation here
            " data-format='" + edition_torrent.torrent.properties.format + "'" +
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
+           " data-webseed='" + JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))) + "'" +
+           " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
            " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[magnetURI]</a>" + 
-           "<a href='#' id='torrent_infoHash' data-webseed='" + JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))) + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))), cleanApa) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[magnetURI]</a>" + 
+           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>[.Torrent]</a> " +
+           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"

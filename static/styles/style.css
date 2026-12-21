@@ -92,8 +92,8 @@ footer{
 
 .hiero{
   font-size:40px;
-  color:gold;
-  text-shadow:1px 1px #03fc6c;
+  color:black;
+  text-shadow:1px 2px dimgray;
   position:absolute;
   top:0px;
   font-family:"Noto Sans Egyptian Hieroglyphs", system-ui;
@@ -1067,12 +1067,12 @@ h1 a, h1 a:visited{
   color:whitesmoke;
   position:fixed;
   text-decoration:none;
-  top:0px;
+  top:4px;
   display:block;
-  letter-spacing:4px;
+  letter-spacing:9px;
   height:92px;
   left:5px;
-  font-family:"Oswald", system-ui !important;
+  font-family:"Cinzel Decorative", system-ui !important;
 
 
 }
@@ -1132,7 +1132,11 @@ h1 a, h1 a:visited{
   grid-column:1;
 }
 
-
+.upload-modal-dialogue button{
+  background-color:goldenrod;
+  color:white;
+  border:1px solid gold;
+}
 
 /* Force the type dropdown to start on Row 2 */
 
@@ -1535,14 +1539,14 @@ footer{
 
 
 
-.magnetURI, a.webtorrent, #torrent_infoHash{
+.magnetURI, a.webtorrent, #torrent_infoHash, .torrent_download{
   color:darkgoldenrod;
   display:block;
   padding:6px;
   padding-left:0px;
 }
 
-.magnetURI:hover, a.webtorrent:hover, #torrent_infoHash:hover{
+.magnetURI:hover, a.webtorrent:hover, #torrent_infoHash:hover, .torrent_download:hover{
   color:seagreen;
 }
 
