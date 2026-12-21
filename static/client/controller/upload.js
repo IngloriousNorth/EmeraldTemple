@@ -24,14 +24,12 @@ function createEmptyUploadModel() {
 		date: "",
 		type: "",
 		publisher: "",
-		coverUrl: "",
 		authors: [],
 		classes: [],
 		editions: [],
 		edition: {
 			edition_date: "",
 			edition_title: "",
-			edition_img: "",
 			edition_publisher: "",
 			edition_no: "",
 			edition_pages: "",
@@ -44,7 +42,6 @@ function createEmptyUploadModel() {
 			format: "",
 			res: "",
 			size: 0,
-			webseed: "",
 			hex: "",
 			rawBytes: null
 		}
@@ -53,9 +50,9 @@ function createEmptyUploadModel() {
 
 function extractAutocompleteUuid(item, $input) {
 	if (item) {
-		if (item.value) return item.value;
 		if (item.uuid) return item.uuid;
 		if (item.id) return item.id;
+		if (item.value && /^[0-9a-f-]{8,}$/i.test(String(item.value))) return item.value;
 	}
 	return ($input && ($input.attr("data-uuid") || $input.data("uuid"))) || "";
 }
@@ -84,10 +81,6 @@ function safeDestroyAutocomplete($el) {
 	});
 }
 
-function extractSourceCoverUrl(data, record) {
-	return decodeEntities(decodeEntities(record._fields[7].properties.coverUrl));
-}
-
 function setEditionSectionVisible(show, showNewEdition) {
 	var $edition = $("#uploadModal #edition");
 	var $newEdition = $("#uploadModal #newEdition");
@@ -96,9 +89,12 @@ function setEditionSectionVisible(show, showNewEdition) {
 
 	if (show) {
 		$edition.css("display", "block").show();
-		if ($select.children("option").length > 0) {
-			$existing.show();
-			$select.show();
+		if ($select.children("option").length > 1) {
+			$existing.css("display", "block").show();
+			$select.css("display", "block").show();
+		} else {
+			$existing.hide();
+			$select.hide();
 		}
 		if (showNewEdition !== false) {
 			$newEdition.css("display", "block").show();
@@ -107,6 +103,8 @@ function setEditionSectionVisible(show, showNewEdition) {
 		}
 	} else {
 		$newEdition.hide();
+		$existing.hide();
+		$select.hide();
 		$edition.hide();
 	}
 }
@@ -179,9 +177,8 @@ function ensureUploadModal() {
 				font-weight: 600;
 				cursor: pointer;
 			}
-
-			#uploadModal button:hover{
-				border:2px solid gold
+			#uploadModal button:hover {
+				border: 2px solid gold;
 			}
 			#uploadModal .upload-modal-close {
 				border: 0;
@@ -327,12 +324,18 @@ function openUploadModal(overrideUuid) {
 
 function openSourceUploadModal(sourceUuid) {
 	if (!sourceUuid) return;
-	var existing = document.getElementById("uploadModal");
-	if (existing) {
-		existing.remove();
+	var modal = ensureUploadModal();
+	window.uploadModel = window.uploadModel || createEmptyUploadModel();
+
+	if (!initialized) {
+		initializeUpload(sourceUuid);
+	} else {
+		loadSourceForUploadModal(sourceUuid);
 	}
-	initialized = false;
-	openUploadModal(sourceUuid);
+
+	modal.classList.add("is-open");
+	modal.setAttribute("aria-hidden", "false");
+	document.body.style.overflow = "hidden";
 }
 
 function closeUploadModal() {
@@ -379,158 +382,46 @@ function hex(torrentFile) {
 	return bytesToHex(torrentFile);
 }
 
-function hexToBytes(hexStr) {
-	var clean = String(hexStr || "").trim().replace(/^0x/i, "");
-	if (!clean || clean.length % 2 !== 0 || /[^0-9a-f]/i.test(clean)) {
-		return null;
+function resolveWebTorrentClient() {
+	if (typeof client !== "undefined" && client && typeof client.seed === "function") {
+		return client;
 	}
-	var out = new Uint8Array(clean.length / 2);
-	for (var i = 0; i < out.length; i++) {
-		out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+	if (window.client && typeof window.client.seed === "function") {
+		return window.client;
 	}
-	return out;
+	if (window.wtClient && typeof window.wtClient.seed === "function") {
+		return window.wtClient;
+	}
+	return null;
 }
 
-// Bencode helpers that preserve raw binary values (like `info` and `pieces`)
-function bencodeDecode(bytes) {
-	var latin1 = new TextDecoder("latin1");
-	var pos = 0;
-	var STRING_KEYS = {
-		"announce": true,
-		"comment": true,
-		"created by": true,
-		"encoding": true,
-		"publisher": true,
-		"publisher-url": true
-	};
-
-	function readBytes(len) {
-		var slice = bytes.subarray(pos, pos + len);
-		pos += len;
-		return slice;
-	}
-
-	function parseValue(expectedKey) {
-		var token = bytes[pos];
-		if (token === 100) { // 'd'
-			pos++;
-			var dict = {};
-			while (bytes[pos] !== 101) { // 'e'
-				var key = latin1.decode(readBytes(readLength()));
-				dict[key] = parseValue(key);
-			}
-			pos++;
-			return dict;
-		}
-		if (token === 108) { // 'l'
-			pos++;
-			var list = [];
-			while (bytes[pos] !== 101) { // 'e'
-				list.push(parseValue(expectedKey));
-			}
-			pos++;
-			return list;
-		}
-		if (token === 105) { // 'i'
-			pos++;
-			var end = bytes.indexOf(101, pos); // 'e'
-			var num = Number(latin1.decode(bytes.subarray(pos, end)));
-			pos = end + 1;
-			return num;
-		}
-		var raw = readBytes(readLength());
-		if (expectedKey === "url-list" || STRING_KEYS[expectedKey]) {
-			return new TextDecoder("utf-8").decode(raw);
-		}
-		return new Uint8Array(raw);
-	}
-
-	function readLength() {
-		var colon = bytes.indexOf(58, pos); // ':'
-		var len = Number(latin1.decode(bytes.subarray(pos, colon)));
-		pos = colon + 1;
-		return len;
-	}
-
-	return parseValue("");
-}
-
-function bencodeEncode(value) {
-	var encoder = new TextEncoder();
-	var chunks = [];
-
-	function writeBytes(b) {
-		chunks.push(encoder.encode(b.length + ":"), b);
-	}
-
-	function writeValue(v) {
-		if (v instanceof Uint8Array) {
-			writeBytes(v);
-		} else if (typeof v === "number") {
-			chunks.push(encoder.encode("i" + Math.trunc(v) + "e"));
-		} else if (Array.isArray(v)) {
-			chunks.push(encoder.encode("l"));
-			v.forEach(writeValue);
-			chunks.push(encoder.encode("e"));
-		} else if (v && typeof v === "object") {
-			chunks.push(encoder.encode("d"));
-			Object.keys(v).sort().forEach(function (k) {
-				var keyBytes = encoder.encode(k);
-				chunks.push(encoder.encode(keyBytes.length + ":"), keyBytes);
-				writeValue(v[k]);
-			});
-			chunks.push(encoder.encode("e"));
-		} else {
-			writeBytes(encoder.encode(String(v == null ? "" : v)));
-		}
-	}
-
-	writeValue(value);
-	var total = chunks.reduce(function (sum, c) { return sum + c.length; }, 0);
-	var out = new Uint8Array(total);
-	var offset = 0;
-	chunks.forEach(function (c) {
-		out.set(c, offset);
-		offset += c.length;
-	});
-	return out;
-}
-
-function patchTorrentUrlListOnTheFly(torrentMeta, webseedVal, cleanApa) {
-	var sourceBytes = torrentMeta.rawBytes || hexToBytes(torrentMeta.hex);
-	if (!sourceBytes) return;
-
-	var decoded = bencodeDecode(sourceBytes);
-	var trimmedSeed = String(webseedVal || "").trim();
-	var resolvedName = String(cleanApa || torrentMeta.name || torrentMeta.infoHash || "torrent").trim();
-
-	if (trimmedSeed) {
-		decoded["url-list"] = [trimmedSeed];
-	} else {
-		delete decoded["url-list"];
-	}
-
-	var patchedBytes = bencodeEncode(decoded);
-	torrentMeta.name = resolvedName;
-	torrentMeta.rawBytes = patchedBytes;
-	torrentMeta.hex = hex(patchedBytes);
-
+function renderTorrentLinks(torrentMeta) {
 	var prevUrl = $("#MG").data("torrentBlobUrl");
 	if (prevUrl) {
 		URL.revokeObjectURL(prevUrl);
+		$("#MG").removeData("torrentBlobUrl");
 	}
-	var torrentBlob = new Blob([patchedBytes], { type: "application/x-bittorrent" });
-	var torrentBlobURL = URL.createObjectURL(torrentBlob);
+
+	var resolvedName = String(torrentMeta.name || torrentMeta.infoHash || "torrent").trim();
 	var safeFileName = resolvedName.replace(/[<>:"/\\|?*]+/g, "_") + ".torrent";
+	var magnetHref = typeof getMagnetURI === "function"
+		? getMagnetURI(torrentMeta.infoHash, resolvedName)
+		: "#";
 
-	var magnetHref = (typeof getMagnetURI === "function" && getMagnetURI.length >= 3)
-		? getMagnetURI(torrentMeta.infoHash, trimmedSeed, resolvedName)
-		: (typeof getMagnetURI === "function" ? getMagnetURI(torrentMeta.infoHash, trimmedSeed) : "#");
+	var $mg = $("#MG").empty();
+	if (torrentMeta.infoHash) {
+		$mg.append('<div class="infohash-readout">infoHash: <code>' + torrentMeta.infoHash + "</code></div>");
+	}
 
-	$("#MG")
-		.data("torrentBlobUrl", torrentBlobURL)
-		.empty()
-		.append('<br><a href="' + torrentBlobURL + '" download="' + safeFileName + '">[Torrent]</a>')
+	if (torrentMeta.rawBytes) {
+		var torrentBlob = new Blob([torrentMeta.rawBytes], { type: "application/x-bittorrent" });
+		var torrentBlobURL = URL.createObjectURL(torrentBlob);
+		$mg
+			.data("torrentBlobUrl", torrentBlobURL)
+			.append('<br><a href="' + torrentBlobURL + '" download="' + safeFileName + '">[Torrent]</a>');
+	}
+
+	$mg
 		.append("&nbsp;<a href='" + magnetHref + "'>[magnetURI]</a>")
 		.append("<br>Please download and seed the MagnetURI or .Torrent here, or on the subsequent page, using a WebTorrent-enabled Desktop client.");
 }
@@ -546,9 +437,28 @@ function seedUploadFiles(fileList) {
 	window.uploadModel = window.uploadModel || createEmptyUploadModel();
 	uploadModel.torrent = uploadModel.torrent || {};
 	uploadModel.torrent.size = totalSize;
+	uploadModel.torrent.infoHash = "";
+	uploadModel.torrent.hex = "";
+	uploadModel.torrent.rawBytes = null;
 
-	var webseedVal = ($("#webseed").val() || "").trim();
-	uploadModel.torrent.webseed = webseedVal;
+	if (fileList.length === 1 && /\.torrent$/i.test(fileList[0].name)) {
+		fileList[0].arrayBuffer().then(function (buf) {
+			var bytes = new Uint8Array(buf);
+			uploadModel.torrent.rawBytes = bytes;
+			uploadModel.torrent.hex = hex(bytes);
+			uploadModel.torrent.name = fileList[0].name.replace(/\.torrent$/i, "");
+			renderTorrentLinks(uploadModel.torrent);
+		});
+		return;
+	}
+
+	var wt = resolveWebTorrentClient();
+	if (!wt) {
+		$("#MG").text("WebTorrent client is not initialized yet—cannot compute infoHash.");
+		return;
+	}
+
+	$("#MG").text("Hashing files & generating infoHash...");
 
 	var defaultWsTrackers = (window.WebTorrent && window.WebTorrent.WEBTORRENT_ANNOUNCE)
 		? window.WebTorrent.WEBTORRENT_ANNOUNCE
@@ -562,48 +472,38 @@ function seedUploadFiles(fileList) {
 		"udp://explodie.org:6969/announce"
 	];
 
-	var allTrackers = defaultWsTrackers.concat(udpTrackers, [
-		"wss://tracker.webtorrent.dev"
-	]);
+	var seedOptions = {
+		announce: defaultWsTrackers.concat(udpTrackers, ["wss://tracker.webtorrent.dev"])
+	};
 
-	var seedOptions = { announce: allTrackers };
-	if (webseedVal) {
-		seedOptions.urlList = [webseedVal];
+	try {
+		wt.seed(fileList, seedOptions, function (torrent) {
+			if (!torrent || !torrent.infoHash) {
+				$("#MG").text("Failed to generate infoHash.");
+				return;
+			}
+
+			var rawBytes = torrent.torrentFile ? new Uint8Array(torrent.torrentFile) : null;
+			var cleanApa = buildUploadCleanApa() || torrent.name || torrent.infoHash;
+
+			uploadModel.torrent.infoHash = torrent.infoHash;
+			uploadModel.torrent.rawBytes = rawBytes;
+			uploadModel.torrent.hex = rawBytes ? hex(rawBytes) : "";
+			uploadModel.torrent.name = torrent.files[0].name;
+
+			renderTorrentLinks(uploadModel.torrent);
+		});
+	} catch (err) {
+		$("#MG").text("Error seeding files: " + (err && err.message ? err.message : err));
 	}
-
-	client.seed(fileList, seedOptions, function (torrent) {
-		var currentWebseed = ($("#webseed").val() || "").trim() || webseedVal;
-		var rawBytes = torrent.torrentFile ? new Uint8Array(torrent.torrentFile) : null;
-		var cleanApa = buildUploadCleanApa() || torrent.name || torrent.infoHash;
-
-		uploadModel.torrent.infoHash = torrent.infoHash;
-		uploadModel.torrent.name = cleanApa;
-		uploadModel.torrent.webseed = currentWebseed;
-		uploadModel.torrent.rawBytes = rawBytes;
-		uploadModel.torrent.hex = hex(rawBytes);
-
-		patchTorrentUrlListOnTheFly(uploadModel.torrent, currentWebseed, cleanApa);
-	});
 }
 
 function submitUploadPost() {
 	var targetUuid = uploadModel.uuid || "undefined";
-	var webseedVal = ($("#webseed").val() || "").trim();
-	var coverUrl = ($("#edition_img").val() || "").trim();
 
 	window.uploadModel = window.uploadModel || createEmptyUploadModel();
 	uploadModel.torrent = uploadModel.torrent || {};
 	uploadModel.edition = uploadModel.edition || {};
-
-	uploadModel.torrent.webseed = webseedVal;
-	uploadModel.edition.edition_img = coverUrl;
-	uploadModel.coverUrl = coverUrl;
-
-	var cleanApa = buildUploadCleanApa() || uploadModel.torrent.name || uploadModel.torrent.infoHash;
-	uploadModel.torrent.name = cleanApa;
-	uploadModel.torrent.webseed = webseedVal;
-
-	patchTorrentUrlListOnTheFly(uploadModel.torrent, webseedVal, cleanApa);
 
 	var torrentPayload = Object.assign({}, uploadModel.torrent);
 	delete torrentPayload.rawBytes;
@@ -613,9 +513,6 @@ function submitUploadPost() {
 
 	$.post("/upload/" + targetUuid, {
 		size: uploadModel.torrent.size,
-		webseed: webseedVal,
-		coverUrl: coverUrl,
-		edition_img: coverUrl,
 		type: uploadModel.type,
 		edition_pages: uploadModel.edition.edition_pages,
 		edition_publisher: uploadModel.edition.edition_publisher,
@@ -759,15 +656,22 @@ function loadSourceForUploadModal(sourceUuid) {
 	caller = setTimeout(function () {
 		$.get("/upload/" + uploadModel.uuid, function (data) {
 			$("#up_submit").prop("disabled", false);
-			if (!data || !data.record) {
+			if (!data || !data.record || !Array.isArray(data.record._fields)) {
 				resetUpload();
 				return;
 			}
 
 			window._lastUploadRecord = data.record;
+			var fields = data.record._fields;
+
+			var titleVal = fields[0] ? decodeEntities(decodeEntities(String(fields[0]))) : "";
+			var dateVal = fields[3] ? decodeEntities(decodeEntities(String(fields[3]))) : "";
+			var authorsList = Array.isArray(fields[1]) ? fields[1] : [];
+			var classesList = Array.isArray(fields[2]) ? fields[2] : [];
+			var editionsList = Array.isArray(fields[4]) ? fields[4] : [];
 
 			$("#newUploadHeader a")
-				.text(" " + toTitleCase(decodeEntities(decodeEntities(data.record._fields[0]))))
+				.text(" " + toTitleCase(titleVal))
 				.attr("href", "#node?label=source&uuid=" + uploadModel.uuid)
 				.addClass("TEMPEST source")
 				.off("click")
@@ -776,83 +680,89 @@ function loadSourceForUploadModal(sourceUuid) {
 					TEMPEST.route("#source?uuid=" + uploadModel.uuid);
 				});
 
-			$("#title").val(decodeEntities(decodeEntities(data.record._fields[0]))).trigger("change");
-			$("#date").val(decodeEntities(decodeEntities(data.record._fields[3]))).trigger("change");
-
-			var matchedCoverUrl = extractSourceCoverUrl(data, data.record);
-			uploadModel.coverUrl = matchedCoverUrl;
-			uploadModel.edition.edition_img = matchedCoverUrl;
-			$("#edition_img").val(matchedCoverUrl).trigger("change");
+			uploadModel.title = titleVal;
+			uploadModel.date = dateVal;
+			$("#title").val(titleVal).trigger("change");
+			$("#date").val(dateVal).trigger("change");
 
 			$("#authors_area").empty();
 			uploadModel.authors = [];
 			authorCount = 0;
-			(data.record._fields[1] || []).forEach(function (author) {
+			authorsList.forEach(function (author) {
 				addAuthor(author);
 			});
 
-			if (data.record._fields[2] && data.record._fields[2].length > 0) {
-				$("#classes_input").val(data.record._fields[2].join(", ")).trigger("change");
+			if (classesList.length > 0) {
+				var decodedClasses = classesList.map(function (c) {
+					return decodeEntities(decodeEntities(String(c)));
+				});
+				uploadModel.classes = decodedClasses;
+				$("#classes_input").val(decodedClasses.join(", ")).trigger("change");
+			} else {
+				uploadModel.classes = [];
+				$("#classes_input").val("");
 			}
 
 			$("#edition_check").prop("checked", true);
-			$("#edition_select").empty();
+			$("#edition_select").empty().off("change");
 			uploadModel.editions = [];
-			$("#edition_select").append("<option value='new'>New Edition</option>").val("new").trigger("change");
-			setEditionSectionVisible(true, true);
+			$("#edition_select").append($("<option></option>").attr("value", "new").text("New Edition"));
 
-			(data.record._fields[4] || []).forEach(function (edition) {
-				var option = document.createElement("option");
-				var publisherHtml = edition.publisher ? decodeEntities(decodeEntities(edition.publisher)) : "";
+			editionsList.forEach(function (edition) {
+				var publisherHtml = edition.publisher ? decodeEntities(decodeEntities(String(edition.publisher))) : "";
 				var editionField = "";
 
-				(data.record._fields[1] || []).forEach(function (field, i) {
-					editionField += field.name ? decodeEntities(decodeEntities(field.name)) : "";
-					if (data.record._fields[1][i + 1]) {
+				authorsList.forEach(function (field, i) {
+					editionField += field && field.name ? decodeEntities(decodeEntities(String(field.name))) : "";
+					if (authorsList[i + 1]) {
 						editionField += ", ";
-					} else if (field.name && !field.name.endsWith(".")) {
+					} else if (field && field.name && !String(field.name).endsWith(".")) {
 						editionField += ". ";
 					} else {
 						editionField += " ";
 					}
 				});
 
-				editionField += data.record._fields[3]
-					? "(" + decodeEntities(decodeEntities(data.record._fields[3])) + (edition.date ? "-" + decodeEntities(decodeEntities(edition.date)) + "). " : "). ")
+				editionField += dateVal
+					? "(" + dateVal + (edition.date ? "-" + decodeEntities(decodeEntities(String(edition.date))) + "). " : "). ")
 					: "";
-				editionField += decodeEntities(decodeEntities(data.record._fields[0])) + ". ";
+				editionField += titleVal + ". ";
 
 				if (edition.title) {
-					editionField += decodeEntities(decodeEntities(edition.title)) + (!edition.title.endsWith(".") ? ". " : " ");
+					var edTitle = decodeEntities(decodeEntities(String(edition.title)));
+					editionField += edTitle + (!edTitle.endsWith(".") ? ". " : " ");
 				}
 				editionField += publisherHtml;
 				if (edition.no) {
-					editionField += "(" + decodeEntities(decodeEntities(edition.no)) + ")";
+					editionField += "(" + decodeEntities(decodeEntities(String(edition.no))) + ")";
 					if (edition.pages) editionField += ", ";
 				}
 				if (edition.pages) {
-					editionField += decodeEntities(decodeEntities(edition.pages)) + ".";
+					editionField += decodeEntities(decodeEntities(String(edition.pages))) + ".";
 				}
 
-				$(option).val(editionField).text(editionField);
+				var option = document.createElement("option");
+				$(option).val(edition.uuid || editionField).text(editionField);
 				$("#edition_select").append(option);
 				uploadModel.editions.push(edition);
 			});
 
-			$("#edition_select").off("change").on("change", function () {
+			$("#edition_select").on("change", function () {
 				var selectedVal = $(this).val();
-				if (selectedVal !== "new") {
-					var pos = $("#edition_select").prop("selectedIndex") - 1;
-					var targetEdition = data.record._fields[4][pos];
-					uploadModel.edition.edition_uuid = targetEdition.uuid;
-					uploadModel.edition.edition_img = targetEdition.img || targetEdition.edition_img || matchedCoverUrl || "";
-					uploadModel.coverUrl = uploadModel.edition.edition_img;
-					$("#edition_title").val(decodeEntities(targetEdition.title || "")).trigger("change");
-					$("#edition_no").val(decodeEntities(targetEdition.no || "")).trigger("change");
-					$("#edition_date").val(decodeEntities(targetEdition.date || "")).trigger("change");
-					$("#edition_publisher").val(decodeEntities(targetEdition.publisher || "")).trigger("change");
-					$("#edition_pages").val(decodeEntities(targetEdition.pages || "")).trigger("change");
-					$("#edition_img").val(decodeEntities(uploadModel.edition.edition_img)).trigger("change");
+				var selectedIndex = $(this).prop("selectedIndex");
+				if (selectedVal !== "new" && selectedIndex > 0) {
+					var targetEdition = editionsList[selectedIndex - 1] || {};
+					uploadModel.edition.edition_uuid = targetEdition.uuid || null;
+					uploadModel.edition.edition_title = targetEdition.title || "";
+					uploadModel.edition.edition_no = targetEdition.no || "";
+					uploadModel.edition.edition_date = targetEdition.date || "";
+					uploadModel.edition.edition_publisher = targetEdition.publisher || "";
+					uploadModel.edition.edition_pages = targetEdition.pages || "";
+					$("#edition_title").val(decodeEntities(String(targetEdition.title || ""))).trigger("change");
+					$("#edition_no").val(decodeEntities(String(targetEdition.no || ""))).trigger("change");
+					$("#edition_date").val(decodeEntities(String(targetEdition.date || ""))).trigger("change");
+					$("#edition_publisher").val(decodeEntities(String(targetEdition.publisher || ""))).trigger("change");
+					$("#edition_pages").val(decodeEntities(String(targetEdition.pages || ""))).trigger("change");
 					setEditionSectionVisible(true, false);
 				} else {
 					uploadModel.edition = {
@@ -861,15 +771,15 @@ function loadSourceForUploadModal(sourceUuid) {
 						edition_no: "",
 						edition_date: "",
 						edition_publisher: "",
-						edition_pages: "",
-						edition_img: matchedCoverUrl || ""
+						edition_pages: ""
 					};
-					uploadModel.coverUrl = matchedCoverUrl || "";
 					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages").val("").trigger("change");
-					$("#edition_img").val(matchedCoverUrl || "").trigger("change");
 					setEditionSectionVisible(true, true);
 				}
 			});
+
+			$("#edition_select").val("new");
+			setEditionSectionVisible(true, true);
 
 			populateSelectOptions(data.record);
 		});
@@ -894,7 +804,7 @@ function initializeUpload(overrideUuid) {
 
 function addAuthorArea(id, author, cb) {
 	var a = document.createElement("a");
-	$(a).text(decodeEntities(decodeEntities(author)) + " ");
+	$(a).text(decodeEntities(decodeEntities(String(author))) + " ");
 	$(a).attr("href", "#node?label=author&uuid=" + encodeURIComponent(id));
 	$(a).on("click", function (e) {
 		e.preventDefault();
@@ -980,16 +890,6 @@ function htmlUpload() {
 
 	$("input:file").off("change").on("change", function () {
 		seedUploadFiles(this.files);
-	});
-
-	$("#webseed").off("change input").on("change input", function () {
-		uploadModel.torrent.webseed = $(this).val().trim();
-	});
-
-	$("#edition_img").off("change input").on("change input", function () {
-		var val = $(this).val().trim();
-		uploadModel.edition.edition_img = val;
-		uploadModel.coverUrl = val;
 	});
 
 	$("#title").off("change").on("change", function () { uploadModel.title = $("#title").val(); });
@@ -1081,7 +981,7 @@ function resetUpload() {
 	$("#uploadHeading a").text("Upload").attr("href", "#upload");
 	$(".torrent_a, .author_break, .break").remove();
 
-	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #webseed, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_img, #edition_no, #image_resolutions")
+	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_no, #image_resolutions")
 		.val("")
 		.removeAttr("data-uuid")
 		.css("color", "");

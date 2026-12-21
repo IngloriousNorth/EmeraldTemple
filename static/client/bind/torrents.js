@@ -27,18 +27,17 @@ function assertSourceIMG(record) {
     const mapping = {
         "Nonfiction": "img/nonfiction.png",
         "Fiction": "img/fiction.png",
-        "Short Story": "img/short_story.png",
-        "Children Book": "img/children_book.png",
-        "Poetry": "img/poetry.png",
-        "Play": "img/play.png",
-        "Journal Article": "img/journal_article.png",
-        "Essay": "img/essay.png",
-        "Holy Book": "img/holy_book.png",
-        "Codex" : "img/tome.png",
-        "Textbook": "img/textbook.png",
+        "Short Story": "img/fiction.png",
+        "Children Book": "img/fiction.png",
+        "Poetry": "img/fiction.png",
+        "Play": "img/fiction.png",
+        "Journal Article": "img/nonfiction.png",
+        "Essay": "img/nonfiction.png",
+        "Spiritual": "img/classical_music.png",
+        "Textbook": "img/nonfiction.png",
         "Classical Music": "img/classical_music.png",
-        "Lecture" : "img/lecture.png",
-        "Letter" : "img/letter.png",
+        "Lecture" : "img/fiction.png",
+        "Letter" : "img/nonfiction.png",
         "Renaissance Art": "img/renaissance_art.png",
         "Documentary" : "img/documentary.png"
     };
@@ -427,7 +426,7 @@ function assertTr(record, edition_torrent, apaHtml){
   if(edition_torrent.torrent){
     const cleanApa = apaHtml.replace(/<[^>]*>?/gm, '');
      var tr = "<tr>";
-      tr += "<td>" + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + ( edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "" )+ "</td>";          
+      tr += "<td>" + (edition_torrent.torrent.properties.name ? edition_torrent.torrent.properties.name + "<br>" : "") + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + ( edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "" )+ "</td>";          
       
      /*   tr +=
         "<td class='here'>" +
@@ -443,10 +442,10 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-format='" + edition_torrent.torrent.properties.format + "'" +
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
-           " class='webtorrent' href='webtorrent'>WebTorrent</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
-           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>.Torrent</a> " +
-           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"
+           " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[MagnetURI]</a>" + 
+           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>[.Torrent]</a> " +
+           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"

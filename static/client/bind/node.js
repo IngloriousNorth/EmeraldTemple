@@ -61,10 +61,10 @@ function assertNodeNameFromData() {
 function updateTitleUI(name, label) {
 
     const colors = {
-        source: "#000",
+        source: "#007BFF",
         author: "gold",
-        class: "darkcyan",
-        publisher: "mediumvioletred"
+        class: "cyan",
+        publisher: "palevioletred"
     };
 
     switch(label){

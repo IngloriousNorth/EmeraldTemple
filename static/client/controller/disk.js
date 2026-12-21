@@ -3,16 +3,16 @@ const config = {
     defaultPage: "home",
     dir: "client/fragment",
     fade: true,
-    pages: ["home", "webtorrent", "torrents", "top10", "node", "set", "upload", "privacy"],
+    pages: ["home", "webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
-            page: "torrents",
+            page: "sources",
             fn: function() {
                 //removeGraph(".torrents_graph");
                 advAutocomplete();
 
-                initializeTorrents("torrents", function(){
-                    $("h2 span a").text("Torrents").css("color", "#000").hide().fadeIn(2000);
+                initializeTorrents("sources", function(){
+                    $("h2 span a").text("Sources").css("color", "#000").hide().fadeIn(2000);
 
                 });
                 
@@ -136,7 +136,7 @@ const config = {
             page: "home",
             fn: function() {
                 $("#city").off("click").click(function(){
-                    TEMPEST.route("#torrents");
+                    TEMPEST.route("#sources");
                 })
             }
         }

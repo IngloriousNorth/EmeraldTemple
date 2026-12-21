@@ -1124,7 +1124,7 @@ var torrentQuery = "OPTIONAL MATCH (a:Author)-[]->(s) " +
   "OPTIONAL MATCH (c:Class)-[:TAGS]->(s) " +
   "WITH s, a, collect(DISTINCT{publisher :p, edition : e, torrent: t} ) AS edition_torrents, c, count "
 
-app.post("/torrents", [check("start").trim().escape(), check("length").trim().escape()], async function(req,res){
+app.post("/sources", [check("start").trim().escape(), check("length").trim().escape()], async function(req,res){
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.json({ errors: errors.array() });
@@ -1457,7 +1457,6 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
     var torrent = JSON.parse(he.decode(req.body.torrent));
 
-    console.log(util.inspect(torrent));
     if(!torrent.infoHash){
         return res.json({errors : [{msg: "No infoHash found, please upload a legal file to be processed by WebTorrent!"}]})
     }
@@ -1555,7 +1554,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {torrentHex : $hex, size : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {name : $name, torrentHex : $hex, size : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
@@ -1576,6 +1575,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
           params["res"] = torrent.res;
           params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
           params["coverUrl"] = he.encode(req.body.coverUrl);
+          params["name"] = he.encode(torrent.name);
           params["hex"] = torrent.hex;
 
           if(authors && authors.length > 0){
@@ -1655,7 +1655,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, name : $name, snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
             "})"
@@ -1679,7 +1679,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
       params["torrentRes"] = torrent.res;
       params["torrentSize"] = torrent.size;
       params["sourceType"] = he.encode(req.body.type)
-      params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
+      params["name"] = he.encode(torrent.name);
       params["hex"] = torrent.hex;
 
       var authors = JSON.parse(he.decode(req.body.authors));

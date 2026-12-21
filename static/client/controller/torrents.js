@@ -21,7 +21,7 @@ function initializeTorrents(table ,cb) {
     var hashes = []
     var url = ""
     var checkTable = table;
-    if (table === "torrents") {
+    if (table === "sources") {
         if (!TEMPEST.paramREC()) {
             url = "/" + table
         } else {
@@ -70,7 +70,7 @@ function initializeTorrents(table ,cb) {
         processing: true,
         searching: false,
         paging: true,
-        stateSave : (TEMPEST.pageREC() === "torrents" && !TEMPEST.paramREC()) ? true : false,
+        stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
         info: true,
         rowGroup: {
             dataSrc: 0,
@@ -270,9 +270,6 @@ function initializeTorrents(table ,cb) {
         
         assertHero(d);
     });
-
-    $("a.webtorrent").text("[WebTorrent]");
-
   
 }
 

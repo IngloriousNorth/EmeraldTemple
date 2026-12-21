@@ -46,51 +46,51 @@ export default {
 	    }*/
 
 	    query += `MATCH (n {uuid: $uuid})
-			CALL {
-			  WITH n
-			  MATCH (n:Source)
-			  RETURN n AS seedSource
-			  UNION
-			  WITH n
-			  MATCH (n:Author)-[:AUTHOR]->(seedSource:Source)
-			  RETURN seedSource
-			  UNION
-			  WITH n
-			  MATCH (n:Publisher)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(seedSource:Source)
-			  RETURN seedSource
-			  UNION
-			  WITH n
-			  MATCH (n:Class)-[:TAGS]->(seedSource:Source)
-			  RETURN seedSource
-			}
-			WITH DISTINCT seedSource
-			MATCH (seedSource)<-[:TAGS]-(c1:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)
-			WHERE c2 <> c1
-			  AND s <> seedSource
-			CALL {
-			  WITH c2, s
-			  MATCH (a:Author)-[:AUTHOR]->(s)
-			  RETURN a AS target
-			  UNION
-			  WITH c2
-			  RETURN c2 AS target
-			  UNION
-			  WITH c2
-			  MATCH (c2)-[:TAGS]->(target:Source)
-			  WHERE EXISTS {
-			    MATCH (target)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t:Torrent {deleted: false})
-			  }
-			  RETURN target
-			  UNION
-			  WITH c2, s
-			  MATCH (p:Publisher)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(s)
-			  RETURN p AS target
-			}
-			WITH DISTINCT target
-			WHERE (target:Author OR target:Class OR target:Source OR target:Publisher)
-			  AND target.uuid <> $uuid
-			RETURN target, labels(target)[0] AS label
-			LIMIT 30
+				CALL {
+				  WITH n
+				  MATCH (n:Source)
+				  RETURN n AS seedSource
+				  UNION
+				  WITH n
+				  MATCH (n:Author)-[:AUTHOR]->(seedSource:Source)
+				  RETURN seedSource
+				  UNION
+				  WITH n
+				  MATCH (n:Publisher)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(seedSource:Source)
+				  RETURN seedSource
+				  UNION
+				  WITH n
+				  MATCH (n:Class)-[:TAGS]->(seedSource:Source)
+				  RETURN seedSource
+				}
+				WITH DISTINCT seedSource
+				MATCH (seedSource)<-[:TAGS]-(c1:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)
+				WHERE c2 <> c1
+				  AND s <> seedSource
+				CALL {
+				  WITH c2, s
+				  MATCH (a:Author)-[:AUTHOR]->(s)
+				  RETURN a AS target
+				  UNION
+				  WITH c2
+				  RETURN c2 AS target
+				  UNION
+				  WITH c2
+				  MATCH (c2)-[:TAGS]->(target:Source)
+				  WHERE EXISTS {
+				    MATCH (target)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t:Torrent {deleted: false})
+				  }
+				  RETURN target
+				  UNION
+				  WITH c2, s
+				  MATCH (p:Publisher)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(s)
+				  RETURN p AS target
+				}
+				WITH DISTINCT target
+				WHERE (target:Author OR target:Class OR target:Source OR target:Publisher)
+				  AND target.uuid <> $uuid
+				RETURN target, labels(target)[0] AS label
+				LIMIT 30
 	    `;
 		
 

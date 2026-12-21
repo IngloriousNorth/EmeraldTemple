@@ -1,5 +1,5 @@
 function initializeGraph() {
-    if (TEMPEST.pageREC() === "torrents" && TEMPEST.paramREC().search) {
+    if (TEMPEST.pageREC() === "sources" && TEMPEST.paramREC().search) {
         $.post("/graph_search", TEMPEST.paramREC(), function(data) {
             graph(data); 
         });
@@ -63,20 +63,20 @@ function graph(data) {
 
             if (label === "Source") {
                 nodeUUIDs.push(id);
-                var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#000" });
+                var isMatch = (TEMPEST.pageREC() === "sources") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#007BFF" });
             } 
             else if (label === "Author") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "goldenrod" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "gold" });
             } 
             else if (label === "Class") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "darkcyan" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "cyan" });
             }
             else if (label === "Publisher") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "mediumvioletred" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "palevioletred" });
             }
         }
     };
@@ -207,7 +207,7 @@ function graphRenderVR(selector) {
     const Graph = ForceGraphVR()(container)
         .width(container.clientWidth)
         .height(container.clientHeight)
-        .backgroundColor('black')// AR usually benefits from a transparent background
+        .backgroundColor('lightgoldenrodyellow')// AR usually benefits from a transparent background
 
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
 

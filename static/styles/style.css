@@ -209,7 +209,7 @@ footer{
 .torrents_graph, .node_graph{
   height:403px !important;
   width:100%;
-  background-color:black;
+  background-color:lightgoldenrodyellow;
   position:relative;
   top:0px;
   z-index:1 !important;
@@ -377,7 +377,7 @@ label{
 
 #header_stream{
   position:relative;
-  top:37px;
+  top:40px;
   margin:0 auto;
 }
 
@@ -462,8 +462,8 @@ header{
   letter-spacing:3px;
 }
 
-.tabs a.torrents, .tabs a.torrents:visited, .mobile_tabs a.torrents, .mobile_tabs a.torrents:visited{
-  color:#000;
+.tabs a.sources, .tabs a.sources:visited, .mobile_tabs a.sources, .mobile_tabs a.sources:visited{
+  color:#007BFF;
 
 
 }
@@ -584,7 +584,7 @@ header{
 }
 
 .tabs a.top10, .tabs a.top10:visited, .mobile_tabs a.top10, .mobile_tabs a.top10:visited{
-  color:white;
+  color:whitesmoke;
 }
 
 .tabs, .mobile_tabs{
@@ -595,6 +595,7 @@ header{
   position:relative;
   left: 0;
   right: 0;
+  top:2px;
   width:1080px;
   margin-left: auto;
   margin-right: auto;
@@ -644,7 +645,7 @@ h2{
 /* Target the DataTables "Processing" (Loading) bar */
 
 .dataTable td:not(.torrentsTable td, .dtr-control, .child){
-  padding:26px 0px 0px 0px;
+  padding:40px 0px 25px 0px !important;
 }
 
 .dtr-data{
@@ -666,6 +667,24 @@ thead tr{
   margin-left:0px;
 }
 
+
+
+header img{
+  width:77px;
+  float:left;
+}
+
+#road{
+  right:5px !important;
+  top:10px !important;
+  width:100px;
+
+}
+
+.stupa{
+  width:77px !important;
+}
+
 .row{
   max-width:100%;
   margin-left:0px !important;
@@ -673,7 +692,7 @@ thead tr{
 }
 
 .child{
-  border-bottom:3px solid lightseagreen;
+  border-bottom:3px solid goldenrod;
 }
 
 .TEMPEST .about_us h2 span a{
@@ -813,20 +832,20 @@ input{
 
 /* Color-coding individual items by class */
 .ui-autocomplete .ui-menu-item a {
-  color: #000 !important; /* Default / Sources */
+  color: #007BFF !important; /* Default / Sources */
   padding: 7px 10px;
 }
 
 .ui-autocomplete .ui-menu-item a.author-item {
-  color: goldenrod !important;
+  color: gold !important;
 }
 
 .ui-autocomplete .ui-menu-item a.class-item {
-  color: darkcyan !important;
+  color: cyan !important;
 }
 
 .ui-autocomplete .ui-menu-item a.publisher-item {
-  color: mediumvioletred !important;
+  color: palevioletred !important;
   font-weight: bold;
 }
 
@@ -1015,15 +1034,18 @@ a.adv_toggle{
 
 
 a.authors{
-  color:goldenrod !important;
+  color:gold !important;
+  text-shadow:1px 1px goldenrod;
 }
 
 a.classes{
-  color:darkcyan !important;
+  color:cyan !important;
+  text-shadow:1px 1px darkcyan;
 }
 
 a.publishers{
-  color:mediumvioletred !important;
+  color:palevioletred !important;
+  text-shadow:1px 1px mediumvioletred;
 }
 
 
@@ -1070,34 +1092,35 @@ a.publisher{
 
 
 a.source, .source span{
-  color:#000;
+  color:#007BFF;
+  text-shadow:1px 1px whitesmoke;
 }
 
 .sourceAuthor{
-  color:goldenrod!important;
+  color:gold!important;
 }
 
 
 
 
 #authorTitle span{
-  color:goldenrod;
+  color:gold;
 }
 
 #classTitle span{
-  color:darkcyan;
+  color:cyan;
 }
 
 #publisherTitle{
-  color:mediumvioletred;
+  color:palevioletred;
 }
 
 div.authors h2 span a{
-  color:goldenrod; !important;
+  color:gold; !important;
 }
 
 div.classes h2 span a{
-  color:darkcyan !important;
+  color:cyan !important;
 }
 
 div.publishers h2 span a{
@@ -1142,7 +1165,7 @@ h2 a:hover{
 
 h1 a, h1 a:visited{
   font-size:40px;
-  text-shadow:3px 3px whitesmoke !important;
+  text-shadow:4px 4px goldenrod !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
@@ -1152,8 +1175,8 @@ h1 a, h1 a:visited{
   top:0px;
   display:block;
   letter-spacing:9px;
-  height:92px;
-  left:5px;
+  left:40px;
+  z-index:9999;
   font-family:"Cinzel Decorative", system-ui !important;
 
 
@@ -1255,8 +1278,8 @@ h1 a, h1 a:visited{
     font-size:77px;
     font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif;
     color:whitesmoke !important;
-    right:17px;
-    top:20px;
+    text-decoration:none;
+    right:0px !important;
 }
 
 #road:hover{
@@ -1272,12 +1295,15 @@ h1 a, h1 a:visited{
 }
 
 a.author, span.author{
-  color:goldenrod !important;
+  color:gold !important;
+  text-shadow:1px 1px goldenrod;
 }
 
 
 a.class, span.class{
-  color:darkcyan;
+  color:cyan;
+  text-shadow:1px 1px darkcyan;
+  letter-spacing:1px;
 }
 
 #abacus{
@@ -1292,7 +1318,8 @@ a.class, span.class{
 
 
 a.publisher, span.publisher{
-  color:mediumvioletred !important;
+  color:palevioletred !important;
+  text-shadow:1px 1px mediumvioletred;
   user-select: text !important;
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
@@ -1379,7 +1406,7 @@ a.source, a.author{
 }
 
 h2{
-  text-align:left;
+  text-align:center;
   z-index:9998;
   position:absolute;
 }
@@ -1406,7 +1433,7 @@ h2 span a{
   position:relative;
   z-index:1;
   left:-111px;
-  top:125px;
+  top:133px;
   text-align:center;
   display:block;
   float:left;
@@ -1592,7 +1619,7 @@ footer{
   font-family:"Fira Code", serif;
 }
 
-.torrents .dt-container{
+.sources .dt-container{
   top:137px;
 }
 
@@ -1663,7 +1690,7 @@ header{
   /* 1. Define your gradient */
   background: linear-gradient(180deg, seagreen,  whitesmoke, goldenrod);
   
-  color:lightgoldenrodyellow;
+  color:goldenrod;
   text-shadow:2px 2px black;
   font-size:24px;
   padding-top:13px;
@@ -1708,14 +1735,14 @@ table.dataTable tr.dtrg-group th{
 }
 
 div.TEMPEST {
-    background: lightcyan !important;
+    background-color:lightcyan !important;
 }
 
 .torrentsTable thead th{
   background:radial-gradient(palegoldenrod, whitesmoke) !important;
   border-bottom:none !important;
   box-shadow:none !important;
-  font-family:"Headland One", sans-serif !important;
+  font-family:"Cinzel Decorative", sans-serif !important;
   font-size:18px !important;
   text-shadow:none !important;
   color:#000 !important;
@@ -1751,8 +1778,8 @@ div.TEMPEST {
   font-size:15px;
   padding-bottom:14px;
   display:block;
-  font-family:"Cinzel Decorative", system-ui !important;
-  text-shadow:2px 2px dimgray;
+  font-family:"Fira Code", system-ui !important;
+  text-shadow:0px 0px dimgray;
 }
 
 .authors_area div a{
@@ -1866,6 +1893,7 @@ h2 span a{
   text-shadow: 2px 2px darkgoldenrod;
   letter-spacing:4px;
   font-variant:small-caps;
+
 }
 
 .dt-length{
@@ -1900,6 +1928,7 @@ h2 span a{
 div.upload{
   background-color:#CDCDCD;
 }
+
 
 .torrentClasses{
   display: flex;
@@ -1954,7 +1983,7 @@ div.upload{
 
  h1, h1 a, h1 a :visited{
     position:relative;
-    top:6px;
+    top:7px;
     margin:0 auto;
     font-size:25px;
     text-align:center;
@@ -1967,11 +1996,13 @@ div.upload{
 
   
   #road{
-    top:77px;
+    top:7px;
+    font-size:37px;
+    right:7px;
   }
   
 
-  .torrents .dt-container{
+  .sources .dt-container{
     top:55px;
   }
 
@@ -2035,11 +2066,11 @@ div.upload{
   #mobile_menu{
     display:block;
     position:absolute;
-    font-size:55px;
+    font-size:40px;
     width:49px;
     height:49px;
     color:white !important;
-    top:4px;
+    top:6px;
     left:55px;
     z-index:9999;
   }
@@ -2183,7 +2214,7 @@ div.TEMPEST.webtorrent{
   }
   
   .mobile_tabs li a{
-      font-size:24px;
+      font-size:21px;
       padding:13px 0px 13px 0px;
      /*color:lightsea#89f777;*/
     font-variant:small-caps;
@@ -2395,5 +2426,12 @@ div.TEMPEST.webtorrent{
   color:#03fc6c;
   text-shadow:1px 2px goldenrod;
   text-decoration:underline;
-  font-size:40px;
+  top:40px;
+  left:5px;
+  width:60px;
+}
+
+.stupa:hover{
+  color:gold;
+  font-weight:bold;
 }
