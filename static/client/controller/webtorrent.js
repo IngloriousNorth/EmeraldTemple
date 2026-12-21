@@ -37,16 +37,6 @@ function DL(currentFile) {
             onProgress(torrent);
         }, 500);
 
-        torrent.on('download', (bytes) => {
-          const fromWebSeed = torrent.wires
-            .filter(w => w.type === 'webSeed')
-            .some(w => w.downloadSpeed() > 0)
-
-          if (fromWebSeed) {
-            console.info('[webseed] contributing to bandwidth', bytes, 'bytes this tick')
-          }
-        })
-
         console.log("DOWNLOADED METADATA");
 
         // Sort files by sequence number
