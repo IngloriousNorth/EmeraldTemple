@@ -84,6 +84,52 @@ function safeDestroyAutocomplete($el) {
 	});
 }
 
+function extractSourceCoverUrl(data, record) {
+	var editions = (record && Array.isArray(record._fields) && Array.isArray(record._fields[4]))
+		? record._fields[4]
+		: [];
+	var firstEdition = editions[0] || {};
+	var candidate =
+		(data && (data.coverUrl || data.edition_img || data.img)) ||
+		(record && (record.coverUrl || record.edition_img || record.img)) ||
+		(record && Array.isArray(record._fields) && (record._fields[5] || record._fields[7])) ||
+		firstEdition.img ||
+		firstEdition.edition_img ||
+		firstEdition.coverUrl ||
+		"";
+	if (typeof candidate !== "string") return "";
+	var trimmed = candidate.trim();
+	if (!trimmed || trimmed === "null" || trimmed === "undefined") return "";
+	try {
+		return decodeEntities(decodeEntities(trimmed));
+	} catch (_) {
+		return trimmed;
+	}
+}
+
+function setEditionSectionVisible(show, showNewEdition) {
+	var $edition = $("#uploadModal #edition");
+	var $newEdition = $("#uploadModal #newEdition");
+	var $existing = $("#uploadModal .existing_edition");
+	var $select = $("#uploadModal #edition_select");
+
+	if (show) {
+		$edition.css("display", "block").show();
+		if ($select.children("option").length > 0) {
+			$existing.show();
+			$select.show();
+		}
+		if (showNewEdition !== false) {
+			$newEdition.css("display", "block").show();
+		} else {
+			$newEdition.hide();
+		}
+	} else {
+		$newEdition.hide();
+		$edition.hide();
+	}
+}
+
 function ensureUploadModal() {
 	var modal = document.getElementById("uploadModal");
 	if (modal) return modal;
@@ -144,7 +190,10 @@ function ensureUploadModal() {
 			}
 			#uploadModal button {
 				padding: 12px 20px;
+				border: 0;
 				border-radius: 8px;
+				background: goldenrod;
+				color: whitesmoke;
 				font-size: 14px;
 				font-weight: 600;
 				cursor: pointer;
@@ -295,7 +344,6 @@ function openUploadModal(overrideUuid) {
 
 function openSourceUploadModal(sourceUuid) {
 	if (!sourceUuid) return;
-	//cleanupUploadModalAutocompletes();
 	var existing = document.getElementById("uploadModal");
 	if (existing) {
 		existing.remove();
@@ -311,7 +359,6 @@ function closeUploadModal() {
 		clearTimeout(caller);
 		caller = null;
 	}
-	//cleanupUploadModalAutocompletes();
 	uploadBodyDragDepth = 0;
 	modal.classList.remove("is-open");
 	modal.setAttribute("aria-hidden", "true");
@@ -498,7 +545,11 @@ function patchTorrentUrlListOnTheFly(torrentMeta, webseedVal, cleanApa) {
 		: (typeof getMagnetURI === "function" ? getMagnetURI(torrentMeta.infoHash, trimmedSeed) : "#");
 
 	$("#MG")
-		.append("Please download and seed the MagnetURI or .Torrent on the subsequent page, using a WebTorrent-enabled Desktop client.")
+		.data("torrentBlobUrl", torrentBlobURL)
+		.empty()
+		.append('<br><a href="' + torrentBlobURL + '" download="' + safeFileName + '">[Torrent]</a>')
+		.append("&nbsp;<a href='" + magnetHref + "'>[magnetURI]</a>")
+		.append("<br>Please download and seed the MagnetURI or .Torrent on the subsequent page, using a WebTorrent-enabled Desktop client.");
 }
 
 function seedUploadFiles(fileList) {
@@ -745,6 +796,11 @@ function loadSourceForUploadModal(sourceUuid) {
 			$("#title").val(decodeEntities(decodeEntities(data.record._fields[0]))).trigger("change");
 			$("#date").val(decodeEntities(decodeEntities(data.record._fields[3]))).trigger("change");
 
+			var matchedCoverUrl = extractSourceCoverUrl(data, data.record);
+			uploadModel.coverUrl = matchedCoverUrl;
+			uploadModel.edition.edition_img = matchedCoverUrl;
+			$("#edition_img").val(matchedCoverUrl).trigger("change");
+
 			$("#authors_area").empty();
 			uploadModel.authors = [];
 			authorCount = 0;
@@ -757,12 +813,10 @@ function loadSourceForUploadModal(sourceUuid) {
 			}
 
 			$("#edition_check").prop("checked", true);
-			$("#edition").show();
 			$("#edition_select").empty();
 			uploadModel.editions = [];
 			$("#edition_select").append("<option value='new'>New Edition</option>").val("new").trigger("change");
-			$(".existing_edition").show();
-			$("#edition_select").show();
+			setEditionSectionVisible(true, true);
 
 			(data.record._fields[4] || []).forEach(function (edition) {
 				var option = document.createElement("option");
@@ -808,14 +862,15 @@ function loadSourceForUploadModal(sourceUuid) {
 					var pos = $("#edition_select").prop("selectedIndex") - 1;
 					var targetEdition = data.record._fields[4][pos];
 					uploadModel.edition.edition_uuid = targetEdition.uuid;
-					uploadModel.edition.edition_img = targetEdition.img || targetEdition.edition_img || "";
+					uploadModel.edition.edition_img = targetEdition.img || targetEdition.edition_img || matchedCoverUrl || "";
+					uploadModel.coverUrl = uploadModel.edition.edition_img;
 					$("#edition_title").val(decodeEntities(targetEdition.title || "")).trigger("change");
 					$("#edition_no").val(decodeEntities(targetEdition.no || "")).trigger("change");
 					$("#edition_date").val(decodeEntities(targetEdition.date || "")).trigger("change");
 					$("#edition_publisher").val(decodeEntities(targetEdition.publisher || "")).trigger("change");
 					$("#edition_pages").val(decodeEntities(targetEdition.pages || "")).trigger("change");
 					$("#edition_img").val(decodeEntities(uploadModel.edition.edition_img)).trigger("change");
-					$("#newEdition").hide();
+					setEditionSectionVisible(true, false);
 				} else {
 					uploadModel.edition = {
 						edition_uuid: null,
@@ -824,10 +879,12 @@ function loadSourceForUploadModal(sourceUuid) {
 						edition_date: "",
 						edition_publisher: "",
 						edition_pages: "",
-						edition_img: ""
+						edition_img: matchedCoverUrl || ""
 					};
-					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages, #edition_img").val("").trigger("change");
-					$("#newEdition").show();
+					uploadModel.coverUrl = matchedCoverUrl || "";
+					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages").val("").trigger("change");
+					$("#edition_img").val(matchedCoverUrl || "").trigger("change");
+					setEditionSectionVisible(true, true);
 				}
 			});
 
@@ -923,7 +980,8 @@ function htmlUpload() {
 	}
 	uploadAutocomplete();
 
-	$("#newEdition, #edition_select, #edition, #author_importance").hide();
+	setEditionSectionVisible(false, false);
+	$("#edition_select, #author_importance").hide();
 
 	$("#publisher").off("change input").on("change input", function () {
 		var val = $(this).val().trim();
@@ -931,12 +989,10 @@ function htmlUpload() {
 		uploadModel.edition.edition_publisher = val;
 	});
 
-	$("#edition_check").off("click").on("click", function () {
-		if ($(this).is(":checked")) {
-			$("#edition, #newEdition").show();
-		} else {
-			$("#newEdition, #edition").hide();
-		}
+	$("#edition_check").off("change").on("change", function () {
+		var isChecked = $(this).is(":checked");
+		var isNewEdition = !$("#edition_select").length || ($("#edition_select").val() || "new") === "new";
+		setEditionSectionVisible(isChecked, isNewEdition);
 	});
 
 	$("input:file").off("change").on("change", function () {
@@ -948,7 +1004,9 @@ function htmlUpload() {
 	});
 
 	$("#edition_img").off("change input").on("change input", function () {
-		uploadModel.edition.edition_img = $(this).val().trim();
+		var val = $(this).val().trim();
+		uploadModel.edition.edition_img = val;
+		uploadModel.coverUrl = val;
 	});
 
 	$("#title").off("change").on("change", function () { uploadModel.title = $("#title").val(); });
@@ -1034,7 +1092,8 @@ function resetUpload() {
 
 	window.uploadModel = createEmptyUploadModel();
 
-	$(".merge_source, .existing_edition, #edition, #newEdition").hide();
+	$(".merge_source, .existing_edition").hide();
+	setEditionSectionVisible(false, false);
 	$("#merge_source_input, #MG").removeData("torrentBlobUrl").empty();
 	$("#uploadHeading a").text("Upload").attr("href", "#upload");
 	$(".torrent_a, .author_break, .break").remove();
@@ -1058,7 +1117,6 @@ function resetUpload() {
 	$("#edition_title, #edition_date, #edition_no, #edition_publisher, #edition_pages").prop("disabled", false);
 	$("#edition_check").prop("checked", false);
 	$("#up_submit").prop("disabled", false);
-	//cleanupUploadModalAutocompletes();
 
 	populateSelectOptions(null);
 }

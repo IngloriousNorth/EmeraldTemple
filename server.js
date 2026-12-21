@@ -1739,7 +1739,11 @@ app.get('/procWeltgeist', async (req, res) => {
     }
 });
 
+if (!process.env.VERCEL) {
   const port = process.env.PORT || 3000;
   app.listen(port, "0.0.0.0", () => {
     console.log(`Server started at http://localhost:${port}`);
   });
+}
+
+module.exports = app;
