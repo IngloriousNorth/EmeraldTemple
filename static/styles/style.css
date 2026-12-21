@@ -644,7 +644,7 @@ h2{
 /* Target the DataTables "Processing" (Loading) bar */
 
 .dataTable td:not(.torrentsTable td, .dtr-control, .child){
-  padding:26px 0px 13px 0px;
+  padding:26px 0px 0px 0px;
 }
 
 .dtr-data{
@@ -1655,7 +1655,7 @@ h3{
 
 
 header{
-  box-shadow:1px 3px 7px goldenrod !important;
+  box-shadow:1px 3px 7px darkgoldenrod !important;
   border-bottom:4px solid gold !important;
   background:linear-gradient(180deg, lightseagreen, #03fc6c, lightgoldenrodyellow) !important;
 }
@@ -1674,7 +1674,7 @@ header{
   position:relative;
   z-index:5;
   padding-bottom:13px;
-  font-family:"Headland One", system-ui !important;
+  font-family:"Cinzel Decorative", system-ui !important;
 
 }
 
@@ -1699,7 +1699,7 @@ table.dataTable tr.dtrg-group th{
 
 
 .tableHeading, .tableHeading a{
-  font-family: "Cinzel Decorative", sans-serif !important;
+  font-family: "Headland One", sans-serif !important;
   font-size:19px !important;
 }
 
@@ -2352,6 +2352,7 @@ div.TEMPEST.webtorrent{
 /* Ensure the table header (thead) doesn't overflow or clip */
 .torrentsTable thead th {
     padding: 5px 5px;
+    color:dimgray !important;
     white-space: nowrap; /* Prevents text from wrapping and cutting off */
 }
 
