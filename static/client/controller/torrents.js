@@ -10,7 +10,7 @@ function initializeTorrents(table ,cb) {
         $("#" + table).removeAttr('style').removeClass('dtr-inline collapsed');
         
         // Re-inject the skeleton because .empty() removes the <thead> your partial provided
-        $("#" + table).append('<thead><tr><th>Group</th><th>APA Citation</th><th>Revs</th><th>Date</th><th>Time</th><th class="none"></th></tr></thead><tbody></tbody>');
+        $("#" + table).append('<thead><tr><th>Group</th><th>Title</th><th>Revs</th><th>Date</th><th>Time</th><th class="none"></th></tr></thead><tbody></tbody>');
     }
 
     assertGraphParamsPendingReset();    
