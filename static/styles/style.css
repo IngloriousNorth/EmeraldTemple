@@ -1067,7 +1067,7 @@ h1 a, h1 a:visited{
   color:darkgoldenrod;
   position:fixed;
   text-decoration:none;
-  top:4px;
+  top:0px;
   display:block;
   letter-spacing:9px;
   height:92px;
