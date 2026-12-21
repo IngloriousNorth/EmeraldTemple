@@ -1238,41 +1238,65 @@ function camelize(str) {
     return index === 0 ? decodeEntities(decodeEntities(word.toLowerCase())) : decodeEntities(decodeEntities(word.toUpperCase()));
   }).replace(/\s+/g, '');
 }
-
-app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), function(req,res){
+app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), async function (req, res) {
   const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      console.log(errors);
-      return res.json({ errors: errors.array() });
-    }
-    const session = driver.session()
+  if (!errors.isEmpty()) {
+    console.log(errors);
+    return res.json({ errors: errors.array() });
+  }
 
-    var query = "MATCH (t:Torrent{infoHash:$infoHash}) " + 
-                "SET t.snatches = toFloat(t.snatches + 1) " +
-                "WITH t " + 
-                "OPTIONAL MATCH (p:Publisher)<-[:PUBLISHED_BY]-(e:Edition)-[:DIST_AS]->(t) " +
-                "SET e.snatches = toFloat(e.snatches + 1), p.snatches = toFloat(p.snatches + 1) " +
-                "WITH t, e " +
-                "MATCH (s:Source)-[:PUB_AS]->(e) " +
-                "SET s.snatches = toFloat(s.snatches + 1) " +
-                "SET s.lastSnatched = DATETIME() " +
-                "WITH s, t, e " +
-                "OPTIONAL MATCH (c:Class)-[:TAGS]-(s) " +
-                "SET c.snatches = toFloat(c.snatches + 1), c.updated = DATETIME() " +
-                "WITH s,t " +
-                "OPTIONAL MATCH (a:Author)-[:AUTHOR]->(s) " +
-                "SET a.snatches = toFloat(a.snatches +1) " +
-                "WITH t, s " +
-                "SET s.count = s.count + 1" 
+  const session = driver.session();
+  const params = { infoHash: req.params.infoHash };
 
-    var params = {infoHash: req.params.infoHash}
+  const query = `
+    MATCH (t:Torrent {infoHash: $infoHash})
+    WITH DISTINCT t
+    SET t.snatches = toFloat(coalesce(t.snatches, 0) + 1)
 
-    session.run(query,params).then(async data => {
-      session.close();
-      
-      return res.end();
-    })
-})
+    WITH t
+    OPTIONAL MATCH (e:Edition)-[:DIST_AS]->(t)
+    OPTIONAL MATCH (p:Publisher)<-[:PUBLISHED_BY]-(e)
+    WITH t,
+         [x IN collect(DISTINCT e) WHERE x IS NOT NULL] AS editions,
+         [x IN collect(DISTINCT p) WHERE x IS NOT NULL] AS publishers
+    FOREACH (e IN editions | SET e.snatches = toFloat(coalesce(e.snatches, 0) + 1))
+    FOREACH (p IN publishers | SET p.snatches = toFloat(coalesce(p.snatches, 0) + 1))
+
+    WITH t, editions
+    OPTIONAL MATCH (s:Source)-[:PUB_AS]->(e) WHERE e IN editions
+    WITH t, [x IN collect(DISTINCT s) WHERE x IS NOT NULL] AS sources
+    FOREACH (s IN sources |
+      SET s.snatches = toFloat(coalesce(s.snatches, 0) + 1),
+          s.count = coalesce(s.count, 0) + 1,
+          s.lastSnatched = datetime()
+    )
+
+    WITH sources
+    OPTIONAL MATCH (c:Class)-[:TAGS]-(s) WHERE s IN sources
+    WITH sources, [x IN collect(DISTINCT c) WHERE x IS NOT NULL] AS classes
+    FOREACH (c IN classes |
+      SET c.snatches = toFloat(coalesce(c.snatches, 0) + 1),
+          c.updated = datetime()
+    )
+
+    WITH sources
+    OPTIONAL MATCH (a:Author)-[:AUTHOR]->(s) WHERE s IN sources
+    WITH [x IN collect(DISTINCT a) WHERE x IS NOT NULL] AS authors
+    FOREACH (a IN authors |
+      SET a.snatches = toFloat(coalesce(a.snatches, 0) + 1)
+    )
+  `;
+
+  try {
+    await session.run(query, params);
+    return res.status(200).end();
+  } catch (err) {
+    console.error("Error in POST /rev/:infoHash:", err);
+    return res.status(500).json({ error: "Failed to record rev" });
+  } finally {
+    await session.close();
+  }
+});
 
 var top10Query = "WITH s, count ORDER BY s.snatches DESC LIMIT 250 " +
     "OPTIONAL MATCH (a:Author)-[]->(s)-[]-(e:Edition)-[]-(t:Torrent) WHERE t.deleted = false " + 
