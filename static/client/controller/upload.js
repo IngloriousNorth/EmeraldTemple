@@ -261,7 +261,7 @@ function ensureUploadModal() {
 
 				<div class="DMCA">DMCA: Only public domain ebooks, anything on Internet Archive OR Project Gutenberg, and any US-based .edu files are allowed.</div>
 				<div class="newUpload"></div>
-				<button type="submit" id="up_submit">Preserve</button>
+				<button type="submit" id="up_submit">Preserve the Knowledge.</button>
 			</form>
 		</div>
 	`;
