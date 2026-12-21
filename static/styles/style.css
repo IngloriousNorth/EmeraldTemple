@@ -75,7 +75,7 @@ footer{
 }
 
 .gate{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
   padding:0px 5px 0px 5px;
   padding-top:110px;
   height:333px;
@@ -209,7 +209,7 @@ footer{
 .torrents_graph, .node_graph{
   height:403px !important;
   width:100%;
-  background-color:lightgoldenrodyellow;
+  background-color:black;
   position:relative;
   top:0px;
   z-index:1 !important;
@@ -272,7 +272,7 @@ div.webtorrent,
 }
 
 #hero, #hero option{
-  font-family:"JetBrains Mono", system-ui;
+  font-family:"Fira Code", system-ui;
 }
 
 
@@ -415,7 +415,7 @@ h3{
   font-size:32px;
   text-decoration:underline;
   font-variant:small-caps;
-  font-family:  "JetBrains Mono", serif;
+  font-family:  "Fira Code", serif;
   
 }
 
@@ -455,17 +455,128 @@ header{
   
   /*font-family:"Atkinson Hyperlegible Mono", "Pirata One";*/
   text-decoration:underline;
-  font-size:30px;  
-  text-shadow:1px 1px lightgoldenrodyellow !important;
-  font-family:"Rationale", "Times New Roman";
+  font-size:24px;  
+  text-shadow:1px 1px lightgoldenrod !important;
+  font-family:"Headland One", "Times New Roman";
   font-variant:small-caps;
-  letter-spacing:1px;
+  letter-spacing:3px;
 }
 
 .tabs a.torrents, .tabs a.torrents:visited, .mobile_tabs a.torrents, .mobile_tabs a.torrents:visited{
   color:#000;
 
 
+}
+
+.adv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adv-modal[hidden] {
+  display: none;
+}
+
+.adv-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.adv-modal-dialog {
+  position: relative;
+  background: lightcyan;          /* adjust to your theme */
+  color: #007BFF;
+  border-radius: 10px;
+  width: min(480px, 92vw);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.adv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family:"Cinzel Decorative", serif;
+  font-size:33px;
+  letter-spacing:4px;
+  padding: 14px 18px;
+  border-bottom: 1px solid lightseagreen;
+}
+
+.adv-modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.adv-modal-close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.adv-modal-close:hover {
+  color: #fff;
+}
+
+.adv-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px 14px;
+  padding: 18px;
+}
+
+.adv-modal-body select,
+.adv-modal-body input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: slategray;
+  color: whitesmoke;
+  font-size: 0.95rem;
+}
+
+.adv-modal-body input{
+  background-color: lightcyan !important;
+}
+
+.adv-modal-body input::placeholder {
+  color: #777;
+}
+
+.adv-modal-footer {
+  padding: 12px 18px 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.adv-search-btn {
+  padding: 9px 22px;
+  border: 1px solid silver !important;
+  border-radius: 6px;
+  background: silver !important;
+  font-weight: 600;
+  box-shadow:2px 3px 2px seagreen !important;
+  cursor: pointer;
+  font-family:"Headland One", serif;
+}
+
+.adv-search-btn:hover {
+  background: #2563eb;
 }
 
 .panel li a:hover{
@@ -566,7 +677,7 @@ thead tr{
 }
 
 .child{
-  border-bottom:3px solid goldenrod;
+  border-bottom:3px solid lightseagreen;
 }
 
 .TEMPEST .about_us h2 span a{
@@ -647,7 +758,7 @@ table.dataTable thead tr:first-child th:last-child {
   position:relative;
   z-index:0;
   border-radius:14px;
-  border:1px solid white;
+  border:2px solid gold;
   box-shadow:1px 2px 1px dimgray;
   margin-left:0px;
   margin-top:3px;
@@ -685,7 +796,7 @@ input{
 .ui-autocomplete{
   max-height:310px;
   width:270px;
-  font-family: "Rationale", system-ui;
+  font-family: "Headland One", system-ui;
   position:relative;
   z-index:9999;
   overflow-y:auto;
@@ -878,7 +989,7 @@ a.adv_toggle{
 .active .page-link{
   background-color:black !important;
   color:gold !important;
-  font-family:"Rationale", serif;
+  font-family:"Headland One", serif;
 }
 
 .page-link{
@@ -897,37 +1008,12 @@ a.adv_toggle{
 }
 
 
-.adv_all, .graph_class{
-  width:33px;
-  color:black;
-  font-weight:bold;
-  padding-top:5px;
-}
 
 
 #adv_submit{
   margin-top:30px;
   margin-bottom:30px;
 }
-
-
-#adv_heading{
-  font-family: "Times New Roman" !important;
-  font-size:24px;
-  text-align:center;
-  float:left;
-  display:block;
-  margin:0 auto;
-  font-weight:bold;
-  letter-spacing:3px;
-  width:100%;
-  text-align:center;
-  padding-top:0px;
-  padding-bottom:15px;
-  text-decoration:underline;
-  text-shadow:1px 1px black;
-}
-
 
 
 
@@ -964,7 +1050,7 @@ a.publishers{
 
 .removeAuthor{
   color:HOTPINK;
-  font-family:"JetBrains Mono",serif;
+  font-family:"Fira Code",serif;
 }
 
 .sourceTab{
@@ -1050,7 +1136,7 @@ h2 a:hover{
 }
 
 #info{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
   font-size:16px;
   color:white;
   background-color:black;
@@ -1059,14 +1145,14 @@ h2 a:hover{
 }
 
 h1 a, h1 a:visited{
-  font-size:33px;
-  text-shadow:2px 3px black !important;
+  font-size:40px;
+  text-shadow:2px 3px darkgoldenrod !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
-  color:darkgoldenrod;
+  color:gold;
   position:fixed;
-  text-decoration:none;
+  text-decoration:underline;
   top:0px;
   display:block;
   letter-spacing:9px;
@@ -1087,80 +1173,13 @@ h1 a, h1 a:visited{
   font-size:12px;
   left:5px;
   top:40px;
-  font-family:"JetBrains Mono", serif;
+  font-family:"Fira Code", serif;
 }
 
 #total, #downloaded{
   color:cyan;
 }
 
-.adv_show label{
-  color:#03fc6c !important;
-  letter-spacing:1px;
-  font-size:16px;
-  font-family:"Rationale", "serif" !important;
-}
-
-.adv_show select, .adv_show select option, .adv_show input::placeholder, .adv_show input{
-  font-family:"JetBrains Mono", "serif" !important;
-  font-size:16px;
-}
-
-.adv_show input::placeholder{
-  color:goldenrod !important;
-}
-
-.adv_show input{
-  background-color:lightcyan !important;
-}
-
-.adv_show select{
-  background: #007BFF;
-  color:cyan;
-}
-
-.adv_search{
-  width:100%;
-  position:absolute;
-}
-
-#adv_show_title{
-  font-family:"Rationale", sans-serif;
-  font-size:33px;
-  grid-row:1;
-  color:black;
-  grid-column:1;
-}
-
-.upload-modal-dialogue button{
-  background-color:goldenrod;
-  color:white;
-  border:1px solid gold;
-}
-
-/* Force the type dropdown to start on Row 2 */
-
-.adv_show {
-    text-align:right;
-    right:5px;
-    left:auto;
-    top:7px;
-    position:absolute;
-    display: grid;
-    grid-template-columns: 200px 1fr; /* Adjust left column width as needed */
-    gap: 10px 15px; /* Vertical gap, Horizontal gap */
-    align-items: center;
-    width: 600px; /* Optional: limit overall width */
-}
-
-/* Make all selects and inputs fill their grid cells nicely */
-.adv_show select,
-.adv_show input {
-    width: 100%;
-    padding: 6px;
-    height:44px;
-    box-sizing: border-box;
-}
 
 #city{
   font-family:"Noto Sans Egyptian Hieroglyphs";
@@ -1237,12 +1256,11 @@ h1 a, h1 a:visited{
 /* Place the <a> link underneath, spanning across both columns */
 #road {
     position:fixed;
-    font-size:16px;
-    background-color:darkgoldenrod !important;
-    color:navy !important;
-    border-radius:7px;
-    right:5px;
-    top:52px;
+    font-size:77px;
+    font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif;
+    color:whitesmoke !important;
+    right:17px;
+    top:20px;
 }
 
 #road:hover{
@@ -1289,10 +1307,7 @@ a.publisher:hover{
   cursor:pointer;
 }
 
-/* 12;22 */
-label.adv_all, input.adv_all{
-  padding-top:10px;
-}
+
 
 #top10Title span a{
   color:white;
@@ -1345,8 +1360,9 @@ label.adv_all, input.adv_all{
 }
 
 .torrentClasses a{
-  font-family:"JetBrains Mono", system-ui !important;
+  font-family:"Fira Code", system-ui !important;
   font-size:14px;
+  letter-spacing:1px;
 }
 
 a.source, a.author{
@@ -1387,7 +1403,7 @@ h2 span a{
   color:black;
   text-shadow:1px 2px gold;
   font-size:18px !important;
-  font-family:"Rationale", serif !important;
+  font-family:"Headland One", serif !important;
   text-align:center !important;
   font-variant:small-caps;
   width:111px;
@@ -1416,7 +1432,7 @@ a.TEMPEST:hover{
 }
 
 .TEMPEST .about_us{
-  font-family:"JetBrains Mono", serif;
+  font-family:"Fira Code", serif;
   text-align:justify;
   padding-left:5px;
   padding-right:5px;
@@ -1428,7 +1444,7 @@ input[type="file"]{
 
 h3{
   font-size:24px;
-  font-family:"JetBrains Mono", serif;
+  font-family:"Fira Code", serif;
   text-align:center;
   width:100%;
   color:silver;
@@ -1487,7 +1503,7 @@ footer{
   position:fixed;
   left:5px;
   top:88px;
-  background:#1a1a1a; color:#00ccff; border:1px solid #00ccff; text-decoration:none; font-family:"JetBrains Mono", sans-serif; font-size:14px; border-radius:3px; cursor:pointer;
+  background:#1a1a1a; color:#00ccff; border:1px solid #00ccff; text-decoration:none; font-family:"Fira Code", sans-serif; font-size:14px; border-radius:3px; cursor:pointer;
 }
 
 .output img{
@@ -1577,11 +1593,11 @@ footer{
   /* Margerine */
   position:relative;
 
-  font-family:"JetBrains Mono", serif;
+  font-family:"Fira Code", serif;
 }
 
 .torrents .dt-container{
-  top:333px;
+  top:100px;
 }
 
 
@@ -1611,7 +1627,7 @@ h3{
 }
 
 .search input{
-  font-family:"JetBrains Mono", "Pirata One";
+  font-family:"Fira Code", "Pirata One";
 }
 
 .set a.publisher, .set a.class, .set a.author{
@@ -1640,26 +1656,30 @@ h3{
 
 header{
   box-shadow:1px 3px 7px goldenrod !important;
-  border-bottom:4px solid whitesmoke !important;
+  border-bottom:4px solid gold !important;
   background:linear-gradient(180deg, lightseagreen, #03fc6c, lightgoldenrodyellow) !important;
 }
 
 .dataTable thead th{
                                                                                    
-  border-bottom:3px solid whitesmoke;
-  box-shadow:2px 2px 2px gold;
+  border-bottom:2px solid gold;
+  box-shadow:2px 2px 2px darkgoldenrod;
   /* 1. Define your gradient */
   background: linear-gradient(180deg, seagreen, goldenrod, whitesmoke);
   
   color:lightgoldenrodyellow;
   text-shadow:2px 2px black;
-  font-size:27px;
+  font-size:24px;
   padding-top:13px;
   position:relative;
   z-index:5;
   padding-bottom:13px;
-  font-family:"Rationale", system-ui !important;
+  font-family:"Headland One", system-ui !important;
 
+}
+
+.dataTable thead th:first-child{
+  padding-left:5px;
 }
 
 .silver{
@@ -1672,33 +1692,34 @@ table.dataTable tr.dtrg-group th{
   padding-top:6px;
   padding-left:5px;
   padding-bottom:6px;
+  border-bottom:2px solid goldenrod;
 
 
 }
 
 
 .tableHeading, .tableHeading a{
-  font-family: "Rationale", sans-serif !important;
+  font-family: "Cinzel Decorative", sans-serif !important;
   font-size:19px !important;
 }
 
 
 .dataTable td{
-  font-family:"JetBrains Mono", system-ui !important;
+  font-family:"Fira Code", system-ui !important;
   font-size:16px !important;
   text-align:justify;
 
 }
 
 div.TEMPEST {
-    background: lightgoldenrodyellow url("../img/fresh-snow.png") !important;
+    background: lightcyan !important;
 }
 
 .torrentsTable thead th{
   background:radial-gradient(palegoldenrod, whitesmoke) !important;
   border-bottom:none !important;
   box-shadow:none !important;
-  font-family:"Rationale", sans-serif !important;
+  font-family:"Headland One", sans-serif !important;
   font-size:18px !important;
   text-shadow:none !important;
   color:#000 !important;
@@ -1711,7 +1732,7 @@ div.TEMPEST {
 
   background:lightcyan;
   padding:4px 0 4px 0 !important;
-  font-family: "Rationale", sans-serif !important;
+  font-family: "Fira Code", sans-serif !important;
 }
 
 
@@ -1729,28 +1750,29 @@ div.TEMPEST {
 
 
 .torrentsTable a{
-
-  font-family:"Rationale", system-ui !important;
+  letter-spacing:2px;
+  text-decoration:underline;
+  font-family:"Cinzel Decorative", system-ui !important;
 }
 
 .authors_area div a{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
 }
 
 .upload input, .upload select, .upload option, .upload input::placeholder{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
 
 }
 
 .upload label{
-  font-family:"Rationale", sans-serif;
+  font-family:"Headland One", sans-serif;
 }
 
 .inst{
   color:#000;
   text-align:center;
   font-size:16px;
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
   padding:0px 5px 0px 5px;
 }
 
@@ -1784,12 +1806,12 @@ canvas:-webkit-full-screen {
 
 
 
-#enter, #graph_search, #adv_submit, .upload button, #sentinel, #road{
+#enter, #graph_search, .upload button, #sentinel{
   border:2px solid #03fc6c;
   background:dimgray;
   box-shadow:2px 2px 3px gold !important;
   color:#42f58c;
-  font-family:"JetBrains Mono", system-ui;
+  font-family:"Fira Code", system-ui;
   font-size:21px;
   width:200px;
   margin-bottom:13px;
@@ -1801,7 +1823,7 @@ canvas:-webkit-full-screen {
   text-align:center;
 }
 
-#enter:hover, #graph_search:hover, #adv_submit:hover, .upload button:hover, #sentinel:hover, #road{
+#enter:hover, #graph_search:hover, .upload button:hover, #sentinel:hover{
   box-shadow:3px 4px 3px skyblue;  
   font-weight:bold;
   background-color:darkgoldenrod;
@@ -1837,20 +1859,23 @@ canvas:-webkit-full-screen {
 
 
 h2 span a{
-  font-size:40px;
-  font-family:"Rationale", "Times New Roman";
+  font-size:24px;
+  font-family:"Headland One", "Times New Roman";
   padding-left:5px;
   padding-top:14px;
   text-shadow: 1px 2px darkgoldenrod;
-  letter-spacing:7px;
+  letter-spacing:4px;
+}
+
+.dt-length{
+  margin-left:5px;
 }
 
 
 
 
-
 #status{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
   color:darkgoldenrod !important;
 }
 
@@ -1859,8 +1884,9 @@ h2 span a{
 }
 
 .panel li a, .panel li a:visited, .mobile_panel li a, .mobile_panel li a:visited{
-  color:darkgoldenrod;
-  font-family:"JetBrains Mono", sans-serif;
+  color:#007BFF;
+  text-shadow:1px 1px darkgoldenrod;
+  font-family:"Fira Code", sans-serif;
 }
 
 .dataTable td:not(.torrentsTable td){
@@ -1897,20 +1923,16 @@ div.upload{
   display:none;
 }
 
-.row>*{
-  padding:0 5px 0 5px;
-}
-
 .upload_inst{
-  font-family:"JetBrains Mono", sans-serif;
+  font-family:"Fira Code", sans-serif;
   color:dimgray;
 }
 
-@media only screen and (max-width: 1079px) {
-  .row>*{
-    padding:0px;
-  }
+.row>*{
+  padding:0px;
+}
 
+@media only screen and (max-width: 1079px) {
   body, div.TEMPEST{
     overflow-x:hidden;
   }
@@ -1948,24 +1970,6 @@ div.upload{
     top:77px;
   }
   
-  .adv_show {
-    display: grid;
-    grid-template-columns: 1fr; /* Forces a single vertical column */
-    width: 100% !important;
-    max-width: 100% !important;
-    position: relative;
-    right: auto;
-    left: auto;
-    box-sizing: border-box;
-    padding: 0 5px;
-    top:55px;
-  }
-
-  .adv_show select,
-  .adv_show input {
-    width: 100% !important;
-    height:33px;
-  }
 
   .torrents .dt-container{
     top:55px;
@@ -2368,8 +2372,8 @@ div.TEMPEST.webtorrent{
     /* 1. Change collapse to separate so border-radius works */
     border-collapse: separate !important; 
     border-spacing: 0; /* Prevents gaps between cells when separate */
-    
-    box-shadow: 2px 3px 2px dimgray;
+    border-top:1px solid gold;
+    box-shadow: 2px 3px 2px lightgoldenrodyellow;
     
     /* 2. Set your border radius */
     border-radius: 13px; 
@@ -2388,7 +2392,7 @@ div.TEMPEST.webtorrent{
 
 .stupa{
   color:#03fc6c;
-  text-shadow:1px 2px gold;
+  text-shadow:1px 2px goldenrod;
   text-decoration:underline;
   font-size:40px;
 }

@@ -2,7 +2,7 @@
 const config = {
     defaultPage: "home",
     dir: "client/fragment",
-    fade: false,
+    fade: true,
     pages: ["home", "webtorrent", "torrents", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
@@ -163,12 +163,6 @@ function go() {
         // Hide routing search/warp UI
         $("#mermaid").hide();
         $("h2 span a").hide();
-        if(TEMPEST.pageREC() !== "torrents"){
-            $("#road").hide();
-        }
-        else{
-            $("#road").fadeIn(2000);
-        }
        
     })
 

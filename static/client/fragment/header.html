@@ -4,7 +4,47 @@
 
 <h1><a class="TEMPEST torrents" href="#torrents">PLATONOPOLIS</a></h1>
 <a href="#" id="stupa" title="Quantum Recommendation"><span class="stupa">&#78452;</span></a>
-<button id="road" href="#" title='?'>Advanced Search</button>
+<a id="road" href="#" title='?'>&#x131B8;</a>
+<!-- Modal -->
+<div id="adv-search-modal" class="adv-modal" hidden>
+  <div class="adv-modal-backdrop"></div>
+  <div class="adv-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adv-search-title">
+    <div class="adv-modal-header">
+      <h2 id="adv-search-title">Lotus Search</h2>
+      <button type="button" class="adv-modal-close" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="adv-modal-body adv_show">
+      <!-- Row 1 -->
+      <select class="adv_type" id="adv_type">
+        <option value="all">Type</option>
+      </select>
+      <input type="search" id="adv_title" placeholder="Title">
+
+      <!-- Row 2 -->
+      <select class="adv_media" id="adv_media">
+        <option value="all">Media</option>
+      </select>
+      <input type="search" id="adv_author" placeholder="Author">
+
+      <!-- Row 3 -->
+      <select class="adv_format" id="adv_format">
+        <option value="all">Format</option>
+      </select>
+      <input type="search" id="adv_classes" placeholder="Classes (comma-separated)">
+
+      <!-- Row 4 -->
+      <select class="adv_res" id="adv_res">
+        <option value="all">Resolution</option>
+      </select>
+      <input type="search" id="adv_publisher" placeholder="Publisher">
+    </div>
+
+    <div class="adv-modal-footer">
+      <button type="button" id="adv-search-btn" class="adv-search-btn">Search</button>
+    </div>
+  </div>
+</div>
 <div class="mobile_menu">	
 	<div class="search">
 		<ul id="search_ul"> 

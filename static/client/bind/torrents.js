@@ -332,12 +332,50 @@ function assertAdvSearchUI(){
     }
 }
 
-function assertAdvButton(){
-  $("#road").unbind("click");
-  $("#road").click(function (e) {
+function assertAdvButton() {
+  const modal = document.getElementById("adv-search-modal");
+  const backdrop = modal.querySelector(".adv-modal-backdrop");
+  const closeBtn = modal.querySelector(".adv-modal-close");
+  const searchBtn = document.getElementById("adv-search-btn");
+
+  function openModal() {
+    modal.hidden = false;                 // make it available in the DOM
+    $(modal).stop(true, true).hide().fadeIn(250); // fade in
+  }
+
+  function closeModal() {
+    $(modal).stop(true, true).fadeOut(200, function () {
+      modal.hidden = true;                // fully hide after fade finishes
+    });
+  }
+
+  // Open on #road click
+  $("#road").on("click", function (e) {
     e.preventDefault();
-    walkGraph();    
-  })
+    openModal();
+  });
+
+  // Close handlers
+  backdrop.addEventListener("click", closeModal);
+  closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  // Search on button click
+  searchBtn.addEventListener("click", function () {
+    walkGraph();
+    closeModal();
+  });
+
+  // Search on Enter in any field inside the modal
+  modal.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      walkGraph();
+      closeModal();
+    }
+  });
 }
 
 function hexToBytes(hex) {
@@ -406,10 +444,10 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
            " data-webseed='" + JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))) + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
-           " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))), cleanApa) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[magnetURI]</a>" + 
-           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>[.Torrent]</a> " +
-           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
+           " class='webtorrent' href='webtorrent'>WebTorrent</a>" +
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, JSON.parse(decodeEntities(decodeEntities(edition_torrent.torrent.properties.webseed))), cleanApa) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
+           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>.Torrent</a> " +
+           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"

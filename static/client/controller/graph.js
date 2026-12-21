@@ -207,7 +207,7 @@ function graphRenderVR(selector) {
     const Graph = ForceGraphVR()(container)
         .width(container.clientWidth)
         .height(container.clientHeight)
-        .backgroundColor('lightgoldenrodyellow')// AR usually benefits from a transparent background
+        .backgroundColor('black')// AR usually benefits from a transparent background
 
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
 
@@ -340,10 +340,10 @@ Graph.onNodeHover(node => {
     }
 
         Graph
-                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'gold' : '#CDCDCD')))
+                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'gold' : 'whitesmoke')))
                 .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08))
         })
-        .linkColor("#CDCDCD")
+        .linkColor("whitesmoke")
         .linkWidth(.08)
         .linkDirectionalParticleColor('#007BFF')
         .linkOpacity(link => link.isGold ? 1 : 0.06);
