@@ -1759,7 +1759,7 @@ table.dataTable tr.dtrg-group th{
 
 
 .dataTable td{
-  font-family:"Cinzel Decorative", system-ui !important;
+  font-family:"Fira Code", system-ui !important;
   font-size:16px !important;
   text-align:justify;
 
