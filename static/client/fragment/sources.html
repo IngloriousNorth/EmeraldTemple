@@ -1,0 +1,49 @@
+<div class="titleBreak">
+  <h2 id="torrentsTitle"><span><a href="#torrents" class="TEMPEST torrents"></a></span></h2>
+</div>
+
+  <!-- Trigger (keep your existing #road element) -->
+<!-- <a href="#" id="road">...</a> or whatever it is -->
+
+
+<script>
+	document.querySelector('.adv_show').addEventListener('keydown', function(event) {
+	    // Check if the pressed key is 'Enter'
+	    if (event.key === 'Enter') {
+	        // Identify if the active element is an input or select within this div
+	        const isField = event.target.matches('input, select, textarea');
+	        
+	        if (isField) {
+	            // Prevent default behavior (like submitting a hidden form)
+	            event.preventDefault();
+	            
+	            const submitBtn = document.querySelector('#road');
+	            if (submitBtn) {
+	                submitBtn.click();
+	            }
+	        }
+	    }
+	});
+
+	// Update tooltips dynamically to avoid showing "Click to copy" over the publisher
+	$(document).on('mouseenter', '.apa-former', function() {
+	    $(this).closest('.apa-trigger').attr('title', 'Click to copy citation');
+	}).on('mouseleave', '.apa-former', function() {
+	    $(this).closest('.apa-trigger').removeAttr('title');
+	});
+</script>
+
+<table width="100%" max-width="100%" id="sources">
+	<thead>
+		<tr>
+			<th>Source / Date / Author</th> <!--hidden column header !-->
+			<th class="table_edition">Source</th> <!--edition !-->			
+			<th>Revs</th>
+      		<th class="table_date">Date</th>
+			<th>Time</th>
+			<th class="none torrents"></th> <!-- hidden responsive + !-->
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>

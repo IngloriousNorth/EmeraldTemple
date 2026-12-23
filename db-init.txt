@@ -1,0 +1,8 @@
+CREATE FULLTEXT INDEX sourceName IF NOT EXISTS
+FOR (n:Source) ON EACH [n.name];
+
+CREATE FULLTEXT INDEX authorName IF NOT EXISTS
+FOR (n:Author) ON EACH [n.name];
+
+CREATE FULLTEXT INDEX publisherName IF NOT EXISTS
+FOR (n:Publisher) ON EACH [n.name];
