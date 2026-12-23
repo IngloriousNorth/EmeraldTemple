@@ -92,7 +92,7 @@ footer{
 
 .hiero{
   font-size:40px;
-  color:black;
+  color:black !important;
   text-shadow:1px 2px dimgray;
   position:absolute;
   top:0px;

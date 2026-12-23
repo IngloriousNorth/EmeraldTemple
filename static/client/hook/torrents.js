@@ -389,38 +389,6 @@ function hexToBytes(hex) {
   return out;
 }
 
-function downloadTorrentHex(hex, fileName) {
-  var bytes = hexToBytes(hex);
-  if (!bytes) return false;
-
-  var blob = new Blob([bytes], { type: "application/x-bittorrent" });
-  var url = URL.createObjectURL(blob);
-
-  var a = document.createElement("a");
-  a.href = url;
-  a.download = (fileName || "download") + ".torrent";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(function () {
-    URL.revokeObjectURL(url);
-  }, 1000);
-
-  return true;
-}
-
-if (typeof document !== "undefined" && !window._torrentHexDownloadBound) {
-  window._torrentHexDownloadBound = true;
-  document.addEventListener("click", function (e) {
-    var link = e.target && e.target.closest ? e.target.closest("a.torrent_download") : null;
-    if (!link) return;
-    e.preventDefault();
-    var hex = link.getAttribute("data-hex") || "";
-    var name = link.getAttribute("data-filename") || link.getAttribute("data-infohash") || "download";
-    downloadTorrentHex(hex, name);
-  });
-}
 
 function assertTr(record, edition_torrent, apaHtml){
   if(edition_torrent.torrent){
@@ -443,8 +411,7 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
            " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[MagnetURI]</a>" + 
-           "<a href='#' class='torrent_download' data-hex='" + edition_torrent.torrent.properties.torrentHex + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "' data-filename='" + cleanApa + "'>[.Torrent]</a> " +
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, edition_torrent.torrent.properties.webseed) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[MagnetURI]</a>" + 
            "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
