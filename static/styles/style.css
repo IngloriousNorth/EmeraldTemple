@@ -1338,7 +1338,7 @@ h1 a, h1 a:visited{
 /* Place the <a> link underneath, spanning across both columns */
 #road {
     position:fixed;
-    font-size:77px;
+    font-size:60px;
     font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif;
     color:whitesmoke !important;
     text-decoration:none;
