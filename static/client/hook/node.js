@@ -80,7 +80,7 @@ function updateTitleUI(name, label) {
             break;
     }
 
-    $("#nodeTitle span a").text(name)
+    $(".dataTable thead th:first-child").text(name)
        .attr("class", "TEMPEST node")
        .attr("href", "#node?label=" + label + "&uuid=" + (TEMPEST.paramREC() ? TEMPEST.paramREC().uuid : "undefined"))
        .css("color", colors[label] || "whitesmoke").show(); 

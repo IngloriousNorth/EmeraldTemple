@@ -164,14 +164,6 @@ footer{
   height: 100%;
 }*/
 
-#phil{
-  height:92px;
-  position:fixed;
-  left:0px;
-  top:0px;
-
-}
-
 .stupa{
   font-size:40px;
   line-height:40px;
@@ -380,10 +372,6 @@ label{
   margin:0 auto;
 }
 
-#sources_wrapper row:last-child{
-  position:relative;
-  top:-21px;
-}
 
 div.TEMPEST{
     overflow-y: auto;
@@ -632,13 +620,73 @@ header{
   width:100%;
 }
 
+/* 1. Clear floats on the wrapper and bottom layout row */
+.dt-container,
+.dt-container::before,
+.dt-container::after,
+.dt-container .dt-layout-row,
+.dt-container .dt-layout-row::after,
+.dataTables_wrapper,
+.dataTables_wrapper::before,
+.dataTables_wrapper::after,
+#sources_wrapper,
+#sources_wrapper::after,
+#torrents_wrapper,
+#torrents_wrapper::after {
+    clear: both !important;
+}
+
+/* 2. Force block layout if a parent/wrapper has display: flex or grid */
+.dt-container .dt-layout-row,
+#sources_wrapper.dt-container,
+#torrents_wrapper.dt-container {
+    display: block !important;
+    width: 100% !important;
+}
+
+.dt-container .dt-layout-cell {
+    display: inline-block !important;
+}
+
+/* 3. Float "Showing X to Y of Z entries" left */
+.dt-container .dt-info,
+.dt-container .dt-layout-start,
+.dataTables_wrapper .dataTables_info,
+#sources_wrapper .dt-info,
+#torrents_wrapper .dt-info {
+    float: left !important;
+    clear: none !important;
+    text-align: left !important;
+}
+
+/* 4. Float Pagination right */
+.dt-container .dt-paging,
+.dt-container .dt-layout-end,
+.dataTables_wrapper .dataTables_paginate,
+#sources_wrapper .dt-paging,
+#torrents_wrapper .dt-paging {
+    float: right !important;
+    clear: none !important;
+    margin-left: auto !important;
+    text-align: right !important;
+}
+
+/* 5. Clear floats inside the pagination container itself */
+.dt-container .dt-paging::after,
+.dataTables_wrapper .dataTables_paginate::after {
+    content: "" !important;
+    display: block !important;
+    clear: both !important;
+}
+
 
 .titleBreak{
+  display:none;
   width:100%;
   text-align:left;
   position:relative;
   z-index:9997;
-  padding:13px 0px 13px 0px;
+  padding:10px 0px 10px 0px;
 }
 
 
@@ -1096,8 +1144,6 @@ a.adv_toggle{
 }
 
 
-
-
 a.authors{
   color:gold !important;
   text-shadow:1px 1px goldenrod;
@@ -1165,6 +1211,10 @@ a.source, .source span{
   color:gold!important;
 }
 
+
+.dt-paging{
+  float:right;
+}
 
 
 
@@ -1655,7 +1705,9 @@ footer{
   background-color:lightgoldenrodyellow !important;
   border-top-left-radius:8px;
   border-top-right-radius:8px;
-  padding:3px 0 3px 0;
+  padding:0px;
+  position:absolute;
+  height:100%
   /* Margerine */
   position:relative;
   font-family:"Fira Code", serif;
@@ -1767,7 +1819,7 @@ table.dataTable tr.dtrg-group th{
 }
 
 div.TEMPEST {
-    background-color:dimgray; !important;
+    background-color:lightgoldenrodyellow !important;
 }
 
 .torrentsTable thead th{
@@ -1918,6 +1970,7 @@ canvas:-webkit-full-screen {
 
 
 h2 span a{
+  display:none;
   font-size:40px;
   font-family:"Cinzel Decorative", "Times New Roman";
   padding-left:5px;
@@ -1988,7 +2041,9 @@ div.upload{
 }
 
 .row>*{
+  margin: 0px;
   padding:0px;
+  width:calc(100% - 10px);
 }
 
 @media only screen and (max-width: 1079px) {
@@ -2078,7 +2133,7 @@ div.upload{
   }
 
   .dt_length{
-    text-align:left;
+    text-align:right;
   }
 
  

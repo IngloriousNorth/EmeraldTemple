@@ -12,7 +12,7 @@ const config = {
                 advAutocomplete();
 
                 initializeTorrents("sources", function(){
-                    $("h2 span a").text("Sources").css("color", "#007BFF").hide().fadeIn(2000);
+                    $(".dataTable thead th:first-child").text("Sources").css("color", "#007BFF").hide().fadeIn(2000);
 
                 });
                 

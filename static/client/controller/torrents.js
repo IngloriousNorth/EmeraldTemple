@@ -21,7 +21,7 @@ function setDataTableScrollY(table, opts) {
 }
 
 $(window).on('resize', function () {
-  setDataTableScrollY('#sources', { offset: 280 });
+  setDataTableScrollY('100vh');
 });
 
 function initializeTorrents(table ,cb) {    
