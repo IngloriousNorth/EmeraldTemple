@@ -24,7 +24,7 @@ function crossWard(cb) {
         processing: true,
         searching: false,
         scroller:true,
-        scrollY: "888px",
+        scrollY: "calc(100vh - 300px)",
         ajax: {
             url: "/set/" + currentWard,
             type: "POST",

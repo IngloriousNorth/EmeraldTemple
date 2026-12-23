@@ -381,7 +381,10 @@ label{
   margin:0 auto;
 }
 
-
+#sources_wrapper row:last-child{
+  position:relative;
+  top:-21px;
+}
 
 div.TEMPEST{
     overflow-y: auto;
@@ -634,7 +637,8 @@ header{
 .titleBreak{
   width:100%;
   text-align:center;
-  padding: 55px 0 55px 0;
+  position:fixed;
+  z-index:9997;
 }
 
 
@@ -1177,10 +1181,6 @@ a.source, .source span{
   color:palevioletred;
 }
 
-div.TEMPEST div{
-  position:relative;
-}
-
 div.authors h2 span a{
   color:gold; !important;
 }
@@ -1675,7 +1675,7 @@ footer{
   /* Margerine */
   position:relative;
   font-family:"Fira Code", serif;
-
+  padding-bottom:50px;
 }
 
 
@@ -1935,6 +1935,7 @@ canvas:-webkit-full-screen {
 
 
 h2 span a{
+  display:none !important;
   font-size:40px;
   font-family:"Headland One", "Times New Roman";
   padding-left:5px;
@@ -2052,10 +2053,6 @@ div.upload{
     right:7px;
   }
   
-
-  .sources .dt-container{
-    top:55px;
-  }
 
   .upload .titleBreak span{
     width:300px;
