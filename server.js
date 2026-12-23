@@ -1526,7 +1526,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {infoHash: $infoHash, Fsize : $size, res: $res, coverUrl : $coverUrl, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {infoHash: $infoHash, Fsize : $torrentSize, res: $res, coverUrl : $coverUrl, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
