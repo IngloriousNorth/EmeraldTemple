@@ -2,6 +2,11 @@ function DL(currentFile) {
     assertProgress();
     console.log("[WT] Downloading.");
 
+
+    if(client.get(currentFile.infoHash){
+        client.remove(currentFile.infoHash);
+    })
+    
     function hexToBytes(hex) {
         if(!hex || hex === "undefined") throw new Error("No Hex");
         var clean = String(hex || "").trim().replace(/^0x/i, "");
