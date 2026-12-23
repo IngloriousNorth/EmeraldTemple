@@ -2012,9 +2012,12 @@ div.upload{
   }
 
  h1, h1 a, h1 a :visited{
-    position:relative;
+    position:fixed;
     top:7px;
     margin:0 auto;
+    text-align:left !important;
+    left:33px;
+    z-index:9999;
     font-size:25px;
     text-align:center;
   }
@@ -2318,7 +2321,7 @@ div.TEMPEST.webtorrent{
  
     #stupa img{
       width:55px !important;
-      top:1px !important;
+      top:-4px !important;
       position:fixed;
     }
 
