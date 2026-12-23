@@ -377,26 +377,30 @@ function assertAdvButton() {
   });
 }
 
-function hexToBytes(hex) {
-  var clean = String(hex || "").trim().replace(/^0x/i, "");
-  if (!clean || clean.length % 2 !== 0 || /[^0-9a-f]/i.test(clean)) {
-    return null;
-  }
-  var out = new Uint8Array(clean.length / 2);
-  for (var i = 0; i < out.length; i++) {
-    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
-  }
-  return out;
-}
+function getWebseedRootUrl(webseed) {
+  var raw = Array.isArray(webseed) ? webseed.find(Boolean) : webseed;
+  if (!raw) return "";
 
+  var normalized = typeof decodeWebseedThreeTimes === "function"
+    ? decodeWebseedThreeTimes(raw)
+    : String(raw).trim();
+
+  if (!normalized) return "";
+
+  try {
+    return new URL(normalized).origin;
+  } catch (_) {
+    var match = normalized.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]+/);
+    return match ? match[0] : "";
+  }
+}
 
 function assertTr(record, edition_torrent, apaHtml){
   if(edition_torrent.torrent){
+    console.log(edition_torrent.torrent.properties.name)
     const cleanApa = apaHtml.replace(/<[^>]*>?/gm, '');
-     var tr = "<tr>";
-      tr += "<td>" + (edition_torrent.torrent.properties.name ? edition_torrent.torrent.properties.name + "<br>" : "") + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + ( edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "" )+ "</td>";          
-      
-     /*   tr +=
+    var tr = "<tr>";
+    tr += "<td>" + (edition_torrent.torrent.properties.webseed ? getWebseedRootUrl(edition_torrent.torrent.properties.webseed) + "<br>" : "") + (edition_torrent.torrent.properties.name ? edition_torrent.torrent.properties.name : "") + "<br>" + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + (edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "") + "</td>";     /*   tr +=
         "<td class='here'>" +
         timeSince(edition_torrent.torrent.properties.created_at) +
         " ago</td>";*/
