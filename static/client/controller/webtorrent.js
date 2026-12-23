@@ -2,11 +2,6 @@ function DL(currentFile) {
     assertProgress();
     console.log("[WT] Downloading.");
 
-
-    if(client.get(currentFile.infohash)){
-        client.remove(currentFile.infohash);
-    }
-
     torrent = getMagnetURI(currentFile.infohash);
 
     // intended with public domain, educational use-case --> Open Source = Legal
