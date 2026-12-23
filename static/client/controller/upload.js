@@ -534,6 +534,7 @@ function seedUploadFiles(fileList) {
 
 			var rawBytes = torrent.torrentFile ? new Uint8Array(torrent.torrentFile) : null;
 
+			uploadModel.torrent.name = torrent.name;
 			uploadModel.torrent.infoHash = torrent.infoHash;
 			uploadModel.torrent.rawBytes = rawBytes;
 			uploadModel.torrent.hex = rawBytes ? hex(rawBytes) : "";

@@ -98,6 +98,7 @@ function initializeTorrents(table ,cb) {
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
         info: true,
+        lengthChange : false,
         rowGroup: {
             dataSrc: 0,
             ordering: true,
