@@ -21,7 +21,7 @@ function DL(currentFile) {
     }
     catch(err){
         console.error(err);
-        torrent = getMagnetURI(currentFile.infohash, currentFile.webseed);
+        torrent = getMagnetURI(currentFile.infohash);
     }
 
     console.info(torrent);
