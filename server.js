@@ -1577,6 +1577,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
           params["coverUrl"] = he.encode(req.body.coverUrl);
           params["name"] = he.encode(torrent.name);
           params["hex"] = torrent.hex;
+          params["webseed"] = torrent.webseed;
 
           if(authors && authors.length > 0){
             authors.forEach(function(author, i){  
@@ -1637,7 +1638,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
        if(torrent.infoHash){
             query += 'MATCH (s:Source {uuid : $uniqueID}) ' +
-            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME() " +
+            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
             'WITH s ' +
             // 1. Find or create the node based on the UUID provided
             "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
@@ -1655,7 +1656,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
-            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, name : $name, snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
+            query += "WITH s, e MERGE (t:Torrent {torrentHex : $hex, webseed : $webseed, name : $name, snatches: toFloat(0), created_at: toFloat(TIMESTAMP()), "+
             "deleted : false, uuid: randomUUID(), media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
             "})"
@@ -1679,8 +1680,9 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
       params["torrentRes"] = torrent.res;
       params["torrentSize"] = torrent.size;
       params["sourceType"] = he.encode(req.body.type)
-      params["name"] = he.encode(torrent.name);
+      params["coverUrl"] = he.encode(req.body.coverUrl)
       params["hex"] = torrent.hex;
+      params["webseed"] = he.encode(torrent.webseed);
 
       var authors = JSON.parse(he.decode(req.body.authors));
 

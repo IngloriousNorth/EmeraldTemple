@@ -711,7 +711,7 @@ header img{
 }
 
 .stupa{
-  width:77px !important;
+  width:77px;
 }
 
 .row{
@@ -2331,8 +2331,8 @@ div.TEMPEST.webtorrent{
     }
 
  
-    #stupa{
-      width:21px;
+    #stupa img{
+      width:55px !important;
       top:1px !important;
       position:fixed;
     }
