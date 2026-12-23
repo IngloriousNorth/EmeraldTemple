@@ -421,7 +421,7 @@ function assertTr(record, edition_torrent, apaHtml){
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"
-      tr += "<td>" + (prettyBytes(edition_torrent.torrent.properties.Fsize) || prettyBytes(edtiion_torrent.torrent.properties.size)) + "</td>"
+      tr += "<td>" + prettyBytes(edition_torrent.torrent.properties.Fsize + "</td>"
       tr += "</tr>";
       return tr;
   }
