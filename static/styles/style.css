@@ -211,7 +211,6 @@ footer{
   width:100%;
   background-color:lightgoldenrodyellow;
   position:relative;
-  top:44px;
   z-index:1 !important;
 }
 
@@ -629,15 +628,15 @@ header{
 
 
 .titleBreak h3{
-  text-align:center;
+  text-align:left;
   width:100%;
 }
 
 
 .titleBreak{
   width:100%;
-  text-align:center;
-  position:fixed;
+  text-align:left;
+  position:relative;
   z-index:9997;
 }
 
@@ -645,7 +644,6 @@ header{
 
 
 h2{
-  text-align:center;
   display:block;
   margin:0 auto !important;
   left: 0; right: 0; margin: 0 auto;
@@ -1231,11 +1229,11 @@ h2 a:hover{
 
 h1 a, h1 a:visited{
   font-size:40px;
-  text-shadow:4px 4px seagreen !important;
+  text-shadow:4px 4px #03fc7c !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
-  color:gold; 
+  color:dimgray; 
   position:fixed;
   text-decoration:underline;
   top:0px;
@@ -1470,21 +1468,6 @@ a.source, a.author{
   font-size:20px !important;
 }
 
-h2{
-  text-align:center;
-}
-
-h2 span a{
-  user-select: text !important;
-  -webkit-user-select: text !important;
-  -moz-user-select: text !important;
-  cursor: text;
-
-}
-
-
-
-
 .sourceType{
   color:black;
   text-shadow:1px 2px goldenrod;
@@ -1675,7 +1658,6 @@ footer{
   /* Margerine */
   position:relative;
   font-family:"Fira Code", serif;
-  padding-bottom:50px;
 }
 
 
@@ -1935,11 +1917,9 @@ canvas:-webkit-full-screen {
 
 
 h2 span a{
-  display:none !important;
   font-size:40px;
   font-family:"Headland One", "Times New Roman";
   padding-left:5px;
-  position:relative;
   text-shadow: 2px 2px darkgoldenrod;
   letter-spacing:4px;
   font-variant:small-caps;
@@ -1948,9 +1928,6 @@ h2 span a{
 
 }
 
-.dt-length{
-  margin-left:5px;
-}
 
 
 
