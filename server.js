@@ -386,7 +386,7 @@ app.post("/set/:ward", function(req, res) {
         });
 });
 
-app.post("/sources/adv_search", check("res").trim().escape().isLength({max : 256}), check("all").not().isEmpty().trim().escape().isLength({max:100}), check("title").trim().escape().isLength({max: 400}),
+app.post("/sources/adv_search", check("res").trim().escape().isLength({max : 256}), check("title").trim().escape().isLength({max: 400}),
  check("author").trim().escape().isLength({max: 200}), check("classes").trim().escape().isLength({max:1251}).toLowerCase(),
   check("publisher").trim().escape().isLength({max: 612}), check("type").trim().escape().isLength({max:200}), check("media").trim().escape().isLength({max:350}),
   check("format").trim().escape().isLength({max:360}), function(req,res){
@@ -445,7 +445,6 @@ app.post("/sources/adv_search", check("res").trim().escape().isLength({max : 256
     var query = ""
 
 
- if (req.body.all === "true") {
     if (req.body.type && req.body.type !== "all") {
         query += "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false AND s.type = $type ";
     }
@@ -481,73 +480,6 @@ app.post("/sources/adv_search", check("res").trim().escape().isLength({max : 256
     // 3. Unwind to turn them back into rows, but keep the totalCount attached to every row
     query += "UNWIND allSources as s " +
     "WITH s, totalCount as count ";
-
-} else {
-    if (req.body.type && req.body.type !== "all") {
-        query += "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false AND s.type = $type ";
-    } else {
-        query += "MATCH (s:Source)-[:PUB_AS]->(e:Edition)-[:DIST_AS]->(t:Torrent) WHERE t.deleted = false ";
-    }
-
-    const hasSearchTerm = 
-        (req.body.title && req.body.title.trim().length > 0) || 
-        (req.body.author && req.body.author.trim().length > 0) || 
-        (req.body.publisher && req.body.publisher.trim().length > 0) || 
-        (req.body.classes && req.body.classes.length > 0);
-
-    if (hasSearchTerm) {
-        // --- START OF CALL BLOCK ---
-        // We MUST pass 's' into the subquery using 'WITH s'
-        query += " WITH s CALL { WITH s "; 
-
-        // --- TITLE MATCH ---
-        query += (sTitle && sTitle.trim().length > 0) ? `
-            CALL db.index.fulltext.queryNodes('sourceName', $title) YIELD node AS titleNode
-            WHERE titleNode = s
-            RETURN s AS result
-        ` : 'RETURN null AS result ';
-
-        query += " UNION ";
-
-        // --- AUTHOR MATCH ---
-        query += (sAuthor && sAuthor.trim().length > 0) ? `
-            WITH s
-            CALL db.index.fulltext.queryNodes('authorName', $author) YIELD node AS a
-            MATCH (a)-[:AUTHOR]->(authorSource:Source)
-            WHERE authorSource = s
-            RETURN s AS result
-        ` : 'RETURN null AS result ';
-
-        query += " UNION ";
-
-        // --- PUBLISHER MATCH ---
-        query += (sPublisher && sPublisher.trim().length > 0) ? `
-            WITH s
-            CALL db.index.fulltext.queryNodes('publisherName', $publisher) YIELD node AS p
-            MATCH (p)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(pubSource:Source)
-            WHERE pubSource = s
-            RETURN s AS result
-        ` : 'RETURN null AS result ';
-
-        query += " UNION ";
-
-        // --- CLASS MATCH ---
-        query += (req.body.classes && req.body.classes.length > 0) ? `
-            WITH s
-            MATCH (c:Class)-[:TAGS]->(className:Source) 
-            WHERE c.name IN $classes AND classSource = s
-            RETURN s AS result
-        ` : 'RETURN null AS result ';
-
-        // --- END OF CALL BLOCK ---
-        query += " } ";
-        
-        // Filter out sources that didn't match any of the UNION branches
-        query += " WITH s WHERE result IS NOT NULL ";
-    }
-
-}
-
 
     // --- FINAL DATA COLLECTION & FILTERING ---
     // Apply res, media, and format filters FIRST so totalCount reflects the final filtered dataset
@@ -1448,8 +1380,48 @@ app.get("/upload/:uuid", check("uuid").trim().escape().isLength({max:256}), func
   })
 })
 
+const INFOHASH_V1_RE = /^[0-9a-f]{40}$/i;
+const INFOHASH_V2_RE = /^[0-9a-f]{64}$/i;
 
-app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().escape(), 
+function extractInfoHash(req) {
+    if (req.params && typeof req.params.infoHash === "string") {
+        return req.params.infoHash.trim();
+    }
+    if (req.body && typeof req.body.infoHash === "string") {
+        return req.body.infoHash.trim();
+    }
+    if (req.body && req.body.torrent) {
+        let torrent = req.body.torrent;
+        if (typeof torrent === "string") {
+            try {
+                torrent = JSON.parse(torrent);
+            } catch (_) {
+                return "";
+            }
+        }
+        if (torrent && typeof torrent.infoHash === "string") {
+            return torrent.infoHash.trim();
+        }
+    }
+    return "";
+}
+
+function isValidInfoHash(hash) {
+    return typeof hash === "string" && (INFOHASH_V1_RE.test(hash) || INFOHASH_V2_RE.test(hash));
+}
+
+function requireValidInfoHash(req, res, next) {
+    const rawHash = extractInfoHash(req);
+    if (!isValidInfoHash(rawHash)) {
+        return res.status(400).json({
+            errors: [{ msg: "Valid torrent infoHash (40-char hex v1 or 64-char hex v2) is required." }]
+        });
+    }
+    req.validatedInfoHash = rawHash.toLowerCase();
+    return next();
+}
+
+app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), check("type").trim().escape(), 
   check("edition_no").trim().escape().isLength({max: 256}), check("edition_pages").trim().escape().isLength({max :256}), 
   check("edition_publisher").trim().escape().isLength({max:256}), 
   check("uuid").trim().escape().isLength({max:256}), check("edition_date").trim().escape().isLength({max:256}), 
@@ -1554,7 +1526,7 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
-            query += 'CREATE (t:Torrent {torrentHex : $hex, webseed : $webseed, Fsize : $size, res: $res, coverUrl : $coverUrl, infoHash: $infoHash, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
+            query += 'CREATE (t:Torrent {infoHash: $infoHash, Fsize : $size, res: $res, coverUrl : $coverUrl, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
             'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
@@ -1568,16 +1540,14 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
           params["editionNo"] = he.encode(req.body.edition_no);
           params["classes"] = classes;
           params["sourceType"] = he.encode(req.body.type);
-          params["size"] = torrent.size;
-          params["infoHash"] = torrent.infoHash;
-          params["media"] = torrent.media;
-          params["format"] = torrent.format;
-          params["res"] = torrent.res;
+          params["torrentSize"] = parseFloat(torrent.size);
+          params["infoHash"] = he.encode(torrent.infoHash);
+          params["media"] = he.encode(torrent.media);
+          params["format"] = he.encode(torrent.format);
+          params["res"] = he.encode(torrent.res);
           params["webseed"] = he.encode(JSON.stringify([torrent.webseed]));
           params["coverUrl"] = he.encode(req.body.coverUrl);
           params["name"] = he.encode(torrent.name);
-          params["hex"] = torrent.hex;
-          params["webseed"] = torrent.webseed;
 
           if(authors && authors.length > 0){
             authors.forEach(function(author, i){  
@@ -1638,8 +1608,13 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
 
        if(torrent.infoHash){
             query += 'MATCH (s:Source {uuid : $uniqueID}) ' +
-            "SET s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
+            "SET s.name = $title, s.adjDate = $adjDate, s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
             'WITH s ' +
+            'FOREACH( ' + 
+              'class IN $classes | MERGE (c:Class {name : class}) ' +
+              'ON CREATE SET c.uuid = randomUUID(), c.snatches = toFloat(0) ' +
+              'MERGE (s)<-[:TAGS]-(c) ' + 
+            ') ' +
             // 1. Find or create the node based on the UUID provided
             "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
 
@@ -1657,15 +1632,17 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             query += "WITH s, e "
-            query += "MERGE (t:Torrent {torrentHex : $hex, "+
-            "deleted : false, media : $torrentMedia, format: $torrentFormat, "+
-            "res : $torrentRes, size: $torrentSize, infoHash: $torrentInfoHash" +
-            "}) SET t.snatches = TOFLOAT(0), t.webseed = $webseed, t.created_at = toFloat(TIMESTAMP()), t.uuid = randomUUID() "
+            query += "MERGE (t:Torrent {infoHash: $torrentInfoHash, deleted : false, media : $torrentMedia, format: $torrentFormat, "+
+            "res : $torrentRes" +
+            "}) SET t.snatches = TOFLOAT(0), t.Fsize = $size, t.created_at = toFloat(TIMESTAMP()), t.uuid = randomUUID() "
             query += "MERGE (t)<-[di:DIST_AS]-(e) " 
         }
         //(:Source)->(:Edition)->(:Torrent), also (:Publisher)->(:Edition). A Publisher is distinct from an Edition (since one publisher may connect to multiple Editions)
        
-      params["uniqueID"] = req.params.uuid;
+      params["classes"] = classes;
+      params["uniqueID"] = he.encode(req.params.uuid);
+      params["name"] = he.encode(req.body.title)
+      params["adjDate"] = adjDate;
       params["classes"] = classes;
       params["sourceTitle"] = he.encode(req.body.title)
       params["sourceDate"] = he.encode(req.body.date)
@@ -1675,14 +1652,13 @@ app.post("/upload/:uuid", check("APA").trim().escape(), check("type").trim().esc
       params["editionTitle"] = he.encode(req.body.edition_title);
       params["editionNo"] = he.encode(req.body.edition_no);
       params["torrentInfoHash"] = torrent.infoHash;
-      params["torrentMedia"] = torrent.media; //media is ebook/audiobook/album/concert/tv episode (as in documentary, which is an s.type)
-      params['torrentFormat'] = torrent.format; //media and format are held on the torrent, since the same :Edition node can have both an Ebook and an Audiobook, as when H.L. Mencken translates the Antichrist, and there is a PDF and mp3 of his translation. If you understand this, you know the magic of Gazelle
-      params["torrentRes"] = torrent.res;
-      params["torrentSize"] = torrent.size;
+      params["torrentMedia"] = he.encode(torrent.media); //media is ebook/audiobook/album/concert/tv episode (as in documentary, which is an s.type)
+      params['torrentFormat'] = he.encode(torrent.format); //media and format are held on the torrent, since the same :Edition node can have both an Ebook and an Audiobook, as when H.L. Mencken translates the Antichrist, and there is a PDF and mp3 of his translation. If you understand this, you know the magic of Gazelle
+      params["torrentRes"] = he.encode(torrent.res);
+
+      params["size"] = parseFloat(torrent.size);
       params["sourceType"] = he.encode(req.body.type)
       params["coverUrl"] = he.encode(req.body.coverUrl)
-      params["hex"] = torrent.hex;
-      params["webseed"] = he.encode(torrent.webseed);
 
       var authors = JSON.parse(he.decode(req.body.authors));
 

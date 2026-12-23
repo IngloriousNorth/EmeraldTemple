@@ -400,7 +400,7 @@ function assertTr(record, edition_torrent, apaHtml){
     console.log(edition_torrent.torrent.properties.name)
     const cleanApa = apaHtml.replace(/<[^>]*>?/gm, '');
     var tr = "<tr>";
-    tr += "<td>" + (edition_torrent.torrent.properties.webseed ? getWebseedRootUrl(edition_torrent.torrent.properties.webseed) + "<br>" : "") + (edition_torrent.torrent.properties.name ? edition_torrent.torrent.properties.name : "") + "<br>" + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + (edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "") + "</td>";     /*   tr +=
+    tr += "<td>" + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + (edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "") + "</td>";     /*   tr +=
         "<td class='here'>" +
         timeSince(edition_torrent.torrent.properties.created_at) +
         " ago</td>";*/
@@ -413,6 +413,7 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-apa='" + cleanApa + "'" + // Store the citation here
            " data-format='" + edition_torrent.torrent.properties.format + "'" +
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
+           " data-webseed = '" + edition_torrent.torrent.properties.webseed + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
            " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
            "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash, edition_torrent.torrent.properties.webseed) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[MagnetURI]</a>" + 
@@ -420,7 +421,7 @@ function assertTr(record, edition_torrent, apaHtml){
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"
-      tr += "<td>" + prettyBytes(edition_torrent.torrent.properties.size) + "</td>"
+      tr += "<td>" + (prettyBytes(edition_torrent.torrent.properties.Fsize) || prettyBytes(edtiion_torrent.torrent.properties.size)) + "</td>"
       tr += "</tr>";
       return tr;
   }

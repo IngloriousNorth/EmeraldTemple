@@ -8,8 +8,6 @@ function walkGraph() {
       ($("#adv_classes").val()
         ? JSON.stringify(encodeURIComponent($("#adv_classes").val()))
         : "") +
-      "&all=" +
-      "true" +
       "&publisher=" +
       encodeURIComponent($("#adv_publisher").val()) +
       "&type=" +
