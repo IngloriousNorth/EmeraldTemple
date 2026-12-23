@@ -550,8 +550,23 @@ header{
   border-radius: 6px;
   border: 1px solid #444;
   background: slategray;
-  color: goldenrod;
   font-size: 0.95rem;
+}
+
+#adv_title{
+  color:#007BFF;
+}
+
+#adv_author{
+  color:gold;
+}
+
+#adv_classes{
+  color:cyan;
+}
+
+#adv_publisher{
+  color:palevioletred;
 }
 
 .adv-modal-body input{
@@ -611,7 +626,6 @@ header{
 
 
 .titleBreak h3{
-  padding-left:0px;
   text-align:center;
   width:100%;
 }
@@ -620,10 +634,7 @@ header{
 .titleBreak{
   width:100%;
   text-align:center;
-  position:fixed;
-  z-index:9997;
-  top:6px;
-
+  padding: 55px 0 55px 0;
 }
 
 
@@ -862,7 +873,7 @@ input{
 .ui-autocomplete{
   max-height:310px;
   width:270px;
-  font-family: "Headland One", system-ui;
+  font-family: "Fira Code", system-ui;
   position:relative;
   z-index:9999;
   overflow-y:auto;
@@ -1228,6 +1239,7 @@ h1 a, h1 a:visited{
   position:fixed;
   text-decoration:underline;
   top:0px;
+  left:77px;
   letter-spacing:9px;
   z-index:9999;
   font-family:"Cinzel Decorative", system-ui !important;
@@ -1460,8 +1472,6 @@ a.source, a.author{
 
 h2{
   text-align:center;
-  z-index:9998;
-  position:absolute;
 }
 
 h2 span a{

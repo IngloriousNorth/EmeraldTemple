@@ -659,6 +659,162 @@ function bindUploadModalController() {
 	});
 }
 
+function decodeField(val) {
+	if (val === undefined || val === null) return "";
+	var str = String(val);
+	if (typeof decodeEntities === "function") {
+		try { str = decodeEntities(decodeEntities(str)); } catch (_) {}
+	}
+	return str.trim();
+}
+
+function normalizeClassesList(rawClasses) {
+	if (!rawClasses) return [];
+	var items = Array.isArray(rawClasses) ? rawClasses : [rawClasses];
+	var out = [];
+
+	items.forEach(function (entry) {
+		if (entry === undefined || entry === null) return;
+		if (Array.isArray(entry)) {
+			out = out.concat(normalizeClassesList(entry));
+			return;
+		}
+		var label = "";
+		if (typeof entry === "object") {
+			var props = (entry.properties && typeof entry.properties === "object") ? entry.properties : entry;
+			label = props.name || props.label || props.title || props.value || "";
+		} else {
+			label = entry;
+		}
+		var decoded = decodeField(label);
+		if (!decoded) return;
+		decoded.split(",").forEach(function (part) {
+			var trimmed = part.trim();
+			if (trimmed && out.indexOf(trimmed) === -1) {
+				out.push(trimmed);
+			}
+		});
+	});
+
+	return out;
+}
+
+function showResolutionInputForFormat(selectedFormat, targetRes) {
+	$(".resolutions").hide();
+	var $active = null;
+
+	switch (selectedFormat) {
+		case "mp3":
+		case "FLAC":
+			$active = $("#music_resolutions");
+			break;
+		case "mp4":
+		case "mkv (x264)":
+		case "mkv":
+			$active = $("#video_resolutions");
+			break;
+		case "png":
+		case "JPEG":
+			$active = $("#image_resolutions");
+			break;
+		case "PDF":
+			$active = $("#pdf_resolutions");
+			break;
+		default:
+			$active = $("#pdf_resolutions");
+			break;
+	}
+
+	if ($active && $active.length) {
+		$active.show();
+		if (targetRes) {
+			if ($active.is("select")) {
+				if (!$active.find("option").filter(function () { return $(this).val() === targetRes; }).length) {
+					$active.append(new Option(targetRes, targetRes));
+				}
+				$active.val(targetRes);
+			} else {
+				$active.val(targetRes);
+			}
+		}
+		return $active.val() || "";
+	}
+	return "";
+}
+
+function extractSourceTorrentMeta(record, editionsList) {
+	var fields = (record && Array.isArray(record._fields)) ? record._fields : [];
+	var meta = { type: "", media: "", format: "", res: "" };
+
+	if (fields[6]) meta.type = decodeField(fields[6]);
+
+	var candidates = [];
+	if (Array.isArray(fields[5])) candidates = candidates.concat(fields[5]);
+	if (fields[5] && typeof fields[5] === "object") candidates.push(fields[5]);
+	if (Array.isArray(fields[7])) candidates = candidates.concat(fields[7]);
+	if (fields[7] && typeof fields[7] === "object") candidates.push(fields[7]);
+	if (record && record.torrent && typeof record.torrent === "object") candidates.push(record.torrent);
+
+	if (Array.isArray(editionsList)) {
+		editionsList.forEach(function (ed) {
+			if (!ed) return;
+			candidates.push(ed);
+			if (ed.torrent && typeof ed.torrent === "object") candidates.push(ed.torrent);
+			if (Array.isArray(ed.torrents)) candidates = candidates.concat(ed.torrents);
+		});
+	}
+
+	for (var i = 0; i < candidates.length; i++) {
+		var c = candidates[i];
+		if (!c || typeof c !== "object") continue;
+		var props = (c.properties && typeof c.properties === "object") ? c.properties : c;
+
+		if (!meta.type) meta.type = decodeField(props.type || c.type);
+		if (!meta.media) meta.media = decodeField(props.media || c.media);
+		if (!meta.format) meta.format = decodeField(props.format || c.format);
+		if (!meta.res) meta.res = decodeField(props.res || props.resolution || c.res || c.resolution);
+
+		if (meta.type && meta.media && meta.format && meta.res) break;
+	}
+
+	return meta;
+}
+
+function setSelectWithFallback($select, val) {
+	if (!$select || !$select.length || !val) return;
+	var exists = $select.find("option").filter(function () {
+		return $(this).val() === val;
+	}).length > 0;
+	if (!exists) {
+		$select.append(new Option(val, val));
+	}
+	$select.val(val);
+}
+
+function applySourceTorrentDefaults(record, editionsList) {
+	var meta = extractSourceTorrentMeta(record, editionsList);
+
+	window.uploadModel = window.uploadModel || createEmptyUploadModel();
+	uploadModel.torrent = uploadModel.torrent || {};
+
+	if (meta.type) {
+		setSelectWithFallback($("#type"), meta.type);
+		uploadModel.type = $("#type").val() || meta.type;
+	}
+	if (meta.media) {
+		setSelectWithFallback($("#media"), meta.media);
+		uploadModel.torrent.media = $("#media").val() || meta.media;
+	}
+	if (meta.format) {
+		setSelectWithFallback($("#format"), meta.format);
+		uploadModel.torrent.format = $("#format").val() || meta.format;
+	}
+
+	var activeFormat = $("#format").val() || meta.format || "PDF";
+	var appliedRes = showResolutionInputForFormat(activeFormat, meta.res);
+	uploadModel.torrent.res = meta.res || appliedRes || uploadModel.torrent.res || "";
+}
+
 function populateSelectOptions(record) {
 	var tm = getTorrentModelArrays();
 	$("#type, #media, #format, #pdf_resolutions, #music_resolutions, #video_resolutions").empty();
@@ -670,7 +826,7 @@ function populateSelectOptions(record) {
 		$("#type").append(option);
 	});
 	if (record && record._fields && record._fields[6]) {
-		$("#type").val(record._fields[6]);
+		setSelectWithFallback($("#type"), decodeField(record._fields[6]));
 	}
 	uploadModel.type = $("#type").val();
 
@@ -729,7 +885,9 @@ function loadSourceForUploadModal(sourceUuid) {
 			var titleVal = fields[0] ? decodeEntities(decodeEntities(String(fields[0]))) : "";
 			var dateVal = fields[3] ? decodeEntities(decodeEntities(String(fields[3]))) : "";
 			var authorsList = Array.isArray(fields[1]) ? fields[1] : [];
-			var classesList = Array.isArray(fields[2]) ? fields[2] : [];
+			var classesList = normalizeClassesList(
+				(Array.isArray(fields[2]) && fields[2].length) ? fields[2] : (data.classes || data.record.classes)
+			);
 			var editionsList = Array.isArray(fields[4]) ? fields[4] : [];
 
 			$("#newUploadHeader a")
@@ -754,16 +912,8 @@ function loadSourceForUploadModal(sourceUuid) {
 				addAuthor(author);
 			});
 
-			if (classesList.length > 0) {
-				var decodedClasses = classesList.map(function (c) {
-					return decodeEntities(decodeEntities(String(c)));
-				});
-				uploadModel.classes = decodedClasses;
-				$("#classes_input").val(decodedClasses.join(", ")).trigger("change");
-			} else {
-				uploadModel.classes = [];
-				$("#classes_input").val("");
-			}
+			uploadModel.classes = classesList;
+			$("#classes_input").val(classesList.join(", "));
 
 			$("#edition_check").prop("checked", true);
 			$("#edition_select").empty().off("change");
@@ -829,6 +979,22 @@ function loadSourceForUploadModal(sourceUuid) {
 					$("#edition_publisher").val(decodeEntities(String(targetEdition.publisher || ""))).trigger("change");
 					$("#edition_pages").val(decodeEntities(String(targetEdition.pages || ""))).trigger("change");
 					$("#edition_img").val(decodeEntities(String(targetImg))).trigger("change");
+
+					var edTorrent = targetEdition.torrent || (Array.isArray(targetEdition.torrents) && targetEdition.torrents[0]) || null;
+					if (edTorrent) {
+						if (edTorrent.media) {
+							setSelectWithFallback($("#media"), decodeField(edTorrent.media));
+							uploadModel.torrent.media = $("#media").val() || decodeField(edTorrent.media);
+						}
+						if (edTorrent.format) {
+							setSelectWithFallback($("#format"), decodeField(edTorrent.format));
+							uploadModel.torrent.format = $("#format").val() || decodeField(edTorrent.format);
+						}
+						var edRes = decodeField(edTorrent.res || edTorrent.resolution);
+						var activeFmt = $("#format").val() || uploadModel.torrent.format || "PDF";
+						uploadModel.torrent.res = showResolutionInputForFormat(activeFmt, edRes);
+					}
+
 					setEditionSectionVisible(true, false);
 				} else {
 					uploadModel.edition = {
@@ -850,6 +1016,7 @@ function loadSourceForUploadModal(sourceUuid) {
 			setEditionSectionVisible(true, true);
 
 			populateSelectOptions(data.record);
+			applySourceTorrentDefaults(data.record, editionsList);
 		});
 	}, 100);
 }
@@ -981,27 +1148,7 @@ function htmlUpload() {
 	$("#format").off("change").on("change", function () {
 		var selectedFormat = $(this).val();
 		uploadModel.torrent.format = selectedFormat;
-		$(".resolutions").hide();
-
-		switch (selectedFormat) {
-			case "mp3":
-			case "FLAC":
-				$("#music_resolutions").show();
-				break;
-			case "mp4":
-			case "mkv (x264)":
-			case "mkv":
-				$("#video_resolutions").show();
-				break;
-			case "png":
-			case "JPEG":
-				$("#image_resolutions").show();
-				break;
-			case "PDF":
-				$("#pdf_resolutions").show();
-				break;
-		}
-		uploadModel.torrent.res = $(".resolutions:visible").val();
+		uploadModel.torrent.res = showResolutionInputForFormat(selectedFormat, "");
 	});
 
 	$(".resolutions").off("change").on("change", function () {
@@ -1030,8 +1177,8 @@ function htmlUpload() {
 		});
 	});
 
-	$("#classes_input").off("change").on("change", function () {
-		uploadModel.classes = $("#classes_input").val().split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+	$("#classes_input").off("change input").on("change input", function () {
+		uploadModel.classes = normalizeClassesList($("#classes_input").val());
 	});
 
 	$("#up_submit").off("click").on("click", function (e) {
