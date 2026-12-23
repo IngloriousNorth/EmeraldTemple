@@ -24,6 +24,7 @@ function createEmptyUploadModel() {
 		date: "",
 		type: "",
 		publisher: "",
+		coverUrl: "",
 		authors: [],
 		classes: [],
 		editions: [],
@@ -33,7 +34,8 @@ function createEmptyUploadModel() {
 			edition_publisher: "",
 			edition_no: "",
 			edition_pages: "",
-			edition_uuid: null
+			edition_uuid: null,
+			edition_img: ""
 		},
 		torrent: {
 			infoHash: "",
@@ -43,7 +45,8 @@ function createEmptyUploadModel() {
 			res: "",
 			size: 0,
 			hex: "",
-			rawBytes: null
+			rawBytes: null,
+			webseed: ""
 		}
 	};
 }
@@ -281,9 +284,11 @@ function ensureUploadModal() {
 						<input type="text" id="edition_no" placeholder="No. (e.g. No. 3)" />
 						<input type="text" id="edition_date" placeholder="Edition year (e.g., 2021)" />
 						<input type="text" id="edition_pages" placeholder="Page range (e.g., 416 pp. or 12–45)" />
+						<input type="url" id="edition_img" placeholder="Cover art URL (e.g., https://.../cover.jpg)" />
 					</div>
 				</div>
 
+				<input type="url" id="webseed" placeholder="WebSeed URL (e.g., https://example.org/file.pdf)" />
 				<input type="file" id="upload_files" multiple />
 				<div class="torrentArea"></div>
 				<div id="MG"></div>
@@ -440,12 +445,11 @@ function seedUploadFiles(fileList) {
 	uploadModel.torrent.infoHash = "";
 	uploadModel.torrent.hex = "";
 	uploadModel.torrent.rawBytes = null;
-	// Do not invent or overwrite .name here — it is part of the info dict
-	// and must stay exactly as it was when the infoHash was computed.
+
+	var webseedVal = ($("#webseed").val() || "").trim();
+	uploadModel.torrent.webseed = webseedVal;
 
 	if (fileList.length === 1 && /\.torrent$/i.test(fileList[0].name)) {
-		// User dropped an existing .torrent file. Parse it so we keep the
-		// original name + infoHash that live inside the metainfo.
 		fileList[0].arrayBuffer().then(function (buf) {
 			var bytes = new Uint8Array(buf);
 			uploadModel.torrent.rawBytes = bytes;
@@ -453,10 +457,8 @@ function seedUploadFiles(fileList) {
 
 			var wt = resolveWebTorrentClient();
 			if (!wt) {
-				// Fallback: at least keep the outer filename, but infoHash stays empty
-				uploadModel.torrent.name = fileList[0].name.replace(/\.torrent$/i, "");
 				renderTorrentLinks(uploadModel.torrent);
-				$("#MG").text("WebTorrent client missing — could not extract infoHash from .torrent");
+				$("#MG").append("<br>WebTorrent client missing — could not extract infoHash from .torrent");
 				return;
 			}
 
@@ -470,8 +472,6 @@ function seedUploadFiles(fileList) {
 				parsed = true;
 				try {
 					uploadModel.torrent.infoHash = t.infoHash || "";
-					// Critical: use the name that is already inside the info dict
-					uploadModel.torrent.name = t.name || fileList[0].name.replace(/\.torrent$/i, "");
 					renderTorrentLinks(uploadModel.torrent);
 				} finally {
 					try { t.destroy({ destroyStore: true }); } catch (_) {}
@@ -480,7 +480,6 @@ function seedUploadFiles(fileList) {
 
 			try {
 				tempTorrent = wt.add(bytes, { destroyStoreOnDestroy: true });
-				// Full .torrent files have metadata immediately
 				if (tempTorrent && tempTorrent.infoHash) {
 					finishParse(tempTorrent);
 				} else if (tempTorrent) {
@@ -521,9 +520,10 @@ function seedUploadFiles(fileList) {
 
 	var seedOptions = {
 		announce: defaultWsTrackers.concat(udpTrackers, ["wss://tracker.webtorrent.dev"])
-		// Intentionally do NOT pass a custom `name` here.
-		// Changing name after the fact mutates the info dict → different infoHash.
 	};
+	if (webseedVal) {
+		seedOptions.urlList = [webseedVal];
+	}
 
 	try {
 		wt.seed(fileList, seedOptions, function (torrent) {
@@ -537,9 +537,7 @@ function seedUploadFiles(fileList) {
 			uploadModel.torrent.infoHash = torrent.infoHash;
 			uploadModel.torrent.rawBytes = rawBytes;
 			uploadModel.torrent.hex = rawBytes ? hex(rawBytes) : "";
-			// Keep the exact name WebTorrent put into the info dict.
-			// Never replace it with files[0].name or an APA string — that changes the infoHash.
-			uploadModel.torrent.name = torrent.name || (torrent.files[0] && torrent.files[0].name) || "";
+			uploadModel.torrent.webseed = ($("#webseed").val() || "").trim() || webseedVal;
 
 			renderTorrentLinks(uploadModel.torrent);
 		});
@@ -555,10 +553,16 @@ function submitUploadPost() {
 	} catch (_) {}
 
 	var targetUuid = uploadModel.uuid || "undefined";
+	var webseedVal = ($("#webseed").val() || "").trim();
+	var coverUrl = ($("#edition_img").val() || "").trim();
 
 	window.uploadModel = window.uploadModel || createEmptyUploadModel();
 	uploadModel.torrent = uploadModel.torrent || {};
 	uploadModel.edition = uploadModel.edition || {};
+
+	uploadModel.torrent.webseed = webseedVal;
+	uploadModel.edition.edition_img = coverUrl;
+	uploadModel.coverUrl = coverUrl;
 
 	var torrentPayload = Object.assign({}, uploadModel.torrent);
 	delete torrentPayload.rawBytes;
@@ -568,6 +572,9 @@ function submitUploadPost() {
 
 	$.post("/upload/" + targetUuid, {
 		size: uploadModel.torrent.size,
+		webseed: webseedVal,
+		coverUrl: coverUrl,
+		edition_img: coverUrl,
 		type: uploadModel.type,
 		edition_pages: uploadModel.edition.edition_pages,
 		edition_publisher: uploadModel.edition.edition_publisher,
@@ -807,17 +814,21 @@ function loadSourceForUploadModal(sourceUuid) {
 				var selectedIndex = $(this).prop("selectedIndex");
 				if (selectedVal !== "new" && selectedIndex > 0) {
 					var targetEdition = editionsList[selectedIndex - 1] || {};
+					var targetImg = targetEdition.img || targetEdition.edition_img || "";
 					uploadModel.edition.edition_uuid = targetEdition.uuid || null;
 					uploadModel.edition.edition_title = targetEdition.title || "";
 					uploadModel.edition.edition_no = targetEdition.no || "";
 					uploadModel.edition.edition_date = targetEdition.date || "";
 					uploadModel.edition.edition_publisher = targetEdition.publisher || "";
 					uploadModel.edition.edition_pages = targetEdition.pages || "";
+					uploadModel.edition.edition_img = targetImg;
+					uploadModel.coverUrl = targetImg;
 					$("#edition_title").val(decodeEntities(String(targetEdition.title || ""))).trigger("change");
 					$("#edition_no").val(decodeEntities(String(targetEdition.no || ""))).trigger("change");
 					$("#edition_date").val(decodeEntities(String(targetEdition.date || ""))).trigger("change");
 					$("#edition_publisher").val(decodeEntities(String(targetEdition.publisher || ""))).trigger("change");
 					$("#edition_pages").val(decodeEntities(String(targetEdition.pages || ""))).trigger("change");
+					$("#edition_img").val(decodeEntities(String(targetImg))).trigger("change");
 					setEditionSectionVisible(true, false);
 				} else {
 					uploadModel.edition = {
@@ -826,9 +837,11 @@ function loadSourceForUploadModal(sourceUuid) {
 						edition_no: "",
 						edition_date: "",
 						edition_publisher: "",
-						edition_pages: ""
+						edition_pages: "",
+						edition_img: ""
 					};
-					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages").val("").trigger("change");
+					uploadModel.coverUrl = "";
+					$("#edition_title, #edition_no, #edition_date, #edition_publisher, #edition_pages, #edition_img").val("").trigger("change");
 					setEditionSectionVisible(true, true);
 				}
 			});
@@ -947,6 +960,19 @@ function htmlUpload() {
 		seedUploadFiles(this.files);
 	});
 
+	$("#webseed").off("change input").on("change input", function () {
+		var val = $(this).val().trim();
+		uploadModel.torrent = uploadModel.torrent || {};
+		uploadModel.torrent.webseed = val;
+	});
+
+	$("#edition_img").off("change input").on("change input", function () {
+		var val = $(this).val().trim();
+		uploadModel.edition = uploadModel.edition || {};
+		uploadModel.edition.edition_img = val;
+		uploadModel.coverUrl = val;
+	});
+
 	$("#title").off("change").on("change", function () { uploadModel.title = $("#title").val(); });
 	$("#date").off("change").on("change", function () { uploadModel.date = $("#date").val(); });
 	$("#type").off("change").on("change", function () { uploadModel.type = $("#type").val(); });
@@ -1036,7 +1062,7 @@ function resetUpload() {
 	$("#uploadHeading a").text("Upload").attr("href", "#upload");
 	$(".torrent_a, .author_break, .break").remove();
 
-	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_no, #image_resolutions")
+	$("#uuid, #title, #date, #author_input, #classes_input, #publisher, #edition_publisher, #edition_pages, #edition_title, #edition_date, #edition_no, #edition_img, #webseed, #image_resolutions")
 		.val("")
 		.removeAttr("data-uuid")
 		.css("color", "");
@@ -1052,7 +1078,7 @@ function resetUpload() {
 		} catch (_) {}
 	}
 
-	$("#edition_title, #edition_date, #edition_no, #edition_publisher, #edition_pages").prop("disabled", false);
+	$("#edition_title, #edition_date, #edition_no, #edition_publisher, #edition_pages, #edition_img").prop("disabled", false);
 	$("#edition_check").prop("checked", false);
 	$("#up_submit").prop("disabled", false);
 
