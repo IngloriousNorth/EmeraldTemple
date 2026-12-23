@@ -1655,7 +1655,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
       params["torrentMedia"] = he.encode(torrent.media); //media is ebook/audiobook/album/concert/tv episode (as in documentary, which is an s.type)
       params['torrentFormat'] = he.encode(torrent.format); //media and format are held on the torrent, since the same :Edition node can have both an Ebook and an Audiobook, as when H.L. Mencken translates the Antichrist, and there is a PDF and mp3 of his translation. If you understand this, you know the magic of Gazelle
       params["torrentRes"] = he.encode(torrent.res);
-
+      params["title"] = he.encode(req.body.title);
       params["size"] = parseFloat(torrent.size);
       params["sourceType"] = he.encode(req.body.type)
       params["coverUrl"] = he.encode(req.body.coverUrl)
