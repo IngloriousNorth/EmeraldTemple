@@ -81,9 +81,9 @@ aside{
   position:fixed;
   overflow-y:auto;
   z-index:9999;
-  border-right:33px solid goldenrod;
-  border-left:33px solid goldenrod;
-  border-top:37px solid gold;
+  border-right:33px solid palegoldenrod;
+  border-left:33px solid palegoldenrod;
+  border-top:37px solid darkgoldenrod;
   border-collapse:collapse;
 }
 
