@@ -349,13 +349,29 @@ aside input::placeholder, aside input{
 }
 
 .torrents_graph, .node_graph{
-  height:128px !important;
+  height:100% !important;
+  display:none;
   width:100%;
-  background-color:#000000;
-  position:relative;
+  position:absolute;
+  background-color:lightgoldenrodyellow;
   z-index:1 !important;
 }
 
+.dt-container > .row:not(.dt-container > .row:last-child){
+  margin-top:0px !important;
+}
+
+.dt-layout-end{
+  width:50%;
+  position:relative;
+}
+
+.node_graph .a-enter-vr-button{
+  position: fixed !important;
+  bottom: 88px !important;
+  right: 0px !important;
+  z-index: 9999 !important;
+}
 
 .dataTables_length{
   padding-top:10px;
@@ -440,7 +456,7 @@ body.is-seed .show-leech { display: none; }  /* Hides "Downloading" and "from" *
 }
 
 #numPeers, #uploadSpeed, #downloadSpeed{
-  color:palevioletred !important;
+  color:silver !important;
 }
 
 footer a:link, #hero a:visited {
@@ -614,6 +630,15 @@ header{
   color:#007BFF;
 
 
+}
+
+#vr-button-portal,
+.graph-vr-button-floating {
+  position: fixed !important;
+  bottom: 96px !important; /* above your 88px footer */
+  right: 12px !important;
+  z-index: 10010 !important;
+  pointer-events: auto !important;
 }
 
 .dt-container{
@@ -1848,10 +1873,10 @@ header{
   color:dimgray;
   text-shadow:2px 2px darkgoldenrod;
   font-size:18px;
-  padding-top:13px;
+  padding-top:10px;
   position:relative;
   z-index:5;
-  padding-bottom:13px;
+  padding-bottom:10px;
   font-family:"Cinzel Decorative", system-ui !important;
 
 }
@@ -1867,16 +1892,16 @@ header{
 table.dataTable tr.dtrg-group th{
   background:linear-gradient(90deg, palegoldenrod, #03fc6c);
   box-shadow:2px 2px 4px silver;
-  padding-top:16px;
+  padding-top:9px;
   padding-left:5px;
-  padding-bottom:16px;
+  padding-bottom:9px;
   border-bottom:2px solid palevioletred;
 
 
 }
 
 .dt-container{
-  margin:0px 30px 0px 30px;
+  margin:0px 47px 0px 47px;
 }
 
 

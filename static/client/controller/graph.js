@@ -222,7 +222,7 @@ function graphRenderVR(selector) {
     const Graph = ForceGraphVR()(container)
         .width(container.clientWidth)
         .height(container.clientHeight)
-        .backgroundColor('#000000')// AR usually benefits from a transparent background
+        .backgroundColor('lightgoldenrodyellow')// AR usually benefits from a transparent background
 
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
 
@@ -506,7 +506,7 @@ function graphRenderAR(selector) {
     Graph.d3Force('charge').strength(-300);
     Graph.d3Force('link').distance(137);
     Graph.d3Force('center').strength(0.09);
-
+    
     setupMobileFullscreen(Graph);
 }
 
