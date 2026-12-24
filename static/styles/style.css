@@ -164,13 +164,17 @@ aside input::placeholder, aside input{
 
 .tabs{
   text-align:center;
-  font-size:23px !important;
+  font-size:24px !important;
   width:232px !important;
   height:333px;
 }
 
 .tabs{
   margin-top:10px;
+}
+
+.tabs li a{
+  font-size:21px !important;
 }
 
 .tabs li a:first-child:hover{
@@ -205,7 +209,6 @@ aside input::placeholder, aside input{
 .tabs li a{
   display:block;
   margin-top:13px;
-  font-size:18px;
 }
 
 .tabs input{
@@ -620,7 +623,6 @@ header{
   
   /*font-family:"Atkinson Hyperlegible Mono", "Pirata One";*/
   text-decoration:underline;
-  font-size:24px;  
   
   font-variant:small-caps;
   letter-spacing:3px;
