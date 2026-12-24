@@ -964,7 +964,7 @@ table.dataTable {
   position:relative;
   z-index:0;
   border-radius:14px;
-  border:3px dotted darkviolet;
+  border:4px solid silver;
   box-shadow:1px 2px 1px dimgray;
   margin-left:0px;
   margin-top:3px;
@@ -2088,7 +2088,7 @@ h2 span a{
 }
 
 .dataTable td:not(.torrentsTable td){
-  background-color:#EFEFEF;
+  background-color:whitesmoke;
 }
 
 .torrents_graph{
