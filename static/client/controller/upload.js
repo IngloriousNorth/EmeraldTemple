@@ -288,7 +288,7 @@ function ensureUploadModal() {
 				<div class="torrentArea"></div>
 				<div id="MG"></div>
 
-				<div class="DMCA">DMCA: Only public domain ebooks, anything on Internet Archive OR Project Gutenberg, and any US-based .edu files are allowed.</div>
+				<div class="DMCA">DMCA: Only public domain ebooks are allowed (anything on Internet Archive OR Project Gutenberg). Your contribution functions to globally seed civilized ownership of Public Domain, Free Information.</div>
 				<div class="newUpload"></div>
 				<button type="submit" id="up_submit">Preserve the Knowledge.</button>
 			</form>
@@ -423,7 +423,7 @@ function renderTorrentLinks(torrentMeta) {
 
 	$mg
 		.append("&nbsp;<a href='" + magnetHref + "'>[magnetURI]</a>")
-		.append("<br>Please download and seed the MagnetURI or .Torrent here, or on the subsequent page, using a WebTorrent-enabled Desktop client.");
+		.append("<br>Please Seed the MagnetURI or .Torrent here, or on the subsequent page, using a WebTorrent-enabled Desktop client.");
 }
 
 function seedUploadFiles(fileList) {
@@ -1301,10 +1301,10 @@ function uploadAutocomplete() {
 			getParams: function (request) { return { term: request.term }; },
 			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
 		},
-		"#000",
+		"#007BFF",
 		null,
 		function (_event, ui, $input, uuid) {
-			$input.val(ui.item.label).css("color", "#000");
+			$input.val(ui.item.label).css("color", "#007BFF");
 			uploadModel.title = ui.item.label;
 			var targetUuid = uuid || extractAutocompleteUuid(ui && ui.item, $input);
 			if (targetUuid) {
@@ -1336,10 +1336,10 @@ function uploadAutocomplete() {
 			getParams: function (request) { return { term: (request.term || "").split(",")[0] }; },
 			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
 		},
-		"goldenrod",
+		"gold",
 		null,
 		function (_event, ui, _input, uuid) {
-			$("#uploadModal .search_upload_authors_input").val("").removeAttr("data-uuid").css("color", "goldenrod");
+			$("#uploadModal .search_upload_authors_input").val("").removeAttr("data-uuid").css("color", "gold");
 			addAuthor({ uuid: uuid || ui.item.value, name: ui.item.label });
 			return false;
 		}

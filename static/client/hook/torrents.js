@@ -416,9 +416,9 @@ function assertTr(record, edition_torrent, apaHtml){
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
            " data-webseed = '" + edition_torrent.torrent.properties.webseed + "'" +
            " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
-           " class='webtorrent' href='webtorrent'>[WebTorrent]</a>" +
-           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[MagnetURI]</a>" + 
-           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>[infoHash]</a>"
+           " class='webtorrent' href='webtorrent'>WebTorrent</a>" +
+           "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
+           "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"
       tr += "<td>" +
         edition_torrent.torrent.properties.snatches
         "</td>"

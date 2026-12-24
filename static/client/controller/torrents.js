@@ -187,20 +187,20 @@ function initializeTorrents(table ,cb) {
                 assertButtonTab();
             }
 
-            var api = this.api();
-        
-            // Internal DataTables draw counter
-            // settings.iDraw > 1 ensures this doesn't run on the initial load
-            if (settings.iDraw > 1) {
-                // Use the wrapper to ensure we find the top of the table component
-                var tableWrapper = $(api.table().container());
-                
-                // Scroll to the top of the wrapper
-                tableWrapper[0].scrollIntoView({ 
-                    behavior: 'smooth', 
-                    block: 'start' 
-                });
-            }            
+            const api = this.api();
+                const isScrollerDraw = Boolean(settings.oScroller || api.scroller);
+
+                // Only reset scrollTop on explicit page/filter/sort draws, not Scroller virtual-window draws
+                if (!isScrollerDraw && settings.iDraw > 1) {
+                    const container = api.table().container();
+                    const scrollBody = container
+                        ? container.querySelector(".dt-scroll-body, .dataTables_scrollBody")
+                        : null;
+
+                    if (scrollBody) {
+                        scrollBody.scrollTop = 0;
+                    }
+                }           
         },
     })
 
@@ -267,10 +267,12 @@ function initializeTorrents(table ,cb) {
         }
         var that = $(this);
         setTimeout(function(){
-            that.text("[WebTorrent]");
+            that.text("WebTorrent");
             that.css("color", "darkgoldenrod");
         },2360);
         
+        client.remove(d.infohash);
+
         assertHero(d);
     });
   

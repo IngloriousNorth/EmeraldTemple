@@ -8,6 +8,7 @@ $(document).ready(function () {
 		$target.attr("href", $(this).attr('href'));
 		const $el = $(this);
 
+		let color;
 		if($el.hasClass("source")){
 			color = "#007BFF";
 		}
@@ -19,9 +20,10 @@ $(document).ready(function () {
 			color = "palevioletred";
 		}
 
+		$("h1 a").css("padding", "2px 0 0 0", "important")
 		$("h1 a").css("color", color, "important");
-	
-		$target.css('text-shadow', "none", "important");
+		$("h2 a").css("height", "33px")
+		$target.css('text-shadow', "1px 1px goldenrod", "important");
 
 	});
 });

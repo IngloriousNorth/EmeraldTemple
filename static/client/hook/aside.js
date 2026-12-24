@@ -12,4 +12,7 @@ $(window).on("resize", function(){
 	if($(window).width() < 1080){
 		$("aside").fadeOut(1337);
 	}
+	else{
+		$("aside").slideDown(1337);
+	}
 })

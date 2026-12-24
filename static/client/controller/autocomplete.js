@@ -72,7 +72,7 @@ function headerAutocomplete(){
         }).autocomplete("instance");
 
         if (instance) {
-            instance._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: goldenrod !important;">${item.label}</div>`).appendTo(ul);
+            instance._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: gold !important;">${item.label}</div>`).appendTo(ul);
         }
     });
 
@@ -187,7 +187,7 @@ function advAutocomplete(){
     }
 
     // --- ADV AUTHOR (Goldenrod) ---
-    $("#adv_author").css("color", "goldenrod");
+    $("#adv_author").css("color", "gold");
     let advAuthAuto = $("#adv_author").autocomplete({
         scroll: true,
         source: function(request, response){

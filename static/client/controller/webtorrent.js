@@ -8,6 +8,12 @@ function DL(currentFile) {
     // then the website instance must meet DMCA safe-harbor requirements (civil), what is a matter of CONTENT, rather than CODE
     client.add(torrent, (torrent) => {
         console.info(torrent.urlList);
+
+        try {
+            var gong = new Audio("/sound/chime.mp3");
+            gong.play().catch(function () {});
+        } catch (_) {}
+
         assertOutput(torrent.infoHash);
 
         insertTorrent(torrent.infoHash, torrent);

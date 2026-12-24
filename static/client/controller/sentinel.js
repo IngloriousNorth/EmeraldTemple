@@ -20,7 +20,10 @@ function processSentinel(){
 	  
       const uuid = data.uuid;
 
-      //faster without re-route
+      try {
+        var gong = new Audio("/sound/bell.mp3");
+        gong.play().catch(function () {});
+      } catch (_) {}
 
       TEMPEST.route(`#node?uuid=${uuid}&from_mermaid=${cb_scribe.mermaid}&label=${data.label}`)
 
