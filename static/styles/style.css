@@ -83,7 +83,7 @@ aside{
   z-index:9998;
   border-right:33px solid palegoldenrod;
   border-left:33px solid palegoldenrod;
-  border-top:37px solid darkgoldenrod;
+  border-top:37px solid goldenrod;
   border-collapse:collapse;
 }
 
@@ -296,15 +296,19 @@ aside input::placeholder, aside input{
   height: 100%;
 }*/
 
-.stupa{
+#stupa{
   font-size:40px;
   line-height:40px;
-  left:5px;
+  right:5px;
   font-weight:bold;
-  position:fixed;
-  top:40px;
+  position:fixed !important;
+  top:7px;
   font-family:"Noto Sans Egyptian Hieroglyphs";
   color:gold;
+}
+
+#stupa:hover{
+  color:#03fc7c;
 }
 
 .output a{
@@ -2059,6 +2063,11 @@ h2 span a{
   cursor:pointer;
 }
 
+#stupa{
+  position:relative;
+  z-index:9999;
+}
+
 .panel li a, .panel li a:visited, .mobile_panel li a, .mobile_panel li a:visited{
   color:gold;
   font-family:"Fira Code", sans-serif;
@@ -2139,7 +2148,7 @@ div.upload{
     margin:0 auto;
     text-align:left !important;
     left:33px;
-    z-index:9999;
+    z-index:9998;
     font-size:27px;
     text-align:center;
   }
