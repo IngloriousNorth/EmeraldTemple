@@ -107,12 +107,27 @@ aside{
   color:dimgray;
 }
 
-aside input::placeholder{
+aside input::placeholder, aside input{
   font-size:16px;
   color:silver;
   font-family:"Fira Code", serif;
 }
 
+#search_sources{
+  color:#007BFF;
+}
+
+#search_authors{
+  color:gold;
+}
+
+#search_classes{
+  color:cyan;
+}
+
+#search_publishers{
+  color:palevioletred;
+}
 
 .glyphs li{
   display:block;
