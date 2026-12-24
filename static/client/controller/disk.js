@@ -58,6 +58,10 @@ const config = {
                 });
                 
                 processGlyph();
+
+                $.get(`/aten/${TEMPEST.paramREC().uuid}`, function(data){
+                    $("#hieroglyph").html(data.aten._fields[0].properties.html_entity);
+                })
                 
                 
 
@@ -159,7 +163,8 @@ function go() {
     })
 
     $(document).on("TEMPEST", function(){       
-        
+            
+        $("#hieroglyph").empty();
         // Hide routing search/warp UI
         $("#mermaid").hide();
         setTimeout(function(){

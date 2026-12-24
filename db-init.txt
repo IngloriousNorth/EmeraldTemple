@@ -2,7 +2,51 @@ CREATE FULLTEXT INDEX sourceName IF NOT EXISTS
 FOR (n:Source) ON EACH [n.name];
 
 CREATE FULLTEXT INDEX authorName IF NOT EXISTS
-FOR (n:Author) ON EACH [n.name];
+FOR (n:Author) ON EACH [n.searchable];
 
 CREATE FULLTEXT INDEX publisherName IF NOT EXISTS
 FOR (n:Publisher) ON EACH [n.name];
+
+UNWIND [
+  { name: "wheat",                  gardiner: "M22",  html_code: "U+131E3", html_entity: "&#x131E3;" },
+  { name: "papyrus scroll",         gardiner: "Y1",   html_code: "U+133DB", html_entity: "&#x133DB;" },
+  { name: "ibis standard",          gardiner: "G26",  html_code: "U+1317E", html_entity: "&#x1317E;" },
+  { name: "bird",                   gardiner: "G37",  html_code: "U+13188", html_entity: "&#x13188;" },
+  { name: "eye of horus",           gardiner: "D10",  html_code: "U+13080", html_entity: "&#x13080;" },
+  { name: "boat",                   gardiner: "P1",   html_code: "U+132CD", html_entity: "&#x132CD;" },
+  { name: "basket of fruit",        gardiner: "V30",  html_code: "U+13228", html_entity: "&#x13228;" },
+  { name: "hawk",                   gardiner: "G5",   html_code: "U+13163", html_entity: "&#x13163;" },
+  { name: "viper",                  gardiner: "I9",   html_code: "U+13191", html_entity: "&#x13191;" },
+  { name: "owl",                    gardiner: "G17",  html_code: "U+13153", html_entity: "&#x13153;" },
+  { name: "pillar",                 gardiner: "R11",  html_code: "U+132BD", html_entity: "&#x132BD;" },
+  { name: "water",                  gardiner: "N35",  html_code: "U+13216", html_entity: "&#x13216;" },
+  { name: "arm with hammer",        gardiner: "D40",  html_code: "U+130A4", html_entity: "&#x130A4;" },
+  { name: "lion",                   gardiner: "E23",  html_code: "U+130F0", html_entity: "&#x130F0;" },
+  { name: "woman sitting",          gardiner: "B1",   html_code: "U+13050", html_entity: "&#x13050;" },
+  { name: "man sitting",            gardiner: "A1",   html_code: "U+13000", html_entity: "&#x13000;" },
+  { name: "king seated",            gardiner: "A40",  html_code: "U+13034", html_entity: "&#x13034;" },
+  { name: "lotus flower",           gardiner: "M9",   html_code: "U+131F8", html_entity: "&#x131F8;" },
+  { name: "pyramid",                gardiner: "O24",  html_code: "U+13250", html_entity: "&#x13250;" },
+  { name: "feather of maat",        gardiner: "H6",   html_code: "U+13194", html_entity: "&#x13194;" },
+  { name: "ankh",                   gardiner: "S34",  html_code: "U+132F9", html_entity: "&#x132F9;" },
+  { name: "scarab",                 gardiner: "L1",   html_code: "U+131A3", html_entity: "&#x131A3;" },
+  { name: "fish (tilapia/bulti)",   gardiner: "K1",   html_code: "U+1319B", html_entity: "&#x1319B;" },
+  { name: "scorpion",               gardiner: "L7",   html_code: "U+131A7", html_entity: "&#x131A7;" },
+  { name: "sceptre",               gardiner: "S39",  html_code: "U+13300", html_entity: "&#x13300;" },
+  { name: "sun",                    gardiner: "N5",   html_code: "U+131F3", html_entity: "&#x131F3;" }
+] AS row
+MERGE (h:Hieroglyph { name: row.name })
+SET h.gardiner = row.gardiner,
+    h.html_code = row.html_code,
+    h.html_entity = row.html_entity,
+    h.uuid = randomUUID()
+
+//run this if you have a non-empty db
+MATCH (n)
+WHERE (n:Source OR n:Author OR n:Class OR n:Publisher)
+WITH n
+MATCH (h:Hieroglyph)
+WITH n, h, rand() AS r
+ORDER BY n, r
+WITH n, head(collect(h)) AS chosen
+MERGE (n)-[:CB_SCRIBE]->(chosen);

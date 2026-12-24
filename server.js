@@ -143,16 +143,16 @@ app.post("/sentinel/:uuid", check("obelisk").trim().escape(), check("uuid").trim
       return res.json({ errors: errors.array() });
   }
 
-  /*var propositional_content = []
+  var propositional_content = []
   const aten = JSON.parse(he.decode(req.body.obelisk));
   aten.forEach(function(sol){
     propositional_content.push(sol.name);
-  })*/
+  })
 
   const uuid = req.params.uuid;
 
-  cb_scribe.warp(driver, uuid, function(data){
-              console.log(data.records[0])
+  cb_scribe.warp(driver, uuid, propositional_content, function(data){
+      console.log(data.records[0])
     
       quantumMermaid(data.records.length, function(index, isQuantum){
           if(data.records.length > 0 && data.records[index]){
@@ -708,6 +708,7 @@ const graphQuery = `WITH s
         WITH s
         OPTIONAL MATCH (s)<-[:AUTHOR]-(a:Author)
         OPTIONAL MATCH (h_a:Hieroglyph)<-[:CB_SCRIBE]-(a)
+        WITH a, h_a LIMIT 15
         RETURN collect(DISTINCT {node: a, hieroglyph: h_a}) AS authorPairs
     }
 
@@ -715,6 +716,7 @@ const graphQuery = `WITH s
         WITH s
         OPTIONAL MATCH (s)<-[:TAGS]-(c:Class)
         OPTIONAL MATCH (h_c:Hieroglyph)<-[:CB_SCRIBE]-(c)
+        WITH h_c, c LIMIT 15 
         RETURN collect(DISTINCT {node: c, hieroglyph: h_c}) AS classPairs
     }
 
@@ -723,6 +725,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (s)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p:Publisher)
         WHERE p.name <> ''
         OPTIONAL MATCH (h_p:Hieroglyph)<-[:CB_SCRIBE]-(p)
+        WITH h_p, p LIMIT 15 
         RETURN collect(DISTINCT {node: p, hieroglyph: h_p}) AS publisherPairs
     }
 
@@ -738,7 +741,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (c_elem)-[:TAGS]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE c_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
         RETURN s2
-        ORDER BY s2.snatches DESC LIMIT 9
+        ORDER BY s2.snatches DESC LIMIT 5
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, collect(DISTINCT s2) AS s2_classes
 
@@ -749,7 +752,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (a_elem)-[:AUTHOR]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE a_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
         RETURN s2 ORDER by s2.snatches DESC 
-        LIMIT 6
+        LIMIT 3
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, collect(DISTINCT s2) AS s2_authors
 
@@ -776,6 +779,7 @@ const graphQuery = `WITH s
         WITH s2
         OPTIONAL MATCH (s2)<-[:AUTHOR]-(a_s2:Author)
         OPTIONAL MATCH (h_a_s2:Hieroglyph)<-[:CB_SCRIBE]-(a_s2)
+        WITH a_s2, h_a_s2 LIMIT 15
         RETURN collect(DISTINCT {node: a_s2, hieroglyph: h_a_s2}) AS authorPairs_s2
     }
 
@@ -783,6 +787,7 @@ const graphQuery = `WITH s
         WITH s2
         OPTIONAL MATCH (s2)<-[:TAGS]-(c_s2:Class)
         OPTIONAL MATCH (h_c_s2:Hieroglyph)<-[:CB_SCRIBE]-(c_s2)
+        WITH c_s2, h_c_s2 LIMIT 15
         RETURN collect(DISTINCT {node: c_s2, hieroglyph: h_c_s2}) AS classPairs_s2
     }
 
@@ -791,6 +796,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (s2)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p_s2:Publisher) 
         WHERE p_s2.name <> '' 
         OPTIONAL MATCH (h_p_s2:Hieroglyph)<-[:CB_SCRIBE]-(p_s2)
+        WITH p_s2, h_p_s2 LIMIT 15
         RETURN collect(DISTINCT {node: p_s2, hieroglyph: h_p_s2}) AS publisherPairs_s2
     }
 
@@ -811,7 +817,7 @@ const graphQuery = `WITH s
            authorPairs, 
            classPairs, 
            publisherPairs, 
-           allConnectedSources;`;
+           allConnectedSources LIMIT 64`;
 
 app.post("/node_graph/:label", [
     check("label").trim().escape().isIn(['source', 'author', 'class', 'publisher']),

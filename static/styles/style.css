@@ -83,8 +83,18 @@ aside{
   z-index:9998;
   border-right:24px solid gold;
   border-left:24px solid gold;
-  border-top:37px solid dimgray;
+  border-top:37px solid slategray;
   border-collapse:collapse;
+}
+
+#hieroglyph{
+  position:fixed;
+  left:292px;
+  top:7px;
+  color:darkgoldenrod;
+  font-family:"Noto Sans Egyptian Hierogylphs";
+  font-size:27px;
+  z-index:9999;
 }
 
 #road{
@@ -185,7 +195,7 @@ aside input::placeholder, aside input{
   width:199px !important;
   text-align:center;
   display:block;
-  background-color:lightcyan !important;
+  background-color:dimgray !important;
   border-radius:5px;
   border:1px dotted cyan;
   margin:0 auto;
@@ -316,7 +326,7 @@ aside input::placeholder, aside input{
   right:7px;
   font-weight:bold;
   position:fixed !important;
-  top:0px;
+  top:-3px;
   font-family:"Noto Sans Egyptian Hieroglyphs";
   color:gold;
 }
@@ -1405,7 +1415,7 @@ h1 a, h1 a:visited{
   letter-spacing:7px;
   display:block;
   padding-top:9px;
-  border-bottom:3px solid gold;
+  border-bottom:3px solid silver;
   width:240px;
   z-index:9999;
   height:33px !important;

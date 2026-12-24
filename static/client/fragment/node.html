@@ -53,24 +53,3 @@
 	<tbody>
 	</tbody>
 </table>
-<script>
-  const graphEl = document.querySelector(graphSelector);
-  if (!graphEl) return;
-
-  const vrBtn = graphEl.querySelector(
-    ".a-enter-vr-button, .a-enter-vr, button[title*='VR' i], [class*='vr-button' i]"
-  );
-  if (!vrBtn) return;
-
-  let portal = document.getElementById("vr-button-portal");
-  if (!portal) {
-    portal = document.createElement("div");
-    portal.id = "vr-button-portal";
-    document.body.appendChild(portal);
-  }
-
-  if (vrBtn.parentElement !== portal) {
-    portal.appendChild(vrBtn);
-  }
-  vrBtn.classList.add("graph-vr-button-floating");
-</script>

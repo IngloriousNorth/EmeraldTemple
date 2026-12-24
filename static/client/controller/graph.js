@@ -355,17 +355,16 @@ Graph.onNodeHover(node => {
     }
 
         Graph
-                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'gold' : 'whitesmoke')))
+                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'lightseagreen' : 'whitesmoke')))
                 .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08))
         })
         .linkColor("whitesmoke")
         .linkWidth(.08)
-        .linkDirectionalParticleColor('#007BFF')
-        .linkOpacity(link => link.isGold ? 1 : 0.06);
+        .linkOpacity(link => link.isGold ? 1 : 0.07);
 
-    Graph.d3Force('charge').strength(-333);
-    Graph.d3Force('link').distance(333);
-    Graph.d3Force('center').strength(0.33);
+    Graph.d3Force('charge').strength(-222);
+    Graph.d3Force('link').distance(777);
+    Graph.d3Force('center').strength(0.888);
     Graph.cooldownTime(3333);
 
     const sceneEl = container.querySelector('a-scene');
@@ -455,7 +454,7 @@ function graphRenderAR(selector) {
                 const sprite = new SpriteText(node.html_entity || '');
                 sprite.font = '360px Noto Sans Egyptian Hieroglyphs';
                 sprite.color = node.color || 'goldenrod';
-                sprite.textHeight = 360; 
+                sprite.textHeight = 100; 
                 sprite.position.set(0, 0, 0); 
                 sprite.padding = 45;
                 sprite.material.depthWrite = false;
@@ -503,9 +502,9 @@ function graphRenderAR(selector) {
             handleNormalClick(node);
         });
 
-    Graph.d3Force('charge').strength(-300);
-    Graph.d3Force('link').distance(137);
-    Graph.d3Force('center').strength(0.09);
+    Graph.d3Force('charge').strength(-333);
+    Graph.d3Force('link').distance(222);
+    Graph.d3Force('center').strength(0.007);
     
     setupMobileFullscreen(Graph);
 }
