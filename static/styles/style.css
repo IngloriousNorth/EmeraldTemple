@@ -83,8 +83,8 @@ aside{
   left:0;
   top:0;
   z-index:9999;
-  border-right:33px solid dimgray;
-  border-left:33px solid dimgray;
+  border-right:33px solid goldenrod;
+  border-left:33px solid goldenrod;
   border-top:37px solid gold;
   border-collapse:collapse;
 }
