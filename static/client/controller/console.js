@@ -20,9 +20,11 @@ $(document).ready(function () {
 			color = "palevioletred";
 		}
 
-		$("h1 a").css("padding", "2px 0 0 0", "important")
+		$("h1 a").css("padding", "9px 0 0 0", "important")
 		$("h1 a").css("color", color, "important");
-		$("h2 a").css("height", "33px")
+		$("h1 a").css("height", "33px")
+		$("h1 a").css('text-decoration', "underline");
+		$("h1 a").css("font-size", "14px", "important");
 		$target.css('text-shadow', "1px 1px goldenrod", "important");
 
 	});

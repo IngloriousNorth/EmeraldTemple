@@ -1,4 +1,9 @@
 function walkGraph() {
+  try {
+    var gong = new Audio("/sound/cash.mp3");
+    gong.play().catch(function () {});
+  } catch (_) {}
+
   TEMPEST.route(
     "#sources?search=true&title=" +
       encodeURIComponent($("#search_sources").val()) +
