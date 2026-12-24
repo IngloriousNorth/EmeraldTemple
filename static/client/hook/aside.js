@@ -1,14 +1,15 @@
 $(document).on("click", "#mobile_menu", function(e){
 	e.preventDefault()
-	$(".mobile_menu").slideToggle(333);
+	$("aside").slideToggle(333);
 })
 
 $(document).on("TEMPEST", function(){
-	$(".mobile_menu").slideUp(333);
+	if($(window).width() < 1080) 
+		$("aside").hide(333);
 })
 
 $(window).on("resize", function(){
-	if($(window).width() > 1079){
-		$(".mobile_menu").fadeOut(1337);
+	if($(window).width() < 1080){
+		$("aside").fadeOut(1337);
 	}
 })

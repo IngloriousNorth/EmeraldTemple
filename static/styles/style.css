@@ -80,7 +80,7 @@ aside{
   height:100%;
   position:fixed;
   overflow-y:auto;
-  z-index:9999;
+  z-index:9998;
   border-right:33px solid palegoldenrod;
   border-left:33px solid palegoldenrod;
   border-top:37px solid darkgoldenrod;
@@ -94,8 +94,9 @@ aside{
   font-size:40px;
 }
 
-.adv-modal-body select {
+.selectArea select {
   width: 181px;
+  height:40px;
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
@@ -103,6 +104,8 @@ aside{
   background: palegoldenrod;
   font-size: 0.95rem;
   color:dimgray;
+  display:block;
+  margin:0 auto;
 }
 
 aside input::placeholder, aside input{
@@ -157,6 +160,11 @@ aside input::placeholder, aside input{
   text-align:center;
   font-size:21px !important;
   width:214px !important;
+  height:333px;
+}
+
+.tabs li a:first-child:hover{
+  color:hotpink !important;
 }
 
 .tabs input{
@@ -184,7 +192,7 @@ aside input::placeholder, aside input{
   color:silver !important;
 }
 
-.tabs li a:not(.tabs li:first-child a){
+.tabs li a{
   display:block;
   margin-top:13px;
 }
@@ -221,7 +229,7 @@ aside input::placeholder, aside input{
 }
 
 .hiero:hover{
-  color:whitesmoke !important;
+  color:hotpink !important;
 }
 
 .gate p{
@@ -587,15 +595,13 @@ header{
 .dt-container{
   position:relative;
   top:-23px;
-  z-index:9998;
+  z-index:9997;
 }
 
-.adv-modal {
+.adv-modal-body {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  align-items: center;
   justify-content: center;
 }
 
@@ -1345,6 +1351,7 @@ h1{
   position:fixed;
   left:0;
   top:7px;
+  z-index:9999;
 }
 
 h1 a, h1 a:visited{
@@ -1356,6 +1363,8 @@ h1 a, h1 a:visited{
   color:dimgray; 
   text-decoration:underline;
   letter-spacing:9px;
+  display:block;
+  width:280px;
   z-index:9999;
   font-family:"Cinzel Decorative", system-ui !important;
 
@@ -1600,8 +1609,13 @@ a.source, a.author{
   top:-15px;
 }
 
+#road{
+  z-index:9999;
+  position:relative;
+}
+
 a.TEMPEST:hover{
-  color:whitesmoke !important;
+  color:hotpink !important;
 }
 
 .ui-menu .ui-menu-item-wrapper.ui-state-active {
@@ -1610,12 +1624,6 @@ a.TEMPEST:hover{
     color:gold !important; /* Adjust text color for readability */
 }
 
-.TEMPEST .about_us{
-  font-family:"Fira Code", serif;
-  text-align:justify;
-  padding-left:5px;
-  padding-right:5px;
-}
 
 input[type="file"]{
   background-color:lightgoldenrodyellow !important;
@@ -1657,7 +1665,7 @@ footer{
   position:fixed;
   bottom:0px;
   height:88px;
-  z-index:9999;
+  z-index:9997;
   width:calc(100% - 280px);
   left:280px
     /* Ensure consistent border styling */
@@ -2116,7 +2124,10 @@ div.upload{
     font-size:16px;
   }
 
-
+  footer{
+    width:100%;
+    left:0;
+  }
 
   .torrentsTable th:nth-child(2), .torrentsTable td:nth-child(2){
     width:100px;
@@ -2192,8 +2203,19 @@ div.upload{
     text-align:right;
   }
 
- 
+ aside{
+  display:none;
+  width:100%;
+ }
+
+ aside select{
+  text-align:center;
+  margin:0 auto;
+ }
+
  div.TEMPEST{
+    width:100%;
+    left:0;
     height:calc(100% - 88px) !important;
     bottom:88px;
  }
@@ -2208,10 +2230,14 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:white !important;
-    top:8px;
-    right:0px;
+    color:goldenrod !important;
+    top:0px;
+    left:5px;
     z-index:9999;
+  }
+
+  aside{
+    z-index:9998;
   }
 
   #mobile_menu:hover{
@@ -2269,10 +2295,6 @@ div.upload{
     line-height:32px;
 
   
-  }
-
-  .panel, .tabs{
-    display:none;
   }
 
 
