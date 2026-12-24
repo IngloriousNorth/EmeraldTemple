@@ -145,6 +145,11 @@ function go() {
                 }
             }
         });
+
+        $("#road").click(function(e){
+            e.preventDefault();
+            walkGraph();
+        })
         assertAdvSearchUI();
 
         $.get("../client/fragment/hero.html", function(data){
