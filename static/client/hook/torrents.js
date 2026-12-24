@@ -332,6 +332,7 @@ function assertAdvSearchUI(){
 }
 
 function assertAdvButton() {
+  return;
   const modal = document.getElementById("adv-search-modal");
   const backdrop = modal.querySelector(".adv-modal-backdrop");
   const closeBtn = modal.querySelector(".adv-modal-close");

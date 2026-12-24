@@ -700,27 +700,36 @@ app.get("/mahoo", function(req,res){
 const graphQuery = `WITH s 
     WHERE s IS NOT NULL 
 
-    // 1. Collect direct 1-layer neighbors for s
+    // 0. Fetch Hieroglyph for the primary source s
+    OPTIONAL MATCH (h:Hieroglyph)<-[:CB_SCRIBE]-(s)
+
+    // 1. Collect direct 1-layer neighbors for s with their exact 1-to-1 Hieroglyphs
     CALL {
         WITH s
         OPTIONAL MATCH (s)<-[:AUTHOR]-(a:Author)
-        RETURN collect(DISTINCT a) AS authors
+        OPTIONAL MATCH (h_a:Hieroglyph)<-[:CB_SCRIBE]-(a)
+        RETURN collect(DISTINCT {node: a, hieroglyph: h_a}) AS authorPairs
     }
 
     CALL {
         WITH s
         OPTIONAL MATCH (s)<-[:TAGS]-(c:Class)
-        RETURN collect(DISTINCT c) AS classes
+        OPTIONAL MATCH (h_c:Hieroglyph)<-[:CB_SCRIBE]-(c)
+        RETURN collect(DISTINCT {node: c, hieroglyph: h_c}) AS classPairs
     }
 
     CALL {
         WITH s
         OPTIONAL MATCH (s)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p:Publisher)
         WHERE p.name <> ''
-        RETURN collect(DISTINCT p) AS publishers
+        OPTIONAL MATCH (h_p:Hieroglyph)<-[:CB_SCRIBE]-(p)
+        RETURN collect(DISTINCT {node: p, hieroglyph: h_p}) AS publisherPairs
     }
 
-    WITH s, authors, classes, publishers
+    WITH s, h, authorPairs, classPairs, publisherPairs,
+         [ap IN authorPairs | ap.node] AS authors,
+         [cp IN classPairs | cp.node] AS classes,
+         [pp IN publisherPairs | pp.node] AS publishers
 
     // 2a. Fetch up to 9 sources per class
     UNWIND (CASE WHEN size(classes) = 0 THEN [null] ELSE classes END) AS c_elem
@@ -731,7 +740,7 @@ const graphQuery = `WITH s
         RETURN s2
         ORDER BY s2.snatches DESC LIMIT 9
     }
-    WITH s, authors, classes, publishers, collect(DISTINCT s2) AS s2_classes
+    WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, collect(DISTINCT s2) AS s2_classes
 
     // 2b. Fetch up to 6 sources per author
     UNWIND (CASE WHEN size(authors) = 0 THEN [null] ELSE authors END) AS a_elem
@@ -742,7 +751,7 @@ const graphQuery = `WITH s
         RETURN s2 ORDER by s2.snatches DESC 
         LIMIT 6
     }
-    WITH s, authors, classes, publishers, s2_classes, collect(DISTINCT s2) AS s2_authors
+    WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, collect(DISTINCT s2) AS s2_authors
 
     // 2c. Fetch up to 3 sources per publisher
     UNWIND (CASE WHEN size(publishers) = 0 THEN [null] ELSE publishers END) AS p_elem
@@ -753,49 +762,55 @@ const graphQuery = `WITH s
         RETURN s2 ORDER BY s2.snatches DESC 
         LIMIT 3
     }
-    WITH s, authors, classes, publishers, s2_classes, s2_authors, collect(DISTINCT s2) AS s2_publishers
+    WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, s2_authors, collect(DISTINCT s2) AS s2_publishers
 
     // 3. Combine and deduplicate all s2 lists
     UNWIND (s2_classes + s2_authors + s2_publishers) AS s2_item
-    WITH s, authors, classes, publishers, [x IN collect(DISTINCT s2_item) WHERE x IS NOT NULL] AS s2_list
+    WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, [x IN collect(DISTINCT s2_item) WHERE x IS NOT NULL] AS s2_list
 
-    // 4. Fetch metadata for s2 sources and their neighbors
+    // 4. Fetch metadata and exact 1-to-1 Hieroglyphs for s2 sources and their neighbors
     UNWIND (CASE WHEN size(s2_list) = 0 THEN [null] ELSE s2_list END) AS s2
+    OPTIONAL MATCH (h_s2:Hieroglyph)<-[:CB_SCRIBE]-(s2)
 
     CALL {
         WITH s2
         OPTIONAL MATCH (s2)<-[:AUTHOR]-(a_s2:Author)
-        RETURN collect(DISTINCT a_s2) AS authors_s2
+        OPTIONAL MATCH (h_a_s2:Hieroglyph)<-[:CB_SCRIBE]-(a_s2)
+        RETURN collect(DISTINCT {node: a_s2, hieroglyph: h_a_s2}) AS authorPairs_s2
     }
 
     CALL {
         WITH s2
         OPTIONAL MATCH (s2)<-[:TAGS]-(c_s2:Class)
-        RETURN collect(DISTINCT c_s2) AS classes_s2
+        OPTIONAL MATCH (h_c_s2:Hieroglyph)<-[:CB_SCRIBE]-(c_s2)
+        RETURN collect(DISTINCT {node: c_s2, hieroglyph: h_c_s2}) AS classPairs_s2
     }
 
     CALL {
         WITH s2
         OPTIONAL MATCH (s2)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p_s2:Publisher) 
         WHERE p_s2.name <> '' 
-        RETURN collect(DISTINCT p_s2) AS publishers_s2
+        OPTIONAL MATCH (h_p_s2:Hieroglyph)<-[:CB_SCRIBE]-(p_s2)
+        RETURN collect(DISTINCT {node: p_s2, hieroglyph: h_p_s2}) AS publisherPairs_s2
     }
 
-    WITH s, authors, classes, publishers, s2, authors_s2, classes_s2, publishers_s2
+    WITH s, h, authorPairs, classPairs, publisherPairs, s2, h_s2, authorPairs_s2, classPairs_s2, publisherPairs_s2
 
     // 5. Collect connected sources bundle cleanly
-    WITH s, authors, classes, publishers,
+    WITH s, h, authorPairs, classPairs, publisherPairs,
          [item IN collect(DISTINCT {
              source: s2,
-             authors: authors_s2,
-             classes: classes_s2,
-             publishers: publishers_s2
+             hieroglyph: h_s2,
+             authorPairs: authorPairs_s2,
+             classPairs: classPairs_s2,
+             publisherPairs: publisherPairs_s2
          }) WHERE item.source IS NOT NULL] AS allConnectedSources
 
     RETURN s, 
-           authors, 
-           classes, 
-           publishers, 
+           h,
+           authorPairs, 
+           classPairs, 
+           publisherPairs, 
            allConnectedSources;`;
 
 app.post("/node_graph/:label", [

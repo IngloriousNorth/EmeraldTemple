@@ -1,9 +1,9 @@
 
 const config = {
-    defaultPage: "home",
+    defaultPage: "sources",
     dir: "client/fragment",
     fade: true,
-    pages: ["home", "webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
+    pages: ["webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
             page: "sources",
@@ -11,9 +11,8 @@ const config = {
                 //removeGraph(".torrents_graph");
                 advAutocomplete();
 
-                initializeTorrents("sources", function(){
-                    $(".dataTable thead th:first-child").text("Sources").css("color", "#007BFF").hide().fadeIn(2000);
-
+                initializeTorrents("sources", function () {
+                    $("h1 a").text("Sources").css("color", "#007BFF").fadeIn(2000);
                 });
                 
                 $(".torrents_graph").hide();
@@ -55,19 +54,6 @@ const config = {
                     return;
                 }  
                 initializeTorrents("node", function(){
-                    switch(TEMPEST.paramREC().label){
-                        case "source" :
-                            $("h2 span a").text("Source").css('color', "#007BFF").hide().fadeIn(2000);
-                        case "author":
-                            $("h2 span a").text("Author").css("color", "gold").hide().fadeIn(2000);;
-                            break;
-                        case "class":
-                            $("h2 span a").text("Classe").css("color", "cyan").hide().fadeIn(2000);;
-                            break;
-                        case "publisher":
-                            $("h2 span a").text("Publisher").css("color", "palevioletred").hide().fadeIn(2000);;
-                            break;
-                    }
 
                 });
                 
@@ -116,22 +102,14 @@ const config = {
                     apa: TEMPEST.paramREC().apa,
                     format: TEMPEST.paramREC().format
                 };
+                $("h1 a").text(currentFile.apa.substr(0, 40)).css("color", "dimgray")
                 assertHero(currentFile);                
             }
-        },
-        {
-            page: "upload",
-            fn: function() {
-                $("h2 span a").text("Upload").css("color", "darkviolet").hide().fadeIn(1337);;
-                initializeUpload();
-
-                uploadAutocomplete();
-            }
-        },           
+        },          
         {
             page: "privacy",
             fn: function() {
-                $("h2 span a").text("Privacy Policy").css("color", "silver").hide().fadeIn(1337);;
+                $("h1 a").text("Privacy Policy").css("color", "silver");
             }
         },
         {
@@ -149,10 +127,25 @@ function go() {
     $(".autosuggestBox").hide();
 
     const params = TEMPEST.paramREC() ? TEMPEST.paramREC : {};
-    $.get("../client/fragment/header.html", function(data){
-        $("header").html(data);            
+    $.get("../client/fragment/aside.html", function(data){
+        $("aside").html(data);            
         headerAutocomplete();
         assertSentinel();
+        document.addEventListener("keydown", function (e) {
+            const tabs = e.target && e.target.closest ? e.target.closest(".tabs") : null;
+            if (!tabs) return;
+
+            const input = e.target.closest("input");
+            if (!input || document.activeElement !== input) return;
+
+            if (e.key === "Enter" && !e.isComposing) {
+                e.preventDefault();
+                if (typeof walkGraph === "function") {
+                    walkGraph();
+                }
+            }
+        });
+        assertAdvSearchUI();
 
         $.get("../client/fragment/hero.html", function(data){
             $("footer").html(data);
@@ -164,7 +157,10 @@ function go() {
         
         // Hide routing search/warp UI
         $("#mermaid").hide();
-        $("h2 span a").hide();
+        setTimeout(function(){
+            $(".ui-autocomplete").hide();
+        },333)
+        //$("h2 span a").hide();
        
     })
 

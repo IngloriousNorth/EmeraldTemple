@@ -44,7 +44,7 @@ function headerAutocomplete(){
         }).autocomplete("instance");
 
         if (instance) {
-            instance._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: #000 !important;">${item.label}</div>`).appendTo(ul);
+            instance._renderItem = (ul, item) => $("<li>").append(`<div class="ui-menu-item-wrapper" style="color: #007BFF !important;">${item.label}</div>`).appendTo(ul);
         }
     });
 

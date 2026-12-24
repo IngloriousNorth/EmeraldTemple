@@ -50,33 +50,47 @@ function graph(data) {
         }
 
         if (!field.properties) return;
-
+        
+        let isHieroglyph = field.labels && field.labels.includes("Hieroglyph");
         let id = field.properties.uuid;
         if (!id) return;
 
         if (!addedNodeIds.has(id)) {
             addedNodeIds.add(id);
             let label = (field.labels && field.labels.length > 0) ? field.labels[0] : "";
-            if (label === "Hieroglyph") return;
-
             let rawName = decodeEntities(decodeEntities(field.properties.name || ""));
+            
+            if (isHieroglyph) {
+                let tempDiv = document.createElement('div');
+                tempDiv.innerHTML = field.properties.html_entity || "";
+                let glyphSymbol = tempDiv.textContent || tempDiv.innerText || rawName;
 
-            if (label === "Source") {
+                Obelisk.nodes.push({ 
+                    id: id, 
+                    group: "Hieroglyph", 
+                    html_entity: glyphSymbol,
+                    name: field.properties.name,
+                    count: 0, 
+                    color: "darkgoldenrod", 
+                    val: 4 
+                });
+            }
+            else if (label === "Source") {
                 nodeUUIDs.push(id);
-                var isMatch = (TEMPEST.pageREC() === "sources") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#007BFF" });
+                var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#000" });
             } 
             else if (label === "Author") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "gold" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "goldenrod" });
             } 
             else if (label === "Class") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "cyan" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "darkcyan" });
             }
             else if (label === "Publisher") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "palevioletred" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "mediumvioletred" });
             }
         }
     };
@@ -130,54 +144,55 @@ function graph(data) {
         }
     };
 
-    // Supports both plain node arrays (from updated graphQuery) and legacy {node} pairs
-    const processNodes = (nodes, parentNode, isParentToNode = true) => {
-        if (!Array.isArray(nodes)) return;
-        nodes.forEach(entry => {
-            const targetNode = (entry && entry.node) ? entry.node : entry;
-            if (!targetNode) return;
+    // Helper to process exact {node, hieroglyph} pairs
+    const processPairs = (pairs, parentNode, isParentToNode = true) => {
+        if (!Array.isArray(pairs)) return;
+        pairs.forEach(pair => {
+            if (!pair || !pair.node) return;
             if (isParentToNode) {
-                addSafeLinkEntity(parentNode, targetNode);
+                addSafeLinkEntity(parentNode, pair.node);
             } else {
-                addSafeLinkEntity(targetNode, parentNode);
+                addSafeLinkEntity(pair.node, parentNode);
+            }
+            if (pair.hieroglyph) {
+                addSafeLinkEntity(pair.node, pair.hieroglyph);
             }
         });
     };
 
     if (data && data.gData) {
         data.gData.forEach(function(record) {
-            const fields = record._fields;
-            const s = fields[0];
-
-            // Match the updated graphQuery shape:
-            // [s, authors, classes, publishers, allConnectedSources]
-            const hasLegacyHieroglyphSlot = fields.length >= 6;
-            const authors = hasLegacyHieroglyphSlot ? fields[2] : fields[1];
-            const classesList = hasLegacyHieroglyphSlot ? fields[3] : fields[2];
-            const publishersList = hasLegacyHieroglyphSlot ? fields[4] : fields[3];
-            const connectedSources = hasLegacyHieroglyphSlot ? fields[5] : fields[4];
+            var s            = record._fields[0];
+            var h            = record._fields[1];
+            var authorPairs  = record._fields[2];
+            var classPairs   = record._fields[3];
+            var publisherPairs = record._fields[4];
+            var connectedSources = record._fields[5];
 
             // Primary Source links
-            processNodes(authors, s, false);          // author -> s
-            processNodes(classesList, s, true);      // s -> class
-            processNodes(publishersList, s, true);   // s -> publisher
+            if (h) addSafeLinkEntity(s, h);
+            processPairs(authorPairs, s, false);  // author -> s
+            processPairs(classPairs, s, true);    // s -> class
+            processPairs(publisherPairs, s, true); // s -> publisher
 
             // Secondary Connected Sources
             if (Array.isArray(connectedSources)) {
                 connectedSources.forEach(item => {
                     if (!item || !item.source) return;
                     let s2 = item.source;
+                    let h_s2 = item.hieroglyph;
 
-                    processNodes(item.authors || item.authorPairs, s2, false);
-                    processNodes(item.classes || item.classPairs, s2, true);
-                    processNodes(item.publishers || item.publisherPairs, s2, true);
+                    if (h_s2) addSafeLinkEntity(s2, h_s2);
+                    processPairs(item.authorPairs, s2, false);
+                    processPairs(item.classPairs, s2, true);
+                    processPairs(item.publisherPairs, s2, true);
                 });
             }
         });
     }
 
     graphRenderAdaptive("." + TEMPEST.pageREC() + "_graph");
-}   
+}
 
 function graphRenderAdaptive(selector) {
     /*if (isMobileDevice() && typeof ForceGraphAR === 'function') {

@@ -6,7 +6,7 @@ function DL(currentFile) {
 
     // intended with public domain, educational use-case --> Open Source = Legal
     // then the website instance must meet DMCA safe-harbor requirements (civil), what is a matter of CONTENT, rather than CODE
-    client.add(torrent, {announce : ["wss://tracker.openwebtorrent.com", "wss://tracker.webtorrent.dev"]}, (torrent) => {
+    client.add(torrent, (torrent) => {
         console.info(torrent.urlList);
         assertOutput(torrent.infoHash);
 

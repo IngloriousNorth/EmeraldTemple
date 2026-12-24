@@ -1,29 +1,5 @@
 let firstLoad = true;
 
-function setDataTableScrollY(table, opts) {
-  opts = opts || {};
-  var offset = opts.offset != null ? opts.offset : 280; // header + nav + pagination + WebTorrent bar
-  var minH   = opts.min != null ? opts.min : 180;
-
-  var $table = $(table);
-  if (!$table.length) return;
-
-  var h = Math.max(minH, $(window).height() - offset);
-
-  if ($.fn.DataTable.isDataTable($table)) {
-    $table.closest('.dataTables_wrapper')
-          .find('.dataTables_scrollBody')
-          .css({ height: h + 'px', maxHeight: h + 'px' });
-    $table.DataTable().columns.adjust();
-    return h;
-  }
-  return h;
-}
-
-$(window).on('resize', function () {
-  setDataTableScrollY('100vh');
-});
-
 function initializeTorrents(table ,cb) {    
     if ($.fn.DataTable.isDataTable("#" + table)) {
         var oldTable = $("#" + table).DataTable();
@@ -92,7 +68,7 @@ function initializeTorrents(table ,cb) {
         ],
         order: [[ 4, "desc" ]],
         processing: true,
-        scrollY: setDataTableScrollY('#sources', { offset: 333 }) + 'px',
+        scrollY: 'calc(100vh - 197px)',
         scroller : true,
         searching: false,
         paging: true,

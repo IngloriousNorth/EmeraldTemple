@@ -2,7 +2,6 @@
 <a href="#" id="mobile_menu">≡</a>
 	<!--<a href="#torrents" class="TEMPEST torrents"></a>!-->
 
-<h1><a class="TEMPEST sources" href="#sources">platonopolis</a></h1>
 <a href="#" id="stupa" title="Quantum Recommendation"><img src="img/pyramid.png"></a>
 <a id="road" href="#" title='?'>&#x131B8;</a>
 <!-- Modal -->
@@ -14,31 +13,7 @@
       <button type="button" class="adv-modal-close" aria-label="Close">&times;</button>
     </div>
 
-    <div class="adv-modal-body adv_show">
-      <!-- Row 1 -->
-      <select class="adv_type" id="adv_type">
-        <option value="all">Type</option>
-      </select>
-      <input type="search" id="adv_title" placeholder="Title">
-
-      <!-- Row 2 -->
-      <select class="adv_media" id="adv_media">
-        <option value="all">Media</option>
-      </select>
-      <input type="search" id="adv_author" placeholder="Author">
-
-      <!-- Row 3 -->
-      <select class="adv_format" id="adv_format">
-        <option value="all">Format</option>
-      </select>
-      <input type="search" id="adv_classes" placeholder="Classes (comma-separated)">
-
-      <!-- Row 4 -->
-      <select class="adv_res" id="adv_res">
-        <option value="all">Resolution</option>
-      </select>
-      <input type="search" id="adv_publisher" placeholder="Publisher">
-    </div>
+    
 
     <div class="adv-modal-footer">
       <button type="button" id="adv-search-btn" class="adv-search-btn">Search</button>
@@ -77,18 +52,7 @@
 </div>
 	
 <div class="panel">
-	<ul>
-		<!--<li><a class="TEMPEST upload" href="#upload">Upload</a></li>!-->
-		<li><a class="upload">Drag-and-Drop</a></li>
-
-		<li><a class="TEMPEST privacy" href="#privacy">Privacy Policy</a></li>
-		<li ><a class="DMCA" href="#">DMCA Complaint</a></li>
-
-		<!--<li><a class="TEMPEST webtorrent_seeding" href="#webtorrent_seeding">WebTorrent Seeding</a></li>!-->	
-		
-		<!--<li><a class="TEMPEST mission" href="#mission">Mission Statement</a></li>!-->	
-		<li><a class="git" href="https://github.com/IngloriousNorth/propagate-info" target="_blank">Open Source Code</a></li>	
-	</ul>
+	
 </div>
 <div id="header_stream">
 	<div class="tabs">	
@@ -105,21 +69,10 @@
 			<li class="search_sources"><input id="search_sources" class="searchField search_sources_input" placeholder="Sources"><ul class="autosuggestBox"></ul></li>
 				<li class="search_authors"><input id="search_authors" class="searchField search_authors_input" placeholder="People"><ul class="autosuggestBox"></ul></li>
 				<li class="search_classes"><input id="search_classes" class="searchField search_classes_input" placeholder="Classes"><ul class="autosuggestBox"></ul></li>
-				<li class="search_publisher"><input id="search_publishers" class="searchField search_publishers_input" placeholder="Publishers"><ul class="autosuggestBox"></ul></li>
+				<li class="search_publisher"><input id="search_publishers" class="searchField search_publishers_input" placeholder="Publishers">
 		</ul>
 	</div>
 	
 
 	
 </div>
-
-<script>
-	$(".DMCA").on("click", function(e){
-	e.preventDefault();
-	alert("This is a legal torrent site which is intended to educate the public thru the indexing of public domain infoHashes. Please send DMCA complaints, including the torrent infoHash, to the Designated Copyright Agent at: ingloriousnorth@gmail.com, and propagate.info will promptly remove the infoHash from view.")
-})
-
-	$(".upload").on("click", function(e){
-		alert("Simply drag-drop a public domain File, and fill out the Upload Form.")
-	})
-</script>

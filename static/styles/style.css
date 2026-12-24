@@ -74,6 +74,112 @@ footer{
   box-shadow:2px -2px 2px black;
 }
 
+aside{
+  width:280px;
+  background:radial-gradient(whitesmoke, #03fc6c, goldenrod);
+  height:100%;
+  position:fixed;
+  overflow-y:auto;
+  left:0;
+  top:0;
+  z-index:9999;
+  border-right:33px solid dimgray;
+  border-left:33px solid dimgray;
+  border-top:37px solid gold;
+  border-collapse:collapse;
+}
+
+#road{
+  color:whitesmoke;
+  text-decoration:none;
+  font-family:"Noto Sans Egyptian Hieroglyphs", system-ui;
+  font-size:40px;
+}
+
+.adv-modal-body select {
+  width: 181px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: palegoldenrod;
+  font-size: 0.95rem;
+  color:dimgray;
+}
+
+aside input::placeholder{
+  font-size:16px;
+  color:silver;
+  font-family:"Fira Code", serif;
+}
+
+
+.glyphs li{
+  display:block;
+  float:left;
+}
+
+.glyphs{
+  position:relative;
+  top:20px;
+  color:silver;
+  text-align:center;
+  display:block;
+  width:200px;
+  margin:0 auto;
+  font-family:"Cinzel Decorative", system-ui;
+}
+
+.glyphs li:first-child{
+  padding-bottom:9px;
+}
+
+.glyphs a{
+  display:block;
+  float:left;
+  color:whitesmoke;
+}
+
+.tabs{
+  text-align:center;
+  font-size:21px !important;
+  width:214px !important;
+}
+
+.tabs input{
+  width:214px !important;
+  text-align:center;
+  display:block;
+  background-color:#000 !important;
+  border-radius:5px;
+  border:1px dotted cyan;
+  margin:0 auto;
+  height:33px;
+  font-family:"Fira Code", serif;
+}
+
+.tabs li{
+  float:clear;
+  display:block;
+
+  width:214px !important;
+  text-shadow:1px 1px lightgoldenrod !important;
+  font-family:"Headland One", "Times New Roman";
+}
+
+.tabs li:first-child a{
+  color:silver !important;
+}
+
+.tabs li a:not(.tabs li:first-child a){
+  display:block;
+  margin-top:13px;
+}
+
+.tabs input{
+  margin-top:7px;
+}
+
 .gate{
   font-family:"Fira Code", sans-serif;
   padding:0px 5px 0px 5px;
@@ -143,10 +249,15 @@ footer{
 .TEMPEST .home{
   position:fixed;
   z-index:9999;
-  width:100%;
   top:0;
+
   bottom:0;
   background:linear-gradient(137deg, lightgoldenrodyellow, #03fc6c, whitesmoke);
+}
+
+.TEMPEST > div{
+  top:0px;
+  position:relative;
 }
 
 #enter{
@@ -373,14 +484,16 @@ label{
 }
 
 
+
 div.TEMPEST{
     overflow-y: auto;
     color:black;
-    width: 100%;
-    height: calc(100% - 180px);
+    width:calc(100% - 280px);
+    left:280px;
+    height: 100%;
     position: absolute;
     box-sizing: border-box;
-    top: 92px;
+    top: 0px;
     bottom: 88px;
     background: linear-gradient(342deg, rgba(205,205,205,1) 16%, rgba(120,113,126,1) 39%, rgba(171,171,171,1) 87%);
     background:#CDCDCD !important;
@@ -439,7 +552,6 @@ header{
 }
 
 .tabs li{
-  width: 191px !important; 
 }
 
 
@@ -448,8 +560,7 @@ header{
   /*font-family:"Atkinson Hyperlegible Mono", "Pirata One";*/
   text-decoration:underline;
   font-size:24px;  
-  text-shadow:1px 1px lightgoldenrod !important;
-  font-family:"Headland One", "Times New Roman";
+  
   font-variant:small-caps;
   letter-spacing:3px;
 }
@@ -458,6 +569,12 @@ header{
   color:#007BFF;
 
 
+}
+
+.dt-container{
+  position:relative;
+  top:-23px;
+  z-index:9998;
 }
 
 .adv-modal {
@@ -532,16 +649,7 @@ header{
   padding: 18px;
 }
 
-.adv-modal-body select,
-.adv-modal-body input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid #444;
-  background: whitesmoke;
-  font-size: 0.95rem;
-}
+
 
 #adv_title{
   color:#007BFF;
@@ -620,73 +728,13 @@ header{
   width:100%;
 }
 
-/* 1. Clear floats on the wrapper and bottom layout row */
-.dt-container,
-.dt-container::before,
-.dt-container::after,
-.dt-container .dt-layout-row,
-.dt-container .dt-layout-row::after,
-.dataTables_wrapper,
-.dataTables_wrapper::before,
-.dataTables_wrapper::after,
-#sources_wrapper,
-#sources_wrapper::after,
-#torrents_wrapper,
-#torrents_wrapper::after {
-    clear: both !important;
-}
-
-/* 2. Force block layout if a parent/wrapper has display: flex or grid */
-.dt-container .dt-layout-row,
-#sources_wrapper.dt-container,
-#torrents_wrapper.dt-container {
-    display: block !important;
-    width: 100% !important;
-}
-
-.dt-container .dt-layout-cell {
-    display: inline-block !important;
-}
-
-/* 3. Float "Showing X to Y of Z entries" left */
-.dt-container .dt-info,
-.dt-container .dt-layout-start,
-.dataTables_wrapper .dataTables_info,
-#sources_wrapper .dt-info,
-#torrents_wrapper .dt-info {
-    float: left !important;
-    clear: none !important;
-    text-align: left !important;
-}
-
-/* 4. Float Pagination right */
-.dt-container .dt-paging,
-.dt-container .dt-layout-end,
-.dataTables_wrapper .dataTables_paginate,
-#sources_wrapper .dt-paging,
-#torrents_wrapper .dt-paging {
-    float: right !important;
-    clear: none !important;
-    margin-left: auto !important;
-    text-align: right !important;
-}
-
-/* 5. Clear floats inside the pagination container itself */
-.dt-container .dt-paging::after,
-.dataTables_wrapper .dataTables_paginate::after {
-    content: "" !important;
-    display: block !important;
-    clear: both !important;
-}
-
-
 .titleBreak{
-  display:none;
+  display:none !important;
   width:100%;
   text-align:left;
   position:relative;
   z-index:9997;
-  padding:10px 0px 10px 0px;
+  padding:5px 0px 5px 0px;
 }
 
 
@@ -722,8 +770,12 @@ h2{
 
 /* Target the DataTables "Processing" (Loading) bar */
 
-.dataTable td:not(.torrentsTable td, .dtr-control, .child){
+.dataTable td:not(.torrentsTable td, .dtr-control, .child, .set .dataTable td){
   padding:60px 0px 60px 0px !important;
+}
+
+.set .dataTable td{
+  padding:13px;
 }
 
 .dtr-data{
@@ -765,15 +817,11 @@ header img{
   float:left;
 }
 
-#road{
-  right:5px !important;
-  top:10px !important;
-  width:100px;
-
-}
-
-.stupa{
+aside img{
   width:77px;
+  position:fixed;
+  right:7px;
+  top:0px;
 }
 
 .row{
@@ -855,8 +903,8 @@ table.dataTable thead tr:first-child th:last-child {
 .torrentsTable a{
   width:140px;
   height:33px;
-  background:linear-gradient(90deg, seagreen, lightseagreen, #03fc6c);
-  color:palegoldenrod !important;
+  background:radial-gradient(whitesmoke, #03fc6c, goldenrod);
+  color:mediumvioletred !important;
   border:3px solid lightgoldenrodyellow;
   display:block;
   text-align:center;
@@ -867,8 +915,8 @@ table.dataTable thead tr:first-child th:last-child {
 }
 
 .torrentsTable a:hover{
-  border:4px solid goldenrod;
-  color:whitesmoke !important;
+  border:4px solid gold;
+  color:palevioletred !important;
   box-shadow:7x 7px 7px silver;
 }
 
@@ -937,16 +985,15 @@ input{
 }
 
 .ui-autocomplete .ui-menu-item {
-  background-color: lightseagreen;
+  background-color: goldenrod;
   text-align: justify;
   font-size: 19px;
   padding: 0px;
 }
 
 /* Color-coding individual items by class */
-.ui-autocomplete .ui-menu-item a {
+.ui-autocomplete .ui-menu-item a.source-item {
   color: #007BFF !important; /* Default / Sources */
-  padding: 7px 10px;
 }
 
 .ui-autocomplete .ui-menu-item a.author-item {
@@ -1278,17 +1325,23 @@ h2 a:hover{
   padding:32px 5px 32px 5px;
 }
 
+h1{
+  width:280px;
+  text-align:center;
+  display:block;
+  position:fixed;
+  left:0;
+  top:7px;
+}
+
 h1 a, h1 a:visited{
-  font-size:40px;
+  font-size:17px;
   text-shadow:4px 4px #03fc7c !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
   color:dimgray; 
-  position:fixed;
   text-decoration:underline;
-  top:0px;
-  left:77px;
   letter-spacing:9px;
   z-index:9999;
   font-family:"Cinzel Decorative", system-ui !important;
@@ -1387,14 +1440,7 @@ h1 a, h1 a:visited{
 }
 
 /* Place the <a> link underneath, spanning across both columns */
-#road {
-    position:fixed;
-    font-size:60px;
-    font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif;
-    color:whitesmoke !important;
-    text-decoration:none;
-    right:0px !important;
-}
+
 
 #road:hover{
   color:gold;
@@ -1598,7 +1644,9 @@ footer{
   position:fixed;
   bottom:0px;
   height:88px;
-  width:100%;
+  z-index:9999;
+  width:calc(100% - 280px);
+  left:280px
     /* Ensure consistent border styling */
   
   /* Add depth to separate these layers from the pyramid background */
@@ -1700,19 +1748,6 @@ footer{
   border-right:2px solid silver;
   border-radius:14px;
 }
-
-.dt-container{  
-  background-color:lightgoldenrodyellow !important;
-  border-top-left-radius:8px;
-  border-top-right-radius:8px;
-  padding:0px;
-  position:absolute;
-  height:100%
-  /* Margerine */
-  position:relative;
-  font-family:"Fira Code", serif;
-}
-
 
 .author span{
   color:silver !important;
@@ -1820,6 +1855,15 @@ table.dataTable tr.dtrg-group th{
 
 div.TEMPEST {
     background-color:lightgoldenrodyellow !important;
+}
+
+.dt-info, .dt-layout-end{
+  margin-left:5px !important;
+}
+
+.dt-container{
+  padding-top:0px;
+  margin-top:0px;
 }
 
 .torrentsTable thead th{
@@ -1970,7 +2014,6 @@ canvas:-webkit-full-screen {
 
 
 h2 span a{
-  display:none;
   font-size:40px;
   font-family:"Cinzel Decorative", "Times New Roman";
   padding-left:5px;
@@ -2073,7 +2116,7 @@ div.upload{
     text-align:left !important;
     left:33px;
     z-index:9999;
-    font-size:25px;
+    font-size:27px;
     text-align:center;
   }
 
@@ -2084,7 +2127,7 @@ div.upload{
 
   
   #road{
-    top:7px;
+    top:6px;
     font-size:37px;
     right:7px;
   }
@@ -2138,9 +2181,8 @@ div.upload{
 
  
  div.TEMPEST{
-    top:60px;
-    height:calc(100% - 141px) !important;
-    bottom:80px;
+    height:calc(100% - 88px) !important;
+    bottom:88px;
  }
 
   .desktop_1{

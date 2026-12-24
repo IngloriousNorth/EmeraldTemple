@@ -1,15 +1,15 @@
 function walkGraph() {
   TEMPEST.route(
     "#sources?search=true&title=" +
-      encodeURIComponent($("#adv_title").val()) +
+      encodeURIComponent($("#search_sources").val()) +
       "&author=" +
-      encodeURIComponent($("#adv_author").val()) +
+      encodeURIComponent($("#search_authors").val()) +
       "&classes=" +
-      ($("#adv_classes").val()
+      ($("#search_classes").val()
         ? JSON.stringify(encodeURIComponent($("#adv_classes").val()))
         : "") +
       "&publisher=" +
-      encodeURIComponent($("#adv_publisher").val()) +
+      encodeURIComponent($("#search_publishers").val()) +
       "&type=" +
       encodeURIComponent($("#adv_type").val()) +
       "&media=" +
