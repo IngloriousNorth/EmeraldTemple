@@ -68,8 +68,7 @@ function initializeTorrents(table ,cb) {
         ],
         order: [[ 4, "desc" ]],
         processing: true,
-        scrollY: 'calc(100vh - 197px)',
-        scroller : true,
+        scrollY: TEMPEST.pageREC() === "node" ? 'scrollY: calc(100vh - 355px)' : 'calc(100vh - 210px)',
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
@@ -200,7 +199,19 @@ function initializeTorrents(table ,cb) {
                     if (scrollBody) {
                         scrollBody.scrollTop = 0;
                     }
-                }           
+                }          
+                console.info("[DT paging check]", {
+                  tableId: settings.sTableId,
+                  iDraw: settings.iDraw,
+                  pageInfo: api.page.info(),
+                  pagingNodes: document.querySelectorAll(
+                    `#${settings.sTableId}_wrapper .dt-paging, #${settings.sTableId}_wrapper .dataTables_paginate, .dt-paging, .dataTables_paginate`
+                  ).length,
+                  pagingHtml: (
+                    document.querySelector(`#${settings.sTableId}_wrapper .dt-paging, #${settings.sTableId}_wrapper .dataTables_paginate`)
+                      ?.outerHTML || null
+                  )
+                }); 
         },
     })
 

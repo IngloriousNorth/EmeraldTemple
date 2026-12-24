@@ -76,7 +76,7 @@ footer{
 
 aside{
   width:280px;
-  background:radial-gradient(whitesmoke, #03fc6c, goldenrod);
+  background:radial-gradient(whitesmoke, #03fc6c, palegoldenrod);
   height:100%;
   position:fixed;
   overflow-y:auto;
@@ -106,7 +106,7 @@ aside{
   font-size: 0.95rem;
   color:dimgray;
   display:block;
-  font-size:15px;
+  font-size:14px;
   margin:0 auto;
 }
 
@@ -147,7 +147,7 @@ aside input::placeholder, aside input{
   color:silver;
   text-align:center;
   display:block;
-  width:195px;
+  width:199px;
   margin:0 auto;
   font-family:"Cinzel Decorative", system-ui;
 }
@@ -164,7 +164,7 @@ aside input::placeholder, aside input{
 
 .tabs{
   text-align:center;
-  font-size:21px !important;
+  font-size:23px !important;
   width:232px !important;
   height:333px;
 }
@@ -205,11 +205,11 @@ aside input::placeholder, aside input{
 .tabs li a{
   display:block;
   margin-top:13px;
-  font-size:16px;
+  font-size:18px;
 }
 
 .tabs input{
-  margin-top:7px;
+  margin-top:10px;
 }
 
 .gate{
@@ -308,12 +308,12 @@ aside input::placeholder, aside input{
 }*/
 
 #stupa{
-  font-size:32px;
+  font-size:24px;
   line-height:40px;
   right:7px;
   font-weight:bold;
   position:fixed !important;
-  top:3px;
+  top:0px;
   font-family:"Noto Sans Egyptian Hieroglyphs";
   color:gold;
 }
@@ -344,11 +344,14 @@ aside input::placeholder, aside input{
   display:none;
 }
 
+.TEMPEST > div{
+  margin-bottom:88px;
+}
 
 .torrents_graph, .node_graph{
-  height:403px !important;
+  height:128px !important;
   width:100%;
-  background-color:lightgoldenrodyellow;
+  background-color:#000000;
   position:relative;
   z-index:1 !important;
 }
@@ -615,7 +618,6 @@ header{
 
 .dt-container{
   position:relative;
-  top:-23px;
   z-index:9997;
 }
 
@@ -1016,7 +1018,7 @@ input{
 }
 
 .ui-autocomplete .ui-menu-item {
-  background-color: goldenrod;
+  background-color: lightseagreen;
   text-align: justify;
   font-size: 19px;
   padding: 0px;
@@ -1193,8 +1195,8 @@ a.adv_toggle{
 /* CAPTAIN'S LOG 8:28 */
  
 .active .page-link{
-  background-color:goldenrod !important;
-  color:#03fc7c !important;
+  background-color:black !important;
+  color:gold !important;
   font-family:"Headland One", serif;
 }
 
@@ -1367,8 +1369,7 @@ h1{
 }
 
 h1 a, h1 a:visited{
-  font-size:13px !important;
-  text-shadow:4px 4px #03fc7c;
+  font-size:14px !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
@@ -1584,7 +1585,7 @@ a.publisher:hover{
 .torrentClasses a{
   font-family:"Fira Code", system-ui !important;
   font-size:14px;
-  letter-spacing:1px;
+  letter-spacing:3px;
 }
 
 a.source, a.author{
@@ -1860,7 +1861,7 @@ header{
 }
 
 .silver{
-  color:silver !important; /* EXTREMELY IMPORTANT */
+  color:WHITESMOKE !important; /* EXTREMELY IMPORTANT */
 }
 
 table.dataTable tr.dtrg-group th{
@@ -1874,11 +1875,15 @@ table.dataTable tr.dtrg-group th{
 
 }
 
+.dt-container{
+  margin:0px 30px 0px 30px;
+}
+
 
 .tableHeading, .tableHeading a{
   font-family: "Headland One", sans-serif !important;
   font-size:16px !important;
-  letter-spacing:2px !important;
+  letter-spacing:4px !important;
 }
 
 
@@ -1910,7 +1915,7 @@ div.TEMPEST {
   border-bottom:none !important;
   box-shadow:none !important;
   font-family:"Cinzel Decorative", sans-serif !important;
-  font-size:24px !important;
+  font-size:18px !important;
   text-shadow:none !important;
   color:#000 !important;
   text-align:left !important;
@@ -1942,7 +1947,7 @@ div.TEMPEST {
 .torrentsTable a{
   letter-spacing:2px;
   text-decoration:underline;
-  font-size:15px;
+  font-size:14px;
   padding-bottom:14px;
   display:block;
   font-family:"Cinzel Decorative", system-ui !important;
@@ -2103,7 +2108,7 @@ div.upload{
 .torrentClasses{
   display: flex;
   flex-wrap: wrap;       /* Allows wrapping to new lines */
-  gap: 0px 4px;         /* Vertical gap: 8px, Horizontal gap: 12px */
+  gap: 0px 7px;         /* Vertical gap: 8px, Horizontal gap: 12px */
   padding-left:5px;       /* Keep vertical padding, remove horizontal padding */
   width: 100%;       
   margin-top:13px;    /* Ensure it spans the full container */
@@ -2483,7 +2488,7 @@ div.TEMPEST.webtorrent{
  
     #stupa img{
       width:55px !important;
-      top:-4px !important;
+      top:0px !important;
       position:fixed;
     }
 

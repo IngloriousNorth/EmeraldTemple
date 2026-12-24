@@ -222,7 +222,7 @@ function graphRenderVR(selector) {
     const Graph = ForceGraphVR()(container)
         .width(container.clientWidth)
         .height(container.clientHeight)
-        .backgroundColor('lightgoldenrodyellow')// AR usually benefits from a transparent background
+        .backgroundColor('#000000')// AR usually benefits from a transparent background
 
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
 
