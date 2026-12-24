@@ -357,10 +357,6 @@ aside input::placeholder, aside input{
   display:none;
 }
 
-.TEMPEST > div{
-  margin-bottom:88px;
-}
-
 .torrents_graph, .node_graph{
   height:100% !important;
   display:none;
