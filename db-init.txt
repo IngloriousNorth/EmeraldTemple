@@ -47,5 +47,5 @@ WHERE (n:Source OR n:Author OR n:Class OR n:Publisher)
 MATCH (h:Hieroglyph)
 WITH n, h, rand() AS r
 ORDER BY n, r
-WITH n, head(collect(h))[cite: 2] AS chosen
+WITH n, head(collect(h)) AS chosen
 MERGE (n)-[:CB_SCRIBE]->(chosen);
