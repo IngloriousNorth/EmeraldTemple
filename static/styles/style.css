@@ -92,9 +92,9 @@ aside{
   left:292px;
   top:7px;
   color:darkgoldenrod;
-  font-family:"Noto Sans Egyptian Hierogylphs";
+  font-family:"Noto Sans Egyptian Hieroglyphs";
   font-size:27px;
-  z-index:9999;
+  z-index:9998;
 }
 
 #road{
@@ -358,7 +358,7 @@ aside input::placeholder, aside input{
 }
 
 .torrents_graph, .node_graph{
-  height:calc(100% - 88px) !important;
+  height:calc(100% - 128px) !important;
   display:none;
   width:100%;
   top:0;
