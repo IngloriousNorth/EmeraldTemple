@@ -261,11 +261,7 @@ const GRAPH_MODE_CONFIG = {
 };
 
 function graphRenderAdaptive(selector) {
-    if (isMobileDevice() && typeof ForceGraphAR === "function") {
-        graphRenderAR(selector);
-    } else {
-        graphRenderVR(selector);
-    }
+    graphRenderVR(selector);
 }
 
 function graphRenderVR(selector) {
@@ -583,13 +579,6 @@ function renderForceGraph(selector, cfg) {
 
         bindVrOrFullscreenButton();
     },500)
-}
-
-function isMobileDevice() {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
-    const isTouchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-    return mobileRegex || isTouchMac;
 }
 
 function enableMouseRaycaster(sceneEl) {
