@@ -53,7 +53,8 @@ function processGlyph(){
 	  	return
 
     if(data.aten._fields[0])
-      $("#hieroglyph").html(aten._fields[0].properties.hieroglyph)
+      console.info("here")
+      $("#hieroglyph").html(aten._fields[0].properties.html_entity)
       //insertObelisk({name : aten._fields[0].properties.name, html_entity : aten._fields[0].properties.html_entity});
       //processForce();
 

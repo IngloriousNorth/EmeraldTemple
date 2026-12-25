@@ -234,9 +234,9 @@ const GRAPH_MODE_CONFIG = {
         forces: { charge: -333, linkDistance: 222, center: 0.007, cooldownTime: 3333 },
         hieroglyph: {
             font: "360px Noto Sans Egyptian Hieroglyphs",
-            textHeight: 100,
-            padding: 45,
-            hitboxRadius: 18,
+            textHeight: 82,
+            padding: 100,
+            hitboxRadius: 40,
             hitboxScaleY: 1,
             renderOrder: 999,
             raycastSprite: true

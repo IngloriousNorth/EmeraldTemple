@@ -341,7 +341,7 @@ aside input::placeholder, aside input{
 }
 
 #stupa:hover{
-  color:#03fc7c;
+  color:goldenrod;
 }
 
 .output a{
@@ -855,10 +855,8 @@ h2{
   flex: 0 0 100%;
 }
 
-
-
-#uploadHeading a{
-    color:white !important;
+#road:hover{
+  color:blue !important;
 }
 
 /* Target the DataTables "Processing" (Loading) bar */

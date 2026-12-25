@@ -176,6 +176,7 @@ function ensureUploadModal() {
 				font-size: 14px;
 				font-weight: 600;
 				cursor: pointer;
+				font-family:"Cinzel Decorative", serif;
 			}
 			#uploadModal button:hover {
 				border: 2px solid gold;
@@ -199,11 +200,20 @@ function ensureUploadModal() {
 			}
 			#uploadModal #uploadForm input[type="text"],
 			#uploadModal #uploadForm input[type="url"],
-			#uploadModal #uploadForm select {
+			#uploadModal{
 				padding: 10px 12px;
 				border: 1px solid #d1d5db;
 				border-radius: 6px;
 				font-size: 14px;
+				font-family:"Fira Code", serif;
+			}
+
+			#uploadForm select{
+				padding: 10px 12px;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				font-size: 14px;
+				font-family: "Headland One", sans-serif;
 			}
 			#uploadModal .author-row {
 				display: flex;
@@ -227,6 +237,9 @@ function ensureUploadModal() {
 			#uploadModal #uuid {
 				display: none;
 			}
+			#uploadHeading a{
+				color:#007BFF !important;
+			}
 		`;
 		document.head.appendChild(style);
 	}
@@ -239,6 +252,7 @@ function ensureUploadModal() {
 	modal.setAttribute("aria-hidden", "true");
 
 	modal.innerHTML = `
+
 		<div class="upload-modal-dialog">
 			<div class="upload-modal-header">
 				<div id="uploadHeading"><a href="#upload">Upload</a></div>
@@ -779,18 +793,6 @@ function applySourceTorrentDefaults(record, editionsList) {
 		setSelectWithFallback($("#type"), meta.type);
 		uploadModel.type = $("#type").val() || meta.type;
 	}
-	if (meta.media) {
-		setSelectWithFallback($("#media"), meta.media);
-		uploadModel.torrent.media = $("#media").val() || meta.media;
-	}
-	if (meta.format) {
-		setSelectWithFallback($("#format"), meta.format);
-		uploadModel.torrent.format = $("#format").val() || meta.format;
-	}
-
-	var activeFormat = $("#format").val() || meta.format || "PDF";
-	var appliedRes = showResolutionInputForFormat(activeFormat, meta.res);
-	uploadModel.torrent.res = meta.res || appliedRes || uploadModel.torrent.res || "";
 }
 
 function populateSelectOptions(record) {
