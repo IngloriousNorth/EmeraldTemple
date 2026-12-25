@@ -1,11 +1,10 @@
 function initializeGraph() {
     if (TEMPEST.pageREC() === "sources" && TEMPEST.paramREC().search) {
         $.post("/graph_search", TEMPEST.paramREC(), function(data) {
-            graph(data); 
+            graph(data);
         });
-    }
-    else if(TEMPEST.pageREC() === "node"){
-        $.post("/node_graph/" + TEMPEST.paramREC().label, {uuid : TEMPEST.paramREC().uuid}, function(data){
+    } else if (TEMPEST.pageREC() === "node") {
+        $.post("/node_graph/" + TEMPEST.paramREC().label, { uuid: TEMPEST.paramREC().uuid }, function(data) {
             graph(data);
         });
     }
@@ -26,7 +25,7 @@ function graph(data) {
         try {
             classes = JSON.parse(decodeEntities(decodeEntities(TEMPEST.paramREC().classes))).split(",");
             classes = classes.map(c => decodeEntities(decodeEntities(c.trim().toLowerCase())).replace(/\s/g, ''));
-        } catch(e) { classes = []; }
+        } catch (e) { classes = []; }
     }
 
     var publishers = [];
@@ -50,7 +49,7 @@ function graph(data) {
         }
 
         if (!field.properties) return;
-        
+
         let isHieroglyph = field.labels && field.labels.includes("Hieroglyph");
         let id = field.properties.uuid;
         if (!id) return;
@@ -59,36 +58,32 @@ function graph(data) {
             addedNodeIds.add(id);
             let label = (field.labels && field.labels.length > 0) ? field.labels[0] : "";
             let rawName = decodeEntities(decodeEntities(field.properties.name || ""));
-            
+
             if (isHieroglyph) {
                 let tempDiv = document.createElement('div');
                 tempDiv.innerHTML = field.properties.html_entity || "";
                 let glyphSymbol = tempDiv.textContent || tempDiv.innerText || rawName;
 
-                Obelisk.nodes.push({ 
-                    id: id, 
-                    group: "Hieroglyph", 
+                Obelisk.nodes.push({
+                    id: id,
+                    group: "Hieroglyph",
                     html_entity: glyphSymbol,
                     name: field.properties.name,
-                    count: 0, 
-                    color: "darkgoldenrod", 
-                    val: 4 
+                    count: 0,
+                    color: "darkgoldenrod",
+                    val: 4
                 });
-            }
-            else if (label === "Source") {
+            } else if (label === "Source") {
                 nodeUUIDs.push(id);
                 var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#000" });
-            } 
-            else if (label === "Author") {
+            } else if (label === "Author") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "goldenrod" });
-            } 
-            else if (label === "Class") {
+            } else if (label === "Class") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "darkcyan" });
-            }
-            else if (label === "Publisher") {
+            } else if (label === "Publisher") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "mediumvioletred" });
             }
@@ -102,12 +97,22 @@ function graph(data) {
     }
 
     const addedLinkKeys = new Set();
+    const targetSourceUuid = (TEMPEST.paramREC && TEMPEST.paramREC().uuid) || null;
 
     const isGoldLink = (idA, idB) => {
         const findLabels = ["Find Source", "Find Author", "Find Class", "Find Publisher"];
         const node1 = Obelisk.nodes.find(n => n.id === idA);
         const node2 = Obelisk.nodes.find(n => n.id === idB);
         return (node1 && findLabels.includes(node1.group)) || (node2 && findLabels.includes(node2.group));
+    };
+
+    const isTargetSourceLink = (idA, idB) => {
+        if (!targetSourceUuid) return false;
+        const node1 = Obelisk.nodes.find(n => n.id === idA);
+        const node2 = Obelisk.nodes.find(n => n.id === idB);
+        const match1 = node1 && node1.id === targetSourceUuid && (node1.group === "Source" || node1.group === "Find Source");
+        const match2 = node2 && node2.id === targetSourceUuid && (node2.group === "Source" || node2.group === "Find Source");
+        return Boolean(match1 || match2);
     };
 
     const getIdFromNode = (node) => {
@@ -128,15 +133,20 @@ function graph(data) {
 
         let idA = getIdFromNode(nodeA);
         let idB = getIdFromNode(nodeB);
-        
+
         if (!idA || !idB || idA === idB) return;
 
         let linkKey = idA < idB ? `${idA}_${idB}` : `${idB}_${idA}`;
 
         if (!addedLinkKeys.has(linkKey)) {
             addedLinkKeys.add(linkKey);
-            Obelisk.links.push({ source: idA, target: idB, isGold: isGoldLink(idA, idB) });
-            
+            Obelisk.links.push({
+                source: idA,
+                target: idB,
+                isGold: isGoldLink(idA, idB),
+                isTargetSource: isTargetSourceLink(idA, idB)
+            });
+
             let idxA = Obelisk.nodes.findIndex(n => n.id === idA);
             let idxB = Obelisk.nodes.findIndex(n => n.id === idB);
             if (idxA !== -1) Obelisk.nodes[idxA].count++;
@@ -144,7 +154,6 @@ function graph(data) {
         }
     };
 
-    // Helper to process exact {node, hieroglyph} pairs
     const processPairs = (pairs, parentNode, isParentToNode = true) => {
         if (!Array.isArray(pairs)) return;
         pairs.forEach(pair => {
@@ -162,20 +171,18 @@ function graph(data) {
 
     if (data && data.gData) {
         data.gData.forEach(function(record) {
-            var s            = record._fields[0];
-            var h            = record._fields[1];
-            var authorPairs  = record._fields[2];
-            var classPairs   = record._fields[3];
-            var publisherPairs = record._fields[4];
+            var s                = record._fields[0];
+            var h                = record._fields[1];
+            var authorPairs      = record._fields[2];
+            var classPairs       = record._fields[3];
+            var publisherPairs   = record._fields[4];
             var connectedSources = record._fields[5];
 
-            // Primary Source links
             if (h) addSafeLinkEntity(s, h);
-            processPairs(authorPairs, s, false);  // author -> s
-            processPairs(classPairs, s, true);    // s -> class
-            processPairs(publisherPairs, s, true); // s -> publisher
+            processPairs(authorPairs, s, false);
+            processPairs(classPairs, s, true);
+            processPairs(publisherPairs, s, true);
 
-            // Secondary Connected Sources
             if (Array.isArray(connectedSources)) {
                 connectedSources.forEach(item => {
                     if (!item || !item.source) return;
@@ -194,222 +201,242 @@ function graph(data) {
     graphRenderAdaptive("." + TEMPEST.pageREC() + "_graph");
 }
 
+const GRAPH_MODE_CONFIG = {
+    vr: {
+        factory: () => (typeof ForceGraphVR === "function" ? ForceGraphVR : null),
+        backgroundColor: "lightgoldenrodyellow",
+        forces: { charge: -222, linkDistance: 777, center: 0.888, cooldownTime: 3333 },
+        hieroglyph: {
+            font: "bold 128px Noto Sans Egyptian Hieroglyphs",
+            textHeight: 110,
+            padding: 60,
+            hitboxRadius: 55,
+            hitboxScaleY: 2.8,
+            renderOrder: 0,
+            raycastSprite: false
+        },
+        entity: {
+            font: "16px Rationale",
+            textHeight: 11,
+            hoverTextHeight: 17,
+            radiusDivisor: 4,
+            renderOrder: 0,
+            raycastMesh: true
+        },
+        linkOpacity: link => (link.isGold || link.isTargetSource ? 1 : 0.07),
+        enableHover: true,
+        enableDragGuard: true,
+        afterMount: null
+    },
+    ar: {
+        factory: () => (typeof ForceGraphAR === "function" ? ForceGraphAR : null),
+        backgroundColor: "transparent",
+        forces: { charge: -333, linkDistance: 222, center: 0.007, cooldownTime: 3333 },
+        hieroglyph: {
+            font: "360px Noto Sans Egyptian Hieroglyphs",
+            textHeight: 100,
+            padding: 45,
+            hitboxRadius: 18,
+            hitboxScaleY: 1,
+            renderOrder: 999,
+            raycastSprite: true
+        },
+        entity: {
+            font: "16px Share Tech Mono",
+            textHeight: 6,
+            hoverTextHeight: 6,
+            radiusDivisor: 5,
+            renderOrder: 999,
+            raycastMesh: true
+        },
+        linkOpacity: link => (link.isGold || link.isTargetSource ? 1 : 0.15),
+        enableHover: false,
+        enableDragGuard: false,
+        afterMount: graph => {
+            if (typeof setupMobileFullscreen === "function") {
+                setupMobileFullscreen(graph);
+            }
+        }
+    }
+};
+
 function graphRenderAdaptive(selector) {
-    /*if (isMobileDevice() && typeof ForceGraphAR === 'function') {
-        console.log("Initializing AR for mobile device...");
+    if (isMobileDevice() && typeof ForceGraphAR === "function") {
         graphRenderAR(selector);
     } else {
-        console.log("Initializing VR / standard view...");
         graphRenderVR(selector);
-    }*/
-    graphRenderVR(selector);
+    }
 }
+
+function graphRenderVR(selector) {
+    renderForceGraph(selector, GRAPH_MODE_CONFIG.vr);
+}
+
+function graphRenderAR(selector) {
+    renderForceGraph(selector, GRAPH_MODE_CONFIG.ar);
+}
+
 let highlightedNode = null;
 let highlightedLinks = new Set();
 let highlightedNodes = new Set();
 
-function graphRenderVR(selector) {
+function waitForNonZeroContainer(selector, retryFn) {
     const container = document.querySelector(selector);
-    if (!container) return;
-
+    if (!container) return null;
     if (container.clientWidth === 0 || container.clientHeight === 0) {
-        requestAnimationFrame(() => graphRenderVR(selector));
-        return;
+        requestAnimationFrame(retryFn);
+        return null;
     }
+    return container;
+}
 
-    assertScrollPause();
+function createHieroglyphObject(node, links, cfg) {
+    const group = new THREE.Group();
+    const isConnectedToGold = links.some(link => {
+        const sId = typeof link.source === "object" ? link.source.id : link.source;
+        const tId = typeof link.target === "object" ? link.target.id : link.target;
+        return (sId === node.id || tId === node.id) && link.isGold;
+    }) || node.isGold;
 
-    const Graph = ForceGraphVR()(container)
-        .width(container.clientWidth)
-        .height(container.clientHeight)
-        .backgroundColor('lightgoldenrodyellow')// AR usually benefits from a transparent background
+    const color = isConnectedToGold ? "gold" : (node.color || "darkgoldenrod");
+    const sprite = new SpriteText(node.html_entity || "");
+    sprite.font = cfg.font;
+    sprite.color = color;
+    sprite.textHeight = cfg.textHeight;
+    sprite.position.set(0, 0, 0);
+    sprite.padding = cfg.padding;
+    sprite.material.depthWrite = false;
+    if (cfg.renderOrder) sprite.renderOrder = cfg.renderOrder;
+    if (!cfg.raycastSprite) sprite.raycast = () => {};
 
-        .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
+    node.__sprite = sprite;
+    node.__defaultColor = color;
+    group.add(sprite);
 
-        .nodeRelSize(7)
-        .nodeLabel("")
-        .nodeColor(d => d.color)
-        .nodeThreeObject(node => {
-            const group = new THREE.Group();
+    const hitbox = new THREE.Mesh(
+        new THREE.SphereGeometry(cfg.hitboxRadius),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    if (cfg.hitboxScaleY !== 1) hitbox.scale.set(1, cfg.hitboxScaleY, 1);
+    group.add(hitbox);
+    return group;
+}
 
+function createEntityObject(node, cfg) {
+    const group = new THREE.Group();
+    const sprite = new SpriteText(node.name || "");
+    sprite.font = cfg.font;
+    sprite.color = node.color;
+    sprite.textHeight = cfg.textHeight;
+    sprite.position.set(3, 6, 9);
+    sprite.material.depthWrite = false;
+    if (cfg.renderOrder) sprite.renderOrder = cfg.renderOrder;
+
+    node.__sprite = sprite;
+    node.__defaultColor = node.color;
+    group.add(sprite);
+
+    const radius = Math.max(3, (node.count || 0) / cfg.radiusDivisor);
+    const visibleMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(radius),
+        new THREE.MeshLambertMaterial({ color: node.color })
+    );
+    if (!cfg.raycastMesh) visibleMesh.raycast = () => {};
+    group.add(visibleMesh);
+
+    const hitbox = new THREE.Mesh(
+        new THREE.SphereGeometry(radius + 8),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    group.add(hitbox);
+    return group;
+}
+
+function bindHoverHighlights(Graph, cfg) {
+    let isSimulationStable = false;
+    Graph.onEngineStop(() => { isSimulationStable = true; });
+
+    Graph.onNodeHover(node => {
+        if (!isSimulationStable) return;
+
+        if (highlightedNode && highlightedNode.__sprite) {
+            highlightedNode.__sprite.color = highlightedNode.__defaultColor || "#475569";
+            highlightedNode.__sprite.textHeight =
+                highlightedNode.group === "Hieroglyph" ? cfg.hieroglyph.textHeight : cfg.entity.textHeight;
+        }
+
+        if (node && node.__sprite) {
             if (node.group === "Hieroglyph") {
-                // Check if this hieroglyph is tied to a gold link or node property
-                const isConnectedToGold = Graph.graphData().links.some(link => {
-                    const sId = typeof link.source === 'object' ? link.source.id : link.source;
-                    const tId = typeof link.target === 'object' ? link.target.id : link.target;
-                    return (sId === node.id || tId === node.id) && link.isGold;
-                }) || node.isGold;
-
-                const spriteColor = isConnectedToGold ? 'gold' : (node.color || 'darkgoldenrod');
-
-                const sprite = new SpriteText(node.html_entity || '');
-                sprite.font = 'bold 128px Noto Sans Egyptian Hieroglyphs';
-                sprite.color = spriteColor;
-                sprite.textHeight = isConnectedToGold ? 110 : 110; 
-                sprite.position.set(0, 0, 0); 
-                sprite.padding = 60;
-
-                sprite.material.depthWrite = false;
-
-                node.__sprite = sprite;
-                node.__defaultColor = spriteColor; // Save default color for hover restoration
-                sprite.raycast = () => {};
-                group.add(sprite);
-
-                const hitbox = new THREE.Mesh(
-                    new THREE.SphereGeometry(55),
-                    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-                );
-                hitbox.scale.set(1, 2.8, 1);
-                group.add(hitbox);
-
-                return group;
+                node.__sprite.color = "gold";
+                node.__sprite.textHeight = cfg.hieroglyph.textHeight;
+                if (typeof insertObelisk === "function") insertObelisk(node.name, node.html_entity);
+            } else {
+                node.__sprite.color = "gold";
+                node.__sprite.textHeight = cfg.entity.hoverTextHeight;
             }
-
-            const sprite = new SpriteText(node.name || '');
-            sprite.font = '16px Rationale';
-            
-            const textColor = node.color;
-            sprite.color = textColor;
-            sprite.textHeight = 11;
-            sprite.position.set(3, 6, 9);
-            
-            sprite.material.depthWrite = false;
-
-            node.__sprite = sprite; 
-            node.__defaultColor = textColor;
-            group.add(sprite);
-
-            const dynamicRadius = Math.max(3, (node.count / 4));
-
-            const visibleMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(dynamicRadius), 
-                new THREE.MeshLambertMaterial({ color: node.color })
-            );
-            group.add(visibleMesh);
-
-            const hitbox = new THREE.Mesh(
-                new THREE.SphereGeometry(dynamicRadius + 8),
-                new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-            );
-            group.add(hitbox);
-
-            return group;
-        })
-        .onNodeClick((node) => {
-            handleNormalClick(node);
-        })
-        let isSimulationStable = false;
-
-// Enable hovers only after ForceAtlas2 finishes its initial layout
-Graph.onEngineStop(() => {
-    isSimulationStable = true;
-});
-
-Graph.onNodeHover(node => {
-    // Ignore hover events while the simulation is actively moving nodes
-    if (!isSimulationStable) return;
-
-    if (highlightedNode && highlightedNode.__sprite) {
-        if (highlightedNode.group !== "Hieroglyph") {
-            highlightedNode.__sprite.color = highlightedNode.__defaultColor || '#475569';
-            highlightedNode.__sprite.textHeight = 12;
-        } else {
-            highlightedNode.__sprite.textHeight = 110; 
         }
-    }
 
-    if (node && node.__sprite) {
-        if (node.group === "Hieroglyph") {
-            const isConnectedToGold = Graph.graphData().links.some(link => {
-                const sId = typeof link.source === 'object' ? link.source.id : link.source;
-                const tId = typeof link.target === 'object' ? link.target.id : link.target;
-                return (sId === node.id || tId === node.id) && link.isGold;
-            }) || node.isGold;
-            node.__sprite.textHeight = isConnectedToGold ? 110 : 110; 
-            node.__sprite.color = isConnectedToGold ? 'gold' : 'gold';
-            insertObelisk(node.name, node.html_entity);
-        } else {
-            node.__sprite.color = 'gold';
-            node.__sprite.textHeight = 17;
+        highlightedNode = node;
+        highlightedNodes.clear();
+        highlightedLinks.clear();
+
+        if (node) {
+            highlightedNodes.add(node);
+            Graph.graphData().links.forEach(link => {
+                const sId = typeof link.source === "object" ? link.source.id : link.source;
+                const tId = typeof link.target === "object" ? link.target.id : link.target;
+                if (sId === node.id || tId === node.id) {
+                    highlightedLinks.add(link);
+                    if (typeof link.source === "object") highlightedNodes.add(link.source);
+                    if (typeof link.target === "object") highlightedNodes.add(link.target);
+                }
+            });
         }
-    }
-
-    highlightedNode = node;
-    highlightedNodes.clear();
-    highlightedLinks.clear();
-
-    if (node) {
-        highlightedNodes.add(node);
-
-        Graph.graphData().links.forEach(link => {
-            const sourceId = typeof link.source === 'object' ? link.source.id : link.source;
-            const targetId = typeof link.target === 'object' ? link.target.id : link.target;
-
-            if (sourceId === node.id || targetId === node.id) {
-                highlightedLinks.add(link);
-                if (typeof link.source === 'object') highlightedNodes.add(link.source);
-                if (typeof link.target === 'object') highlightedNodes.add(link.target);
-            }
-        });
-    }
 
         Graph
-                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'lightseagreen' : 'whitesmoke')))
-                .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08))
-        })
-        .linkColor("whitesmoke")
-        .linkWidth(.08)
-        .linkOpacity(link => link.isGold ? 1 : 0.07);
+            .linkColor(link =>
+                highlightedLinks.has(link) ? "gold" :
+                link.isGold ? "gold" :
+                link.isTargetSource ? "cyan" :
+                "whitesmoke"
+            )
+            .linkWidth(link => (highlightedLinks.has(link) || link.isGold || link.isTargetSource) ? 3 : 0.08);
+    });
+}
 
-    Graph.d3Force('charge').strength(-222);
-    Graph.d3Force('link').distance(777);
-    Graph.d3Force('center').strength(0.888);
-    Graph.cooldownTime(3333);
+function bindSceneRaycaster(container) {
+    const sceneEl = container.querySelector("a-scene");
+    if (!sceneEl) return;
 
-    const sceneEl = container.querySelector('a-scene');
+    const bind = () => {
+        setTimeout(() => {
+            window.dispatchEvent(new Event("resize"));
+            enableMouseRaycaster(sceneEl);
+        }, 100);
+    };
 
-    if (sceneEl) {
-        const bindRaycaster = () => {
-            setTimeout(() => {
-                window.dispatchEvent(new Event('resize'));
-                enableMouseRaycaster(sceneEl);
-            }, 100);
-        };
+    if (sceneEl.hasLoaded) bind();
+    else sceneEl.addEventListener("loaded", bind, { once: true });
+}
 
-        if (sceneEl.hasLoaded) {
-            bindRaycaster();
-        } else {
-            sceneEl.addEventListener('loaded', bindRaycaster);
-        }
-    }
+function bindDragTapGuard(container) {
+    let startX = 0, startY = 0, hasDragged = false;
+    const THRESHOLD = 10;
 
-
-    // --- DRAG VS TAP DISTANCE THRESHOLD FIX ---
-    let pointerDownX = 0;
-    let pointerDownY = 0;
-    let hasDragged = false;
-    const DRAG_THRESHOLD = 10; // Pixels of movement allowed before considering it a drag/pan
-
-    container.addEventListener('pointerdown', (e) => {
-        pointerDownX = e.clientX;
-        pointerDownY = e.clientY;
+    container.addEventListener("pointerdown", e => {
+        startX = e.clientX;
+        startY = e.clientY;
         hasDragged = false;
     }, { passive: true });
 
-    container.addEventListener('pointermove', (e) => {
-        if (!hasDragged && (pointerDownX !== 0 || pointerDownY !== 0)) {
-            const dx = Math.abs(e.clientX - pointerDownX);
-            const dy = Math.abs(e.clientY - pointerDownY);
-            if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
-                hasDragged = true;
-            }
+    container.addEventListener("pointermove", e => {
+        if (!hasDragged && (Math.abs(e.clientX - startX) > THRESHOLD || Math.abs(e.clientY - startY) > THRESHOLD)) {
+            hasDragged = true;
         }
     }, { passive: true });
 
-    // Intercept clicks/taps on the graph canvas renderer to cancel if user panned
-    const rendererDom = container.querySelector('canvas') || container;
-    rendererDom.addEventListener('click', (e) => {
+    const target = container.querySelector("canvas") || container;
+    target.addEventListener("click", e => {
         if (hasDragged) {
             e.stopImmediatePropagation();
             e.preventDefault();
@@ -417,103 +444,64 @@ Graph.onNodeHover(node => {
     }, true);
 }
 
-function isMobileDevice() {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    // Check common mobile device strings
-    const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
-    // Also check for modern touch-enabled iPads (iOS 13+ reporting as MacIntel)
-    const isTouchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-    
-    return mobileRegex || isTouchMac;
-}
-
-function graphRenderAR(selector) {
-    const container = document.querySelector(selector);
-    if (!container) return;
-
-    if (container.clientWidth === 0 || container.clientHeight === 0) {
-        requestAnimationFrame(() => graphRenderAR(selector));
+function renderForceGraph(selector, cfg) {
+    const Factory = cfg.factory();
+    if (!Factory) {
+        if (cfg !== GRAPH_MODE_CONFIG.vr) graphRenderVR(selector);
         return;
     }
 
-    assertScrollPause();
+    const container = waitForNonZeroContainer(selector, () => renderForceGraph(selector, cfg));
+    if (!container) return;
 
-    // Uses ForceGraphAR instead of ForceGraphVR
-    const Graph = ForceGraphAR()(container)
+    if (typeof assertScrollPause === "function") assertScrollPause();
+
+    const Graph = Factory()(container)
         .width(container.clientWidth)
         .height(container.clientHeight)
+        .backgroundColor(cfg.backgroundColor)
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
-        .backgroundColor('transparent') // AR usually benefits from a transparent background
         .nodeRelSize(7)
         .nodeLabel("")
         .nodeColor(d => d.color)
-        .nodeThreeObject(node => {
-            const group = new THREE.Group();
+        .nodeThreeObject(node => (
+            node.group === "Hieroglyph"
+                ? createHieroglyphObject(node, Graph.graphData().links, cfg.hieroglyph)
+                : createEntityObject(node, cfg.entity)
+        ))
+        .onNodeClick(node => handleNormalClick(node))
+        .linkColor(link => (link.isGold ? "gold" : (link.isTargetSource ? "cyan" : "whitesmoke")))
+        .linkWidth(link => (link.isGold || link.isTargetSource) ? 3 : 0.08)
+        .linkDirectionalParticleColor("#007BFF")
+        .linkOpacity(cfg.linkOpacity);
 
-            if (node.group === "Hieroglyph") {
-                const sprite = new SpriteText(node.html_entity || '');
-                sprite.font = '360px Noto Sans Egyptian Hieroglyphs';
-                sprite.color = node.color || 'goldenrod';
-                sprite.textHeight = 100; 
-                sprite.position.set(0, 0, 0); 
-                sprite.padding = 45;
-                sprite.material.depthWrite = false;
-                sprite.renderOrder = 999;
+    Graph.d3Force("charge").strength(cfg.forces.charge);
+    Graph.d3Force("link").distance(cfg.forces.linkDistance);
+    Graph.d3Force("center").strength(cfg.forces.center);
+    if (Graph.cooldownTime) Graph.cooldownTime(cfg.forces.cooldownTime);
 
-                node.__sprite = sprite;
-                group.add(sprite);
+    if (cfg.enableHover && typeof Graph.onNodeHover === "function") {
+        bindHoverHighlights(Graph, cfg);
+    }
+    if (cfg.enableDragGuard) {
+        bindDragTapGuard(container);
+    }
 
-                const hitbox = new THREE.Mesh(
-                    new THREE.SphereGeometry(18),
-                    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-                );
-                group.add(hitbox);
-                return group;
-            }
+    bindSceneRaycaster(container);
+    if (typeof cfg.afterMount === "function") cfg.afterMount(Graph);
+}
 
-            const sprite = new SpriteText(node.name || '');
-            sprite.font = '16px Share Tech Mono';
-            sprite.color = node.color;
-            sprite.textHeight = 6;
-            sprite.position.set(3, 6, 9);
-            sprite.material.depthWrite = false;
-            sprite.renderOrder = 999;
-
-            node.__sprite = sprite; 
-            node.__defaultColor = node.color;
-            group.add(sprite);
-
-            const dynamicRadius = Math.max(3, (node.count / 5));
-            const visibleMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(dynamicRadius), 
-                new THREE.MeshLambertMaterial({ color: node.color })
-            );
-            group.add(visibleMesh);
-
-            const hitbox = new THREE.Mesh(
-                new THREE.SphereGeometry(dynamicRadius + 8),
-                new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-            );
-            group.add(hitbox);
-
-            return group;
-        })
-        .onNodeClick((node) => {
-            handleNormalClick(node);
-        });
-
-    Graph.d3Force('charge').strength(-333);
-    Graph.d3Force('link').distance(222);
-    Graph.d3Force('center').strength(0.007);
-    
-    setupMobileFullscreen(Graph);
+function isMobileDevice() {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+    const isTouchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    return mobileRegex || isTouchMac;
 }
 
 function enableMouseRaycaster(sceneEl) {
     const cameraEl = sceneEl.querySelector('[camera]') || (sceneEl.camera && sceneEl.camera.el);
     if (!cameraEl) return;
 
-    // Tag A-Frame entities that wrap graph nodes/objects if present
     const candidates = sceneEl.querySelectorAll('a-entity');
     let taggedCount = 0;
     candidates.forEach((el) => {
@@ -545,32 +533,31 @@ let isRoutingNode = false;
 
 function handleNormalClick(clickedNode) {
     if (isRoutingNode) return;
-    
+
     if (clickedNode) {
         isRoutingNode = true;
-        
+
         const d = clickedNode;
-        const routeMap = { 
-            "Source": "source", 
-            "Author": "author", 
-            "Class": "class", 
-            "Publisher": "publisher", 
-            "Find Source": "source", 
-            "Find Author": "author", 
-            "Find Class": "class", 
+        const routeMap = {
+            "Source": "source",
+            "Author": "author",
+            "Class": "class",
+            "Publisher": "publisher",
+            "Find Source": "source",
+            "Find Author": "author",
+            "Find Class": "class",
             "Find Publisher": "publisher",
             "Hieroglyph": "hieroglyph"
         };
         const label = routeMap[d.group] || d.group.toLowerCase();
-        
+
         exitFullscreenIfActive();
-        if(label === "hieroglyph"){
+        if (label === "hieroglyph") {
             processAbacus(d);
-        }
-        else{
+        } else {
             TEMPEST.route(`#node?label=${label}&uuid=${d.id}`);
         }
-        
+
         setTimeout(() => {
             isRoutingNode = false;
         }, 300);

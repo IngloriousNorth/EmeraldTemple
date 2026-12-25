@@ -2210,10 +2210,6 @@ div.upload{
     text-align:center;
   }
 
-  .node_graph{
-    display:none;
-  }
-
   .dataTable thead th:first-child{
     text-align:right !Important;
   }
