@@ -358,7 +358,7 @@ aside input::placeholder, aside input{
 }
 
 .torrents_graph, .node_graph{
-  height:100% !important;
+  height:calc(100% - 88px) !important;
   display:none;
   width:100%;
   position:absolute;
