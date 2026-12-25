@@ -255,7 +255,7 @@ function initializeTorrents(table ,cb) {
             that.css("color", "darkgoldenrod");
         },2360);
         
-        if(client.get(d.infoHash))
+        if(client.get(d.infohash))
             client.remove(d.infohash);
 
         assertHero(d);
