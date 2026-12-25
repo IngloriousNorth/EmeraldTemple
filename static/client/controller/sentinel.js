@@ -52,6 +52,8 @@ function processGlyph(){
 	  if(!aten)
 	  	return
 
+    console.info(aten);
+    $("#hieroglyph").html(aten._fields[0].properties.hieroglyph)
       //insertObelisk({name : aten._fields[0].properties.name, html_entity : aten._fields[0].properties.html_entity});
       //processForce();
 
@@ -62,5 +64,6 @@ function processAbacus(d){
   $.post("/abacus/" + TEMPEST.paramREC().uuid, {aten : d.name}, function(){
     initializeGraph();
     processGlyph();
+
   });
 }
