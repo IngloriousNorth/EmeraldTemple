@@ -1,11 +1,11 @@
 function assertOutput(infoHash){
     //add #output_infoHash div, controlled by hero.js
-    $(".output").hide();  
+    //$(".output").hide();  
 
     const prim = $("#output_" + infoHash).length;
 
     if(prim){
-        $("#output_" + infoHash).show();
+        //$("#output_" + infoHash).show();
     }
     else{
         $("div.webtorrent").remove(".output");
@@ -13,7 +13,7 @@ function assertOutput(infoHash){
         $(output).attr("id", "output_" + infoHash);
         $(output).addClass("output");
         $("div.webtorrent").append(output);
-        $(output).show();
+        //$(output).show();
     }
     
 }
@@ -30,38 +30,36 @@ function assertFile(file, infoHash, index) {
     $container = $("<div class='file-entry' style='margin-bottom: 25px;'></div>").attr("id", fileContainerId);
     $("#output_" + infoHash).append($container);
     
-    if (heroInfoHash === infoHash) {
-        const containerNode = document.getElementById(fileContainerId);
-        (async () => {
-            try {
-                const blob = await file.blob();
-                const url = URL.createObjectURL(blob);
-                let element;
-                const fileName = file.name.toLowerCase();
+    const containerNode = document.getElementById(fileContainerId);
+    (async () => {
+        try {
+            const blob = await file.blob();
+            const url = URL.createObjectURL(blob);
+            let element;
+            const fileName = file.name.toLowerCase();
 
-                if (fileName.endsWith('.pdf')) {
-                    element = document.createElement('embed');
-                    element.type = 'application/pdf';
-                } else if (fileName.match(/\.(mp4|webm|ogg|mkv)$/)) {
-                    element = document.createElement('video');
-                    element.controls = true;
-                } else if (fileName.match(/\.(mp3|flac|wav)$/)) {
-                    element = document.createElement('audio');
-                    element.controls = true;
-                } else if (fileName.match(/\.(jpg|jpeg|png|gif)$/)) {
-                    element = document.createElement('img');
-                }
-
-                if (element) {
-                    element.src = url;
-                    element.style.width = '100%';
-                    containerNode.appendChild(element);
-                }
-            } catch (err) {
-                console.error("Media render failed:", err);
+            if (fileName.endsWith('.pdf')) {
+                element = document.createElement('embed');
+                element.type = 'application/pdf';
+            } else if (fileName.match(/\.(mp4|webm|ogg|mkv)$/)) {
+                element = document.createElement('video');
+                element.controls = true;
+            } else if (fileName.match(/\.(mp3|flac|wav)$/)) {
+                element = document.createElement('audio');
+                element.controls = true;
+            } else if (fileName.match(/\.(jpg|jpeg|png|gif)$/)) {
+                element = document.createElement('img');
             }
-        })();
-    }
+
+            if (element) {
+                element.src = url;
+                element.style.width = '100%';
+                containerNode.appendChild(element);
+            }
+        } catch (err) {
+            console.error("Media render failed:", err);
+        }
+    })();
 
     
     if (!document.getElementById(statusId)) {
