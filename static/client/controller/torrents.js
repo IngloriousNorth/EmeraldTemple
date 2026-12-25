@@ -69,7 +69,7 @@ function initializeTorrents(table ,cb) {
         order: [[ 4, "desc" ]],
         processing: true,
         scroller :true,
-        scrollY: 'calc(100vh - 220px)',
+        scrollY: 'calc(100vh - 256px)',
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
