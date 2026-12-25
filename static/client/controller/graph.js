@@ -523,10 +523,7 @@ function renderForceGraph(selector, cfg) {
 }
 
 function isMobileDevice() {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
-    const isTouchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-    return mobileRegex || isTouchMac;
+    return $(window).width() < 1080;
 }
 
 function enableMouseRaycaster(sceneEl) {
