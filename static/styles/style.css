@@ -1420,7 +1420,7 @@ h1{
     height: 100% !important;
     max-width: none !important;
     max-height: none !important;
-    
+
 }
 
 h1 a, h1 a:visited{
@@ -2218,6 +2218,7 @@ div.upload{
   }
 
  h1, h1 a, h1 a :visited{
+    display:none;
     position:fixed;
     top:7px;
     margin:0 auto;
