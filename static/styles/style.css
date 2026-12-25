@@ -83,14 +83,14 @@ aside{
   z-index:9998;
   border-right:24px solid gold;
   border-left:24px solid gold;
-  border-top:47px solid #CDCDCD;
+  border-top:45px solid #CDCDCD;
   border-collapse:collapse;
 }
 
 #hieroglyph{
   position:fixed;
   left:281px;
-  top:7px;
+  top:0px;
   width:27px;
   display:block;
   margin:0;
@@ -106,7 +106,7 @@ aside{
   color:whitesmoke;
   text-decoration:none;
   font-family:"Noto Sans Egyptian Hieroglyphs", system-ui;
-  font-size:40px;
+  font-size:37px !important;
 }
 
 .selectArea select {
@@ -158,7 +158,7 @@ aside input::placeholder, aside input{
 
 .glyphs{
   position:relative;
-  top:20px;
+  top:21px;
   color:silver;
   text-align:center;
   display:block;
@@ -198,6 +198,7 @@ aside input::placeholder, aside input{
 
 .tabs input{
   width:199px !important;
+  height:33px !important;
   text-align:center;
   display:block;
   background-color:lightcyan !important;
@@ -331,7 +332,7 @@ aside input::placeholder, aside input{
   right:0px;
   font-weight:bold;
   position:fixed !important;
-  top:-3px;
+  top:0;
   width:27px;
   display:block;
   text-align:center;
@@ -388,7 +389,7 @@ aside input::placeholder, aside input{
 .a-enter-vr-button, .a-enter-ar-button{
   position: fixed !important;
   bottom: 88px !important;
-  right: 0px !important;
+  right: 27px !important;
   z-index: 9999 !important;
 }
 
@@ -662,6 +663,13 @@ header{
 .dt-container{
   position:relative;
   z-index:9997;
+}
+
+.dataTable{
+  border-left:6px solid WHITESMOKE !important;
+  border-right:6px solid WHITESMOKE !important;;
+  box-shadow:7px 7px 7px #000000;
+
 }
 
 .adv-modal-body {
@@ -1060,7 +1068,7 @@ input{
 }
 
 .ui-autocomplete .ui-menu-item {
-  background-color: lightseagreen;
+  background-color: goldenrod;
   text-align: justify;
   font-size: 19px;
   padding: 0px;
@@ -1414,7 +1422,7 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  padding-top:9px;
+  padding-top:13px;
   border-bottom:4px solid seagreen;
   width:240px;
   z-index:9999;
@@ -1885,10 +1893,10 @@ header{
   color:dimgray;
   text-shadow:2px 2px darkgoldenrod;
   font-size:18px;
-  padding-top:10px;
+  padding-top:7px;
   position:relative;
   z-index:5;
-  padding-bottom:10px;
+  padding-bottom:7px;
   font-family:"Cinzel Decorative", system-ui !important;
 
 }
@@ -1915,6 +1923,7 @@ table.dataTable tr.dtrg-group th{
 .dt-container{
   margin:0px 27px 0px 27px;
 }
+
 
 
 .tableHeading, .tableHeading a{

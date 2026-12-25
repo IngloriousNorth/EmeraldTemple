@@ -445,7 +445,6 @@ function seedUploadFiles(fileList) {
 		fileList[0].arrayBuffer().then(function (buf) {
 			var bytes = new Uint8Array(buf);
 			uploadModel.torrent.rawBytes = bytes;
-			uploadModel.torrent.hex = hex(bytes);
 
 			var wt = resolveWebTorrentClient();
 			if (!wt) {
