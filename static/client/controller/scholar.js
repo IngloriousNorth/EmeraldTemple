@@ -9,7 +9,7 @@ function processHiero(hero){
 
         TEMPEST.route(routeURL);
 
-        $(".output").hide();
-        $("#output_" + $selected.data("infohash")).show();
+        //$(".output").hide();
+        //$("#output_" + $selected.data("infohash")).show();
         assertProgress();
 }

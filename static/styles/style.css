@@ -83,7 +83,7 @@ aside{
   z-index:9998;
   border-right:24px solid gold;
   border-left:24px solid gold;
-  border-top:37px solid #000000;
+  border-top:47px solid #CDCDCD;
   border-collapse:collapse;
 }
 
@@ -200,7 +200,7 @@ aside input::placeholder, aside input{
   width:199px !important;
   text-align:center;
   display:block;
-  background-color:dimgray !important;
+  background-color:lightcyan !important;
   border-radius:5px;
   border:1px dotted cyan;
   margin:0 auto;
@@ -1415,10 +1415,10 @@ h1 a, h1 a:visited{
   letter-spacing:7px;
   display:block;
   padding-top:9px;
-  border-bottom:3px solid silver;
+  border-bottom:4px solid seagreen;
   width:240px;
   z-index:9999;
-  height:33px !important;
+  height:45px !important;
   overflow:hidden;
   margin:0 auto;
   font-family:"Cinzel Decorative", system-ui !important;
@@ -1674,7 +1674,7 @@ a.TEMPEST:hover{
 }
 
 .ui-menu .ui-menu-item-wrapper.ui-state-active {
-    background: palegoldenrod !important;
+    background: #000000 !important;
     font-weight:italic !important;
     color:gold !important; /* Adjust text color for readability */
 }

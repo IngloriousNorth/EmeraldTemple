@@ -61,9 +61,7 @@ const config = {
 
                 $.get(`/aten/${TEMPEST.paramREC().uuid}`, function(data){
                     $("#hieroglyph").html(data.aten._fields[0].properties.html_entity);
-                })
-                
-                
+                })                
 
             }
         },
@@ -171,6 +169,8 @@ function go() {
             $(".ui-autocomplete").hide();
         },333)
         //$("h2 span a").hide();
+
+        $('.a-enter-vr-button, .a-enter-ar-button').remove();
        
     })
 

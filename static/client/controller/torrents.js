@@ -233,22 +233,6 @@ function initializeTorrents(table ,cb) {
         });
     });
 
-    $(document).off("click", ".copy-citation-btn").on("click", ".copy-citation-btn", function(e) {
-      e.stopPropagation();
-      const uuid = $(this).data("uuid");
-      const $btn = $(this);
-      
-      // Extract clean text content from the citation element
-      const textToCopy = $("#edition_" + uuid + "_field").text().trim();
-
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        // Visual indicator feedback (turns green briefy)
-        $btn.css("color", "#50C777");
-        setTimeout(() => $btn.css("color", "#a0a0a0"), 1200);
-      }).catch(err => {
-        console.error("Failed to copy citation: ", err);
-      });
-    });
     $(document).off("click", "a.webtorrent").on("click", "a.webtorrent", function(e) {
         e.preventDefault();
         const d = this.dataset;
@@ -271,7 +255,8 @@ function initializeTorrents(table ,cb) {
             that.css("color", "darkgoldenrod");
         },2360);
         
-        client.remove(d.infohash);
+        if(client.get(d.infoHash))
+            client.remove(d.infohash);
 
         assertHero(d);
     });
