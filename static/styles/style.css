@@ -218,7 +218,7 @@ aside input::placeholder, aside input{
 
 .tabs li a{
   display:block;
-  margin-top:13px;
+  margin-top:10px;
 }
 
 .tabs input{
@@ -361,7 +361,8 @@ aside input::placeholder, aside input{
   height:calc(100% - 88px) !important;
   display:none;
   width:100%;
-  position:absolute;
+  top:0;
+  position:fixed;
   background-color:lightgoldenrodyellow;
   z-index:1 !important;
 }
