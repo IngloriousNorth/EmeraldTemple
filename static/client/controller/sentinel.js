@@ -52,7 +52,6 @@ function processGlyph(){
 	  if(!aten)
 	  	return
 
-    console.info(aten);
     if(data.aten._fields[0])
       $("#hieroglyph").html(aten._fields[0].properties.hieroglyph)
       //insertObelisk({name : aten._fields[0].properties.name, html_entity : aten._fields[0].properties.html_entity});

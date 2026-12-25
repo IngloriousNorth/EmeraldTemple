@@ -400,7 +400,6 @@ function getWebseedRootUrl(webseed) {
 
 function assertTr(record, edition_torrent, apaHtml){
   if(edition_torrent.torrent){
-    console.log(edition_torrent.torrent.properties.name)
     const cleanApa = apaHtml.replace(/<[^>]*>?/gm, '');
     var tr = "<tr>";
     tr += "<td>" + edition_torrent.torrent.properties.media + "<br>" + edition_torrent.torrent.properties.format + "<br>" + (edition_torrent.torrent.properties.res !== "N/A" ? edition_torrent.torrent.properties.res : "") + "</td>";     /*   tr +=
