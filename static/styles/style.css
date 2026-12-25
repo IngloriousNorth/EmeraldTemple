@@ -2218,13 +2218,12 @@ div.upload{
   }
 
  h1, h1 a, h1 a :visited{
-    display:none;
     position:fixed;
     top:7px;
     margin:0 auto;
     text-align:left !important;
     left:40px;
-    z-index:9999;
+    z-index:9998;
     font-size:27px;
     text-align:center;
   }
