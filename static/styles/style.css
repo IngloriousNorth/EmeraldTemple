@@ -2229,10 +2229,6 @@ div.upload{
     text-align:center;
   }
 
-  .dataTable thead th:first-child{
-    text-align:right !Important;
-  }
-
   aside select:first-child{
     margin-top:14px;
   }
