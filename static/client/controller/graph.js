@@ -401,7 +401,33 @@ function bindHoverHighlights(Graph, cfg) {
                 "whitesmoke"
             )
             .linkWidth(link => (highlightedLinks.has(link) || link.isGold || link.isTargetSource) ? 3 : 0.08);
+
     });
+}
+
+const VR_BTN_SELECTOR = [
+  ".a-enter-vr-button",
+  ".a-enter-vr",
+  ".a-enter-ar-button",
+  ".a-enter-ar",
+  "button[title*='VR' i]",
+  "[class*='vr-button' i]"
+].join(", ");
+
+function moveVrButtonToTopOfDom(graphSelector = ".node_graph") {
+  const graphEl = document.querySelector(graphSelector);
+  const vrBtn =
+    (graphEl && graphEl.querySelector(VR_BTN_SELECTOR)) ||
+    document.querySelector(VR_BTN_SELECTOR);
+
+  if (!vrBtn) return null;
+
+  // Re-insert at the very top of <body> (idempotent)
+  if (document.body.firstElementChild !== vrBtn) {
+    document.body.prepend(vrBtn);
+  }
+
+  return vrBtn;
 }
 
 function bindSceneRaycaster(container) {
@@ -489,6 +515,11 @@ function renderForceGraph(selector, cfg) {
 
     bindSceneRaycaster(container);
     if (typeof cfg.afterMount === "function") cfg.afterMount(Graph);
+
+    setTimeout(function(){
+        moveVrButtonToTopOfDom();
+
+    },500)
 }
 
 function isMobileDevice() {

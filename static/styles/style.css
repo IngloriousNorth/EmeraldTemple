@@ -385,7 +385,7 @@ aside input::placeholder, aside input{
   position:relative;
 }
 
-.node_graph .a-enter-vr-button{
+.a-enter-vr-button, .a-enter-ar-button{
   position: fixed !important;
   bottom: 88px !important;
   right: 0px !important;
@@ -894,7 +894,6 @@ thead tr{
 .dataTable{
   margin-left:0px;
 }
-
 
 
 header img{
@@ -2445,7 +2444,13 @@ div.TEMPEST.webtorrent{
     padding:13px 0px 13px 0px;
 
   }
-  
+
+
+  #hieroglyph{
+    left:0px;
+    top:37px;
+  }
+
   .mobile_tabs li a{
       font-size:21px;
       padding:13px 0px 13px 0px;
