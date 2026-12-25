@@ -67,7 +67,7 @@ q:before, q:after {
 
 /*SHOE ON HEAD*/
 footer{
-  border-top:4px solid seagreen !important;
+  border-top:4px solid gold !important;
   position:fixed;
   z-index:999;
   background:linear-gradient(90deg, lightgoldenrodyellow, palegoldenrod, goldenrod, darkgoldenrod, gold) !important;
