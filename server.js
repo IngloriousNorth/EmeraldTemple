@@ -1635,9 +1635,9 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
               'class IN $classes | MERGE (c:Class {name : class}) ' +
               'ON CREATE SET c.uuid = randomUUID(), c.snatches = toFloat(0) ' +
               'MERGE (s)<-[:TAGS]-(c) ' + 
-            ') ' +
+            ') '
             // 1. Find or create the node based on the UUID provided
-            "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
+            query += "MERGE (e:Edition {uuid: coalesce($edition_uuid, randomUUID())}) "
 
            //empty in dropdown, since coalesce null is not an edition.uuid
             query += 'ON CREATE SET ' +
@@ -1681,7 +1681,15 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
       params["sourceType"] = he.encode(req.body.type)
       params["coverUrl"] = he.encode(req.body.coverUrl)
 
-      var authors = JSON.parse(he.decode(req.body.authors));
+     if(authors && authors.length > 0){
+            authors.forEach(function(author, i){  
+               query += 'WITH s, t ' + 
+              'OPTIONAL MATCH (a:Author {uuid : $authorUUID' + i + '}) ' +
+              'WITH s, a, t ' + 
+              'MERGE (s)<-[au:AUTHOR]-(a) '
+              params["authorUUID" + i] = author.uuid;
+            })
+       }
 
       query += 'RETURN s.uuid AS uuid, t.infoHash AS infoHash '
       session.run(query , params).then(async data => {

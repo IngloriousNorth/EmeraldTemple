@@ -1264,10 +1264,10 @@ function uploadAutocomplete() {
 			getParams: function (request) { return { term: request.term }; },
 			formatLabel: function (item) { return toTitleCase(decodeEntities(decodeEntities(item.label))); }
 		},
-		"darkviolet",
+		"palevioletred",
 		"bold",
 		function (_event, ui, $input) {
-			$input.val(ui.item.label).css("color", "darkviolet").trigger("change");
+			$input.val(ui.item.label).css("color", "palevioletred").trigger("change");
 			uploadModel.edition.edition_publisher = ui.item.label;
 			return false;
 		}

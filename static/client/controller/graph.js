@@ -205,7 +205,7 @@ const GRAPH_MODE_CONFIG = {
     vr: {
         factory: () => (typeof ForceGraphVR === "function" ? ForceGraphVR : null),
         backgroundColor: "lightgoldenrodyellow",
-        forces: { charge: -222, linkDistance: 777, center: 0.888, cooldownTime: 3333 },
+        forces: { charge: -100, linkDistance: 333, center: 0.087, cooldownTime: 1777 },
         hieroglyph: {
             font: "bold 128px Noto Sans Egyptian Hieroglyphs",
             textHeight: 110,
@@ -382,7 +382,8 @@ function bindHoverHighlights(Graph, cfg) {
 
         if (node) {
             highlightedNodes.add(node);
-            Graph.graphData().links.forEach(link => {
+            const currentLinks = (typeof Graph.graphData === "function" && Graph.graphData() && Graph.graphData().links) || Obelisk.links || [];
+            currentLinks.forEach(link => {
                 const sId = typeof link.source === "object" ? link.source.id : link.source;
                 const tId = typeof link.target === "object" ? link.target.id : link.target;
                 if (sId === node.id || tId === node.id) {
@@ -393,15 +394,17 @@ function bindHoverHighlights(Graph, cfg) {
             });
         }
 
-        Graph
-            .linkColor(link =>
+        if (typeof Graph.linkColor === "function") {
+            Graph.linkColor(link =>
                 highlightedLinks.has(link) ? "gold" :
                 link.isGold ? "gold" :
                 link.isTargetSource ? "cyan" :
                 "whitesmoke"
-            )
-            .linkWidth(link => (highlightedLinks.has(link) || link.isGold || link.isTargetSource) ? 3 : 0.08);
-
+            );
+        }
+        if (typeof Graph.linkWidth === "function") {
+            Graph.linkWidth(link => (highlightedLinks.has(link) || link.isGold || link.isTargetSource) ? 3 : 0.08);
+        }
     });
 }
 
@@ -422,7 +425,6 @@ function moveVrButtonToTopOfDom(graphSelector = ".node_graph") {
 
   if (!vrBtn) return null;
 
-  // Re-insert at the very top of <body> (idempotent)
   if (document.body.firstElementChild !== vrBtn) {
     document.body.prepend(vrBtn);
   }
@@ -470,6 +472,13 @@ function bindDragTapGuard(container) {
     }, true);
 }
 
+function callGraphMethod(Graph, method, ...args) {
+    if (Graph && typeof Graph[method] === "function") {
+        return Graph[method](...args);
+    }
+    return undefined;
+}
+
 function renderForceGraph(selector, cfg) {
     const Factory = cfg.factory();
     if (!Factory) {
@@ -482,29 +491,51 @@ function renderForceGraph(selector, cfg) {
 
     if (typeof assertScrollPause === "function") assertScrollPause();
 
-    const Graph = Factory()(container)
-        .width(container.clientWidth)
-        .height(container.clientHeight)
-        .backgroundColor(cfg.backgroundColor)
-        .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
-        .nodeRelSize(7)
-        .nodeLabel("")
-        .nodeColor(d => d.color)
-        .nodeThreeObject(node => (
-            node.group === "Hieroglyph"
-                ? createHieroglyphObject(node, Graph.graphData().links, cfg.hieroglyph)
-                : createEntityObject(node, cfg.entity)
-        ))
-        .onNodeClick(node => handleNormalClick(node))
-        .linkColor(link => (link.isGold ? "gold" : (link.isTargetSource ? "cyan" : "whitesmoke")))
-        .linkWidth(link => (link.isGold || link.isTargetSource) ? 3 : 0.08)
-        .linkDirectionalParticleColor("#007BFF")
-        .linkOpacity(cfg.linkOpacity);
+    const Graph = Factory()(container);
 
-    Graph.d3Force("charge").strength(cfg.forces.charge);
-    Graph.d3Force("link").distance(cfg.forces.linkDistance);
-    Graph.d3Force("center").strength(cfg.forces.center);
-    if (Graph.cooldownTime) Graph.cooldownTime(cfg.forces.cooldownTime);
+    callGraphMethod(Graph, "width", container.clientWidth);
+    callGraphMethod(Graph, "height", container.clientHeight);
+    if (cfg.backgroundColor && cfg.backgroundColor !== "transparent") {
+        callGraphMethod(Graph, "backgroundColor", cfg.backgroundColor);
+    }
+
+    const dataResult = callGraphMethod(Graph, "graphData", { nodes: Obelisk.nodes, links: Obelisk.links });
+    const graphLinks =
+        (dataResult && Array.isArray(dataResult.links) && dataResult.links) ||
+        (typeof Graph.graphData === "function" && Graph.graphData() && Graph.graphData().links) ||
+        Obelisk.links ||
+        [];
+
+    callGraphMethod(Graph, "nodeRelSize", 7);
+    callGraphMethod(Graph, "nodeLabel", "");
+    callGraphMethod(Graph, "nodeColor", d => d.color);
+    callGraphMethod(Graph, "nodeThreeObject", node => (
+        node.group === "Hieroglyph"
+            ? createHieroglyphObject(node, graphLinks, cfg.hieroglyph)
+            : createEntityObject(node, cfg.entity)
+    ));
+    callGraphMethod(Graph, "onNodeClick", node => handleNormalClick(node));
+    callGraphMethod(Graph, "linkColor", link => (link.isGold ? "gold" : (link.isTargetSource ? "cyan" : "whitesmoke")));
+    callGraphMethod(Graph, "linkWidth", link => (link.isGold || link.isTargetSource) ? 3 : 0.08);
+    callGraphMethod(Graph, "linkDirectionalParticleColor", "#007BFF");
+    callGraphMethod(Graph, "linkOpacity", cfg.linkOpacity);
+
+    const chargeForce = callGraphMethod(Graph, "d3Force", "charge");
+    if (chargeForce && typeof chargeForce.strength === "function") {
+        chargeForce.strength(cfg.forces.charge);
+    }
+
+    const linkForce = callGraphMethod(Graph, "d3Force", "link");
+    if (linkForce && typeof linkForce.distance === "function") {
+        linkForce.distance(cfg.forces.linkDistance);
+    }
+
+    const centerForce = callGraphMethod(Graph, "d3Force", "center");
+    if (centerForce && typeof centerForce.strength === "function") {
+        centerForce.strength(cfg.forces.center);
+    }
+
+    callGraphMethod(Graph, "cooldownTime", cfg.forces.cooldownTime);
 
     if (cfg.enableHover && typeof Graph.onNodeHover === "function") {
         bindHoverHighlights(Graph, cfg);
@@ -516,10 +547,9 @@ function renderForceGraph(selector, cfg) {
     bindSceneRaycaster(container);
     if (typeof cfg.afterMount === "function") cfg.afterMount(Graph);
 
-    setTimeout(function(){
+    setTimeout(function() {
         moveVrButtonToTopOfDom();
-
-    },500)
+    }, 500);
 }
 
 function isMobileDevice() {

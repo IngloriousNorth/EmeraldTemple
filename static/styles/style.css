@@ -666,8 +666,8 @@ header{
 }
 
 .dataTable{
-  border-left:6px solid WHITESMOKE !important;
-  border-right:6px solid WHITESMOKE !important;;
+  border-left:6px solid DARKGOLDenrod !important;
+  border-right:6px solid goldenrod !important;;
   box-shadow:7px 7px 7px #000000;
 
 }
@@ -1422,8 +1422,8 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  padding-top:13px;
-  border-bottom:4px solid seagreen;
+  padding-top:14px;
+  border-bottom:4px solid darkgoldenrod;
   width:240px;
   z-index:9999;
   height:45px !important;

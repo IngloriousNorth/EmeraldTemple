@@ -38,41 +38,45 @@ export default {
       
 
       
-      if(propositional_content.length >= 7){
+      /*if(propositional_content.length >= 7){
         query += weltgeist;
       }
       else{
         query += sentinel;
-      }
+      }*/
 
-      query += `-[:CB_SCRIBE]->(h:Hieroglyph)<-[:CB_SCRIBE]-(n:Class)-[:CB_SCRIBE]->(h2:Hieroglyph)<-[:CB_SCRIBE]-(n2)
-      WHERE (n2:Source OR n2:Author OR n2:Class OR n2:Publisher) 
-            AND s <> n2 
-            AND c <> n2
-            
-          // Bounded schema-aware check: ensures n connects to a valid, non-deleted torrent 
-          // without triggering a global graph explosion.
-          
-        AND (
-            (n2:Source AND (n2)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-            OR 
-            (n2:Class AND (n2)-[:TAGS]->(:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-            OR 
-            (n2:Author AND (n2)-[:AUTHOR]->(:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
-            OR 
-            (n2:Publisher AND (n2)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent{deleted : false}))
-        )
-          
-          WITH n2, count(DISTINCT h2) AS glyphCount
-          ORDER BY glyphCount DESC 
-          LIMIT 256 
-          
-          RETURN n2
-      `;
-    
+      query += `
+          MATCH (n {uuid: $uuid})
+          CALL {
+            WITH n
+            MATCH (n:Source)
+            RETURN n AS seedSource
+            UNION
+            WITH n
+            MATCH (n:Author)-[:AUTHOR]->(seedSource:Source)
+            RETURN seedSource
+            UNION
+            WITH n
+            MATCH (n:Publisher)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(seedSource:Source)
+            RETURN seedSource
+            UNION
+            WITH n
+            MATCH (n:Class)-[:TAGS]->(seedSource:Source)
+            RETURN seedSource
+          }
+          WITH DISTINCT seedSource
+          MATCH (seedSource)<-[:TAGS]-(c:Class)-[:TAGS]->(s:Source)<-[:TAGS]-(c2:Class)-[:TAGS]->(rec:Source)
+          WHERE c2 <> c
+            AND rec <> seedSource
+            AND EXISTS {
+              MATCH (rec)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t:Torrent {deleted: false})
+            }
+          RETURN DISTINCT rec, collect(DISTINCT c2.name) AS sharedClasses
+          LIMIT toInteger(30)
+        `;
 
     const session = driver.session();
-    session.run(query, { notion : propositional_content })
+    session.run(query, { uuid : uuid })
         .then(data => {
           console.log(data.records[0])
             session.close();

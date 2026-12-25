@@ -60,7 +60,8 @@ const config = {
                 processGlyph();
 
                 $.get(`/aten/${TEMPEST.paramREC().uuid}`, function(data){
-                    $("#hieroglyph").html(data.aten._fields[0].properties.html_entity);
+                    if(data.aten._fields[0])
+                        $("#hieroglyph").html(data.aten._fields[0].properties.html_entity);
                 })                
 
             }
