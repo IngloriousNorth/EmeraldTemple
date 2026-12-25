@@ -268,10 +268,6 @@ function graphRenderVR(selector) {
     renderForceGraph(selector, GRAPH_MODE_CONFIG.vr);
 }
 
-function graphRenderAR(selector) {
-    renderForceGraph(selector, GRAPH_MODE_CONFIG.ar);
-}
-
 let highlightedNode = null;
 let highlightedLinks = new Set();
 let highlightedNodes = new Set();
@@ -516,68 +512,6 @@ function renderForceGraph(selector, cfg) {
 
     setTimeout(function(){
         moveVrButtonToTopOfDom();
-        let cachedVrSupported = null;
-
-        async function detectVrSupport() {
-          if (cachedVrSupported !== null) return cachedVrSupported;
-          if (typeof navigator === "undefined" || !navigator.xr || !navigator.xr.isSessionSupported) {
-            cachedVrSupported = false;
-            return false;
-          }
-          try {
-            cachedVrSupported = await navigator.xr.isSessionSupported("immersive-vr");
-          } catch (_) {
-            cachedVrSupported = false;
-          }
-          return cachedVrSupported;
-        }
-
-        function toggleGraphFullscreen(selector = ".node_graph") {
-          const el = document.querySelector(selector);
-          if (!el) return;
-
-          const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-          if (fsEl) {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            return;
-          }
-
-          if (el.requestFullscreen) {
-            el.requestFullscreen().catch(() => el.classList.toggle("is-pseudo-fullscreen"));
-          } else if (el.webkitRequestFullscreen) {
-            el.webkitRequestFullscreen();
-          } else {
-            el.classList.toggle("is-pseudo-fullscreen");
-          }
-        }
-
-        function bindVrOrFullscreenButton(graphSelector = ".node_graph") {
-          // Kick off async detection once so the cached value is ready on tap
-          detectVrSupport();
-
-          const graphEl = document.querySelector(graphSelector);
-          const btn =
-            (graphEl && graphEl.querySelector(".a-enter-vr-button, .a-enter-vr")) ||
-            document.querySelector(".a-enter-vr-button, .a-enter-vr");
-          if (!btn || btn.dataset.vrInterceptBound) return;
-
-          btn.dataset.vrInterceptBound = "true";
-          btn.addEventListener(
-            "click",
-            (e) => {
-              const canUseVr = cachedVrSupported === true && !isMobileDevice();
-              if (canUseVr) return; // let A-Frame handle enterVR()
-
-              e.preventDefault();
-              e.stopImmediatePropagation();
-              toggleGraphFullscreen(graphSelector);
-            },
-            true
-          );
-        }
-
-        bindVrOrFullscreenButton();
     },500)
 }
 
