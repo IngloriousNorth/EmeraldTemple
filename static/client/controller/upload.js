@@ -316,6 +316,7 @@ function ensureUploadModal() {
 }
 
 function openUploadModal(overrideUuid) {
+	resetUpload();
 	var modal = ensureUploadModal();
 	var selectedUuid = overrideUuid || undefined;
 
@@ -945,10 +946,10 @@ function loadSourceForUploadModal(sourceUuid) {
 				if (selectedVal !== "new" && selectedIndex > 0) {
 					var targetEdition = editionsList[selectedIndex - 1] || {};
 					uploadModel.edition.edition_uuid = targetEdition.uuid || null;
-					uploadModel.edition.edition_title = targetEdition.title || "";
+					uploadModel.edition.edition_title = decodeEntities(decodeEntities(targetEdition.title)) || "";
 					uploadModel.edition.edition_no = targetEdition.no || "";
 					uploadModel.edition.edition_date = targetEdition.date || "";
-					uploadModel.edition.edition_publisher = targetEdition.publisher || "";
+					uploadModel.edition.edition_publisher = decodeEntities(decodeEntities(targetEdition.publisher)) || "";
 					uploadModel.edition.edition_pages = targetEdition.pages || "";
 					$("#edition_title").val(decodeEntities(String(targetEdition.title || ""))).trigger("change");
 					$("#edition_no").val(decodeEntities(String(targetEdition.no || ""))).trigger("change");
@@ -1283,13 +1284,13 @@ function uploadAutocomplete() {
 			getParams: function (request) { return { term: request.term }; },
 			formatLabel: function (item) { return toTitleCase(decodeEntities(decodeEntities(item.label))); }
 		},
-		"darkviolet",
+		"palevioletred",
 		"bold",
 		function (_event, ui) {
 			var $pubs = $("#uploadModal #publisher, #uploadModal .search_upload_publishers_input");
-			$pubs.val(ui.item.label).css("color", "darkviolet").trigger("change");
-			uploadModel.edition.edition_publisher = ui.item.label;
-			uploadModel.publisher = ui.item.label;
+			$pubs.val(ui.item.label).css("color", "palevioletred").trigger("change");
+			uploadModel.edition.edition_publisher = decodeEntities(decodeEntities(ui.item.label));
+			uploadModel.publisher = decodeEntities(decodeEntities(ui.item.label));
 			return false;
 		}
 	);

@@ -242,11 +242,11 @@ function initializeTorrents(table ,cb) {
 
     //called on webtorrent route load, either refresh or a.webtorrent route()
         if ($existing.length === 0){
-            $(this).text("[Revving..!]");
+            $(this).text("Revving..!");
             $(this).css('color', 'lightseagreen');
         }
         else{
-            $(this).text("[Already Revved.]");
+            $(this).text("Re-Added");
             $(this).css('color', 'orange');
         }
         var that = $(this);
