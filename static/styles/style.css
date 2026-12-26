@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:linear-gradient(goldenrod, whitesmoke, seagreen);
+  background:linear-gradient(goldenrod, whitesmoke, #50C777);
   height:100%;
   position:fixed;
   overflow-y:auto;
@@ -119,7 +119,7 @@ aside{
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 4px dotted #03fc9c;
+  border: 3px dotted #03fc0c;
   font-family:"Headland One", sans-serif;
   background: palegoldenrod;
   font-size: 0.95rem;
@@ -275,32 +275,6 @@ aside input::placeholder, aside input{
   border-radius:2px;
 }
 
-#roads{
-  font-size:40px;
-  color:goldenrod;
-  text-shadow:1px 1px seagreen;
-  font-family:"Noto Sans Egyptian Hieroglyphs", system-ui;
-  margin-bottom:5px;
-}
-
-#roads:hover{
-  color:#03fc8c;
-  font-weight:bold;
-  text-shadow:2px 2px gold;
-}
-
-#city{
-  padding:0px 0px 0px 0px;
-  display:block;
-  color:#03fc8c;
-  text-shadow:1px 2px gold;
-  font-weight:bold;
-  font-size:55px;
-  top:13px;
-  text-align:center;
-  right:auto;
-}
-
 .TEMPEST .home{
   position:fixed;
   z-index:9999;
@@ -335,7 +309,7 @@ aside input::placeholder, aside input{
   right:5px;
   font-weight:bold;
   position:fixed !important;
-  bottom:10px;
+  bottom:15px;
   width:27px;
   display:block;
   text-align:center;
@@ -391,7 +365,7 @@ aside input::placeholder, aside input{
 
 .a-enter-vr-button, .a-enter-ar-button{
   position: fixed !important;
-  bottom: 5px !important;
+  bottom: 7px !important;
   right: 95px !important;
   z-index: 9999 !important;
 }
@@ -536,9 +510,9 @@ label{
 
  #files{
   position:fixed;
-  bottom:0px;
-  right:45px;
-  color:goldenrod;
+  bottom:2px;
+  right:44px;
+  color:#03fc7c;
   z-index:9999;
   font-size:32px;
   font-family:"Cinzel Decorative", serif;
@@ -546,7 +520,7 @@ label{
  }
 
  #files:hover{
-  color:seagreen;
+  color:#03fc7c;
   text-shadow:1px 2px gold;
  }
 
@@ -686,7 +660,7 @@ header{
 }
 
 .dataTable{
-  box-shadow:8px 8px 8px #03fc8c;
+  box-shadow:8px 8px 8px lightseagreen;
 
 }
 
@@ -880,7 +854,7 @@ h2{
 /* Target the DataTables "Processing" (Loading) bar */
 
 .dataTable td:not(.torrentsTable td, .dtr-control, .child, .set .dataTable td){
-  padding:20px 0px 6px 0px !important;
+  padding:23px 0px 8px 0px !important;
 }
 
 .set .dataTable td{
@@ -943,7 +917,7 @@ aside img{
 }
 
 .child{
-  border-bottom:3px dotted gold;
+  border-bottom:4px solid silver;
 }
 
 .TEMPEST .about_us h2 span a{
@@ -1005,7 +979,7 @@ table.dataTable {
 .torrentsTable a{
   width:140px;
   height:33px;
-  background:linear-gradient(137deg, goldenrod, whitesmoke, seagreen);
+  background:linear-gradient(137deg, goldenrod, whitesmoke, #50C777);
   color:gold !important;
   border:4px solid gold;
   text-shadow:1px 1px #000000 !important;
@@ -1036,11 +1010,10 @@ table.dataTable {
   height: 147px;
   position:relative;
   z-index:0;
-  border-radius:14px;
-  border:4px solid silver;
+  border-radius:16px;
+  border:3px solid gold;
   box-shadow:1px 2px 1px dimgray;
   margin-left:0px;
-  margin-top:3px;
 }
 
 .torrentClasses a{
@@ -1445,7 +1418,7 @@ h1{
 }
 
 h1 a, h1 a:visited{
-  font-size:14px !important;
+  font-size:15px !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
@@ -1928,7 +1901,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   box-shadow:7px 7px 7px black !important;
   /* 1. Define your gradient */
-  background: linear-gradient(180deg, goldenrod, whitesmoke, seagreen);
+  background: linear-gradient(180deg, goldenrod, whitesmoke, #50C777);
   
   color:dimgray;
   text-shadow:2px 2px darkgoldenrod;
@@ -1943,7 +1916,7 @@ header{
 }
 
 .dataTable thead th:first-child{
-  padding-left:5px;
+  padding-left:4px;
 }
 
 .silver{
@@ -1960,9 +1933,9 @@ header{
 table.dataTable tr.dtrg-group th{
   background:linear-gradient(90deg, palegoldenrod, #03fc8c);
   box-shadow:2px 2px 4px silver;
-  padding-top:11px;
-  padding-left:5px;
-  padding-bottom:11px;
+  padding-top:15px;
+  padding-bottom:15px;
+  padding-left:7px;
   border-bottom:2px solid WHITESMOKE;
 
 
@@ -1976,7 +1949,7 @@ table.dataTable tr.dtrg-group th{
 
 
 .dataTable td{
-  font-family:"Cinzel Decorative", serif !important;
+  font-family:"Fira Code", serif !important;
   font-size:16px !important;
   text-align:justify;
 
@@ -1987,7 +1960,7 @@ div.TEMPEST {
 }
 
 .dt-info, .dt-layout-end{
-  margin-left:5px !important;
+  margin-left:4px !important;
 }
 
 .dt-container{
@@ -2020,12 +1993,12 @@ div.TEMPEST {
 
 
 .apa-text{
-  padding-left:5px !important;
+  padding-left:4px !important;
   display:block;
 }
 
 .torrentsTable td:first-child, .torrentsTable th:first-child{
-  padding-left:5px !important;
+  padding-left:4px !important;
   padding-right:5px !important;
 
 }

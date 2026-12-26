@@ -240,7 +240,7 @@ function initializeTorrents(table ,cb) {
         
     //called on webtorrent route load, either refresh or a.webtorrent route()
         $(this).text("Peers: 0");
-        $(this).css("background", "seagreen")
+        $(this).css("background", "lightseagreen")
         $(this).css("border", "3px solid gold")
         DL(d.infohash)
     });
