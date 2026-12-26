@@ -85,8 +85,8 @@ aside{
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid LIGHTGOLDENRODYELLOW !important;
-  border-left:24px solid LIGHTGOLDENRODYELLOW !important;
+  border-right:24px solid WHITESMOKE !important;
+  border-left:24px solid WHITESMOKE !important;
   border-top:50px solid ORANGERED !important;
   border-collapse:collapse;
 }
