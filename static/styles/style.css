@@ -2231,7 +2231,7 @@ div.upload{
 }
 
 .node_graph{
-  width:100%;
+  width:100% !important;
 }
 
 .torrentClasses a {
