@@ -42,7 +42,7 @@ function onProgress(torrent) {
     btns.each((_, el) => {
         el.style.setProperty(
             "background",
-            `linear-gradient(to right, #03fc8c ${pct}%, lightseagreen ${pct}%)`,
+            `linear-gradient(to right, #03fc8c ${pct}%, seagreen ${pct}%)`,
             "important"
         );
     });

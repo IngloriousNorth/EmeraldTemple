@@ -2340,10 +2340,14 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:mediumvioletred !important;
-    top:0px;
+    color:gold !important;
+    top:3px;
     left:2px;
     z-index:9999;
+  }
+
+  .dataTable thead th:first-child{
+    padding-left:37px;
   }
 
   aside{
