@@ -83,39 +83,11 @@ const config = {
                     }
                 });
             }
-        },
-        {
-            page: "webtorrent",
-            fn: function() {
-
-                if (!TEMPEST.paramREC()) {
-                    TEMPEST.route("#");
-                    return;
-                }
-                if (!client) {
-                    alert("NO CLIENT!");
-                }
-                const currentFile = {
-                    infohash: TEMPEST.paramREC().infoHash,
-                    apa: TEMPEST.paramREC().apa,
-                    format: TEMPEST.paramREC().format
-                };
-                $("h1 a").text(currentFile.apa.substr(0, 40)).css("color", "dimgray")
-                assertHero(currentFile);                
-            }
-        },          
+        },      
         {
             page: "privacy",
             fn: function() {
                 $("h1 a").text("Privacy Policy").css("color", "silver");
-            }
-        },
-        {
-            page: "home",
-            fn: function() {
-                $("#city").off("click").click(function(){
-                    TEMPEST.route("#sources");
-                })
             }
         }
     ]
@@ -150,10 +122,7 @@ function go() {
         })
         assertAdvSearchUI();
 
-        $.get("../client/fragment/hero.html", function(data){
-            $("footer").html(data);
-            TEMPEST.initialize(config)
-        })
+        TEMPEST.initialize(config)
     })
 
     $(document).on("TEMPEST", function(){       

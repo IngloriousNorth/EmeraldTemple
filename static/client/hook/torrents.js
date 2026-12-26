@@ -64,7 +64,7 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
 
   // Resolve cover via database property -> localStorage -> async API fallback
   const finalCoverUrl = resolveCoverUrl(record, sourceUuid, sourceIMG);
-  
+
   dtRecs[editionsAdded.indexOf(editionUuid)] = [
     "<img class='tableImg' id='source_" + sourceUuid + "' src='" + finalCoverUrl + "'>" +
     "<span class='sourceType'>" + decodeEntities(decodeEntities(record._fields[0].properties.type)) + "</span>" +
@@ -398,15 +398,12 @@ function assertTr(record, edition_torrent, apaHtml){
         " ago</td>";*/
       tr +=
         "<td>" +
-          "<a" +
+            `<a id='webtorrent_${edition_torrent.torrent.properties.infoHash}'` +
            " data-id='" + edition_torrent.torrent.properties.size + "'" +
-           " data-release='" + edition_torrent.torrent.properties.release + "'" + 
            " data-media='" + edition_torrent.torrent.properties.media + "'" +
            " data-apa='" + cleanApa + "'" + // Store the citation here
            " data-format='" + edition_torrent.torrent.properties.format + "'" +
            " data-infohash = '" + edition_torrent.torrent.properties.infoHash + "'" +
-           " data-webseed = '" + edition_torrent.torrent.properties.webseed + "'" +
-           " data-hex='" + edition_torrent.torrent.properties.torrentHex + "'" +
            " class='webtorrent' href='webtorrent'>WebTorrent</a>" +
            "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
            "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"

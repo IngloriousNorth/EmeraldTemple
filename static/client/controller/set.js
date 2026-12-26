@@ -23,7 +23,7 @@ function crossWard(cb) {
         pageLength: 25,
         processing: true,
         lengthChange : false,
-        scrollY: 'calc(100vh - 185px)',
+        scrollY: 'calc(100vh - 168px)',
         searching: false,
         scroller:true,
         ajax: {

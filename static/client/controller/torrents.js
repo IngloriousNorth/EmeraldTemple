@@ -69,7 +69,7 @@ function initializeTorrents(table ,cb) {
         order: [[ 4, "desc" ]],
         processing: true,
         scroller :true,
-        scrollY: 'calc(100vh - 180px)',
+        scrollY: 'calc(100vh - 92px)',
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
@@ -225,7 +225,7 @@ function initializeTorrents(table ,cb) {
           const $el = $(this);
           const originalText = $el.text();
           $el.text('[Copied!]');
-          $el.css('color', '#50C777');
+          $el.css('color', '#03fc7c');
           setTimeout(() => { $el.text(originalText); $el.css('color', 'darkgoldenrod'); }, 2000);
         })
         .catch(err => {
@@ -238,27 +238,11 @@ function initializeTorrents(table ,cb) {
         const d = this.dataset;
         // Fix: Using d.infoHash (case sensitive) and adding quotes to selector       
         
-        const $existing = $(`#hero option[value="${d.infohash}"]`);
-
     //called on webtorrent route load, either refresh or a.webtorrent route()
-        if ($existing.length === 0){
-            $(this).text("Revving..!");
-            $(this).css('color', 'lightseagreen');
-        }
-        else{
-            $(this).text("Re-Added");
-            $(this).css('color', 'orange');
-        }
-        var that = $(this);
-        setTimeout(function(){
-            that.text("WebTorrent");
-            that.css("color", "darkgoldenrod");
-        },2360);
-        
-        if(client.get(d.infohash))
-            client.remove(d.infohash);
+        $(this).text("Peers: 0");
+        $(this).css("background", "seagreen")
 
-        assertHero(d);
+        DL(d.infohash)
     });
   
 }

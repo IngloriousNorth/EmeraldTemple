@@ -392,8 +392,8 @@ aside input::placeholder, aside input{
 
 .a-enter-vr-button, .a-enter-ar-button{
   position: fixed !important;
-  bottom: 88px !important;
-  right: 27px !important;
+  bottom: 5px !important;
+  right: 77px !important;
   z-index: 9999 !important;
 }
 
@@ -427,10 +427,7 @@ body.is-seed .show-leech {
 div.webtorrent,
 .output {
   top:0px;
-  bottom:88px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  bottom:0px;
 }
 
 /* Ensure the file entry wrapper stretches and stacks vertically */
@@ -444,9 +441,11 @@ div.webtorrent,
 /* The button takes its natural height (~36px), embed fills all remaining space */
 .output embed {
   width: 100%;
+  height:30%;
   flex: 1; /* Takes 100% of remaining vertical height automatically */
   border: none;
   display: block;
+  position:relative;
 }
 
 .is-seed #hero {
@@ -532,7 +531,25 @@ label{
   width:  300px;
 }
 
+ #files{
+  position:fixed;
+  bottom:5px;
+  right:5px;
+  background-color:seagreen !important;
+  color:white !important;
+  z-index:9999;
+  border:2px solid gold;
+  font-family:"Cinzel Decorative", serif;
+  text-decoration:none;
+  padding:13px;
+  border-radius:14px;
+  box-shadow:5px 5px 5px dimgray;
+ }
 
+ #files:hover{
+  border:2px solid gold;
+
+ }
 
 /* MISC PARTIALS */
 /*
@@ -579,7 +596,7 @@ div.TEMPEST{
     position: absolute;
     box-sizing: border-box;
     top: 0px;
-    bottom: 88px;
+    bottom: 0px;
     background: linear-gradient(342deg, rgba(205,205,205,1) 16%, rgba(120,113,126,1) 39%, rgba(171,171,171,1) 87%);
     background:#CDCDCD !important;
   /*padding: 12px 8px 6px 8px;*/
@@ -1739,7 +1756,7 @@ h3{
 footer{
   position:fixed;
   bottom:0px;
-  height:88px;
+  height:60px;
   z-index:9997;
   width:calc(100% - 280px);
   left:280px;
@@ -2311,7 +2328,7 @@ div.upload{
  div.TEMPEST{
     width:100%;
     left:0;
-    height:calc(100% - 88px) !important;
+    height:calc(100% - 60px) !important;
     bottom:88px;
  }
 
