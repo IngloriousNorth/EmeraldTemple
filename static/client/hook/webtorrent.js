@@ -125,29 +125,6 @@ function sortMediaEntriesInOutput(outputEl) {
     return sortedMedia;
 }
 
-function wireSequentialAutoplay(infoHash) {
-    const outputEl = document.getElementById("output_" + infoHash);
-    if (!outputEl) return;
-
-    const sortedMediaEntries = sortMediaEntriesInOutput(outputEl);
-    const mediaList = sortedMediaEntries
-        .map((entry) => entry.querySelector("video, audio"))
-        .filter(Boolean);
-
-    mediaList.forEach((media, idx) => {
-        media.dataset.playlistIndex = String(idx);
-        media.onended = () => {
-            const nextMedia = mediaList[idx + 1];
-            if (!nextMedia) return;
-            nextMedia.currentTime = 0;
-            const playPromise = nextMedia.play();
-            if (playPromise && typeof playPromise.catch === "function") {
-                playPromise.catch((err) => console.warn("Next autoplay blocked:", err));
-            }
-        };
-    });
-}
-
 function formatApaFilename(file, apaName) {
     const dotIdx = file.name.lastIndexOf(".");
     const ext = dotIdx !== -1 ? file.name.substring(dotIdx) : "";
@@ -206,8 +183,6 @@ function assertFile(file, infoHash, index) {
         element.style.width = "100%";
         element.dataset.fileName = file.name;
         containerNode.appendChild(element);
-
-        wireSequentialAutoplay(infoHash);
 
         if (typeof file.streamTo === "function") {
             file.streamTo(element, (err) => {
