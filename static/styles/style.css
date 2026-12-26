@@ -672,7 +672,7 @@ header{
   box-shadow:2px 3px 2px #000;
   text-decoration:none;
   padding:16px;
-  z-index:9998;
+  z-index:3;
   border-radius:14px;
   font-family:"Cinzel Decorative", serif;
 }
