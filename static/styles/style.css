@@ -119,7 +119,7 @@ aside{
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 3px dotted #03fc0c;
+  border: 4px solid #03fc0c;
   font-family:"Headland One", sans-serif;
   background: palegoldenrod;
   font-size: 0.95rem;
@@ -207,7 +207,7 @@ aside input::placeholder, aside input{
   display:block;
   background-color:lightcyan !important;
   border-radius:5px;
-  border:3px dotted gold;
+  border:2px solid gold;
   margin:0 auto;
   height:33px;
   font-family:"Fira Code", serif;
