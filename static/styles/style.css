@@ -349,7 +349,7 @@ aside input::placeholder, aside input{
   border-bottom-right-radius:32px;
   height:333px !important;
   display:none;
-
+  left:280px;
   width:calc(100% - 280px) !important;
   top:0;
   position:fixed;
@@ -671,7 +671,7 @@ header{
   padding:16px;
   z-index:3;
   border-radius:14px;
-  font-family:"Cinzel Decorative", serif;
+  font-family: serif;
 }
 
 #fs:hover{
@@ -1037,7 +1037,7 @@ table.dataTable {
   position:relative;
   z-index:0;
   border-radius:16px;
-  border:3px solid gold;
+  border:4px solid orangered;
   box-shadow:1px 2px 1px dimgray;
   margin-left:0px;
 }
@@ -1452,7 +1452,7 @@ h1 a, h1 a:visited{
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
   color:dimgray; 
-  text-shadow:1px 1px white;
+  text-shadow:1px 1px;
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
@@ -1695,7 +1695,7 @@ a.source, a.author{
   position:relative;
   z-index:1;
   left:-111px;
-  top:137px;
+  top:133px;
   text-align:center;
   display:block;
   float:left;
@@ -2231,7 +2231,7 @@ div.upload{
 }
 
 .node_graph{
-  width:100% !important;
+  width:100%;
 }
 
 .torrentClasses a {
