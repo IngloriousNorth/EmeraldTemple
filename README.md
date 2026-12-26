@@ -7,4 +7,4 @@ node server.js<br>
 Create .env (for neo4j):<br>
 URI=<br>
 USER=<br>
-PASSWORD=<br>
+PASSWORD=
