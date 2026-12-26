@@ -388,32 +388,35 @@ Graph.onNodeHover(node => {
     }
 
 
-    // --- DRAG VS TAP DISTANCE THRESHOLD FIX ---
+    // --- DRAG VS TAP DISTANCE + HOLD THRESHOLD FIX ---
     let pointerDownX = 0;
     let pointerDownY = 0;
+    let pointerDownAt = 0;
+    let lastHoldMs = 0;
     let hasDragged = false;
-    const DRAG_THRESHOLD = 4; // Pixels of movement allowed before considering it a drag/pan
+    const DRAG_THRESHOLD = 10;
+    const MIN_HOLD_MS = 60;
 
     container.addEventListener('pointerdown', (e) => {
         pointerDownX = e.clientX;
         pointerDownY = e.clientY;
+        pointerDownAt = performance.now();
         hasDragged = false;
     }, { passive: true });
 
     container.addEventListener('pointermove', (e) => {
-        if (!hasDragged && (pointerDownX !== 0 || pointerDownY !== 0)) {
-            const dx = Math.abs(e.clientX - pointerDownX);
-            const dy = Math.abs(e.clientY - pointerDownY);
-            if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
-                hasDragged = true;
-            }
+        if (!hasDragged && Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > DRAG_THRESHOLD) {
+            hasDragged = true;
         }
     }, { passive: true });
 
-    // Intercept clicks/taps on the graph canvas renderer to cancel if user panned
+    container.addEventListener('pointerup', () => {
+        lastHoldMs = performance.now() - pointerDownAt;
+    }, { passive: true });
+
     const rendererDom = container.querySelector('canvas') || container;
     rendererDom.addEventListener('click', (e) => {
-        if (hasDragged) {
+        if (hasDragged || lastHoldMs < MIN_HOLD_MS) {
             e.stopImmediatePropagation();
             e.preventDefault();
         }
