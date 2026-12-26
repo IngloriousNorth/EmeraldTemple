@@ -2016,6 +2016,7 @@ div.TEMPEST {
   margin-top:15px;
   position:relative !important;
   background:gold;
+  border-radius:555px;
 } 
 
 .node .dt-container{
@@ -2385,7 +2386,7 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:gold !important;
+    color:orangered !important;
     top:3px;
     left:4px;
     z-index:9999;
