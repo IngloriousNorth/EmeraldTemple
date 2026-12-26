@@ -82,7 +82,7 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
 
     edition_torrent.edition.properties.snatches,
     "<span id='edition_date'>" +
-    (edition_torrent.edition.properties.date && edition_torrent.edition.properties.date !== "undefined" && edition_torrent.edition.properties.date !== record._fields[0].properties.date ? record._fields[0].properties.date + "/" + edition_torrent.edition.properties.date : record._fields[0].properties.date) +
+    (edition_torrent.edition.properties.date && edition_torrent.edition.properties.date !== "undefined" && edition_torrent.edition.properties.date !== record._fields[0].properties.date ? record._fields[0].properties.date + (record._fields[0].properties.date ? "/" : "") + edition_torrent.edition.properties.date : record._fields[0].properties.date) +
     "</span>",
     timeSince(edition_torrent.edition.properties.created_at) + " ago",
     tortables + "</table>"
