@@ -387,15 +387,22 @@ Graph.onNodeHover(node => {
         }
     }
 
-
-    // --- DRAG VS TAP DISTANCE THRESHOLD (NO HOLD TIMER, VR-SAFE) ---
+// --- DRAG VS TAP DISTANCE THRESHOLD (SURVIVES RELEASE OVER NODE) ---
     let pointerDownX = 0;
     let pointerDownY = 0;
     let pointerDownId = null;
     let hasDragged = false;
     let pointerIsDown = false;
     let pendingNode = null;
-    const DRAG_THRESHOLD = 10; // Pixels before treating movement as a pan
+    let suppressClickUntil = 0;
+    const DRAG_THRESHOLD = 10;
+    const POST_DRAG_SUPPRESS_MS = 350;
+
+    const tripDragSuppress = () => {
+        hasDragged = true;
+        pendingNode = null;
+        suppressClickUntil = performance.now() + POST_DRAG_SUPPRESS_MS;
+    };
 
     container.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'xr') return;
@@ -408,21 +415,24 @@ Graph.onNodeHover(node => {
     }, { passive: true });
 
     container.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'xr' || !pointerIsDown || e.pointerId !== pointerDownId) return;
-        if (!hasDragged && Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > DRAG_THRESHOLD) {
-            hasDragged = true;
-            pendingNode = null;
+        if (e.pointerType === 'xr' || !pointerIsDown) return;
+        if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > DRAG_THRESHOLD) {
+            tripDragSuppress();
         }
     }, { passive: true });
 
     const releasePointer = (e) => {
-        if (e.pointerType === 'xr' || e.pointerId !== pointerDownId) return;
+        if (e.pointerType === 'xr') return;
+        const wasDragged = hasDragged || performance.now() < suppressClickUntil;
         const node = pendingNode;
-        const dragged = hasDragged;
         pointerIsDown = false;
         pointerDownId = null;
         pendingNode = null;
-        if (node && !dragged) {
+        if (wasDragged) {
+            suppressClickUntil = performance.now() + POST_DRAG_SUPPRESS_MS;
+            return;
+        }
+        if (node) {
             handleNormalClick(node);
         }
     };
@@ -432,9 +442,17 @@ Graph.onNodeHover(node => {
         if (e.pointerType === 'xr') return;
         pointerIsDown = false;
         pointerDownId = null;
-        hasDragged = true;
-        pendingNode = null;
+        tripDragSuppress();
     }, { passive: true });
+
+    const rendererDom = container.querySelector('canvas') || container;
+    rendererDom.addEventListener('click', (e) => {
+        if (hasDragged || performance.now() < suppressClickUntil) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            hasDragged = false;
+        }
+    }, true);
 }
 
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
