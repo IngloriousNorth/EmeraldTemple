@@ -1925,6 +1925,7 @@ header{
   font-size:36px;
   font-family: "Cinzel Decorative", serif;
   color:silver;
+  padding-top:7px;
 }
 
 table.dataTable tr.dtrg-group th{
