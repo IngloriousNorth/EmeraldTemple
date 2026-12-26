@@ -2384,7 +2384,7 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:gold !important;
+    color:goldenrod !important;
     top:3px;
     left:4px;
     z-index:9999;
@@ -2404,7 +2404,7 @@ div.upload{
   }
 
   #mobile_menu:hover{
-    color: goldenrod !important;
+    color: gold !important;
   }
 
   .mobile_menu{
