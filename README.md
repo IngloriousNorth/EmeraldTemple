@@ -1,10 +1,15 @@
 Please only use this for public domain torrenting. 
-<br>
-Instructions:
-copy and paste db-init.txt into a Neo4J instance.<br>
+
+Instructions:<br>
+Create Neo4J [Aura] Instance<br>
+Create .env in root (for Neo4J):<br>
+```
+	URI=
+    USER=
+    PASSWORD=
+```
+<br><br>
+Copy and paste db-init.txt into a Neo4J Browser.<br>
+
 npm install<br>
-node server.js<br>
-Create .env (for neo4j):<br>
-URI=<br>
-USER=<br>
-PASSWORD=
+node server.js
