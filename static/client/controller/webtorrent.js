@@ -55,7 +55,7 @@ function onDone(torrent) {
     // Save the downloaded file handles to the hero option for later cycling
     apa = TEMPEST.paramREC() ? TEMPEST.paramREC().apa : ""
     torrent.files.forEach((file, index) => {
-       assertButton(file, torrent.infoHash, index, apa);
+       //assertButton(file, torrent.infoHash, index, apa);
     });
 
    $.post("/rev/" + torrent.infoHash)
