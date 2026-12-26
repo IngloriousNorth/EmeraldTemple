@@ -392,7 +392,7 @@ Graph.onNodeHover(node => {
     let pointerDownX = 0;
     let pointerDownY = 0;
     let hasDragged = false;
-    const DRAG_THRESHOLD = 40; // Pixels of movement allowed before considering it a drag/pan
+    const DRAG_THRESHOLD = 137; // Pixels of movement allowed before considering it a drag/pan
 
     container.addEventListener('pointerdown', (e) => {
         pointerDownX = e.clientX;
