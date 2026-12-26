@@ -95,6 +95,9 @@ const config = {
             fn: function(){
                 $("h1 a").text("Platonopolis").css("color", "#03fc8c")
                 const infoHashParams = TEMPEST.paramREC().infoHash;
+                if(!Array.isArray(infoHashParams)){
+                    return;
+                }
                 infoHashParams.forEach(function(infoHash){
                     DL(infoHash);
                 })
