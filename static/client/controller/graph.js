@@ -415,13 +415,6 @@ Graph.onNodeHover(node => {
 
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
 
-function isMobileTouchDevice() {
-  return (
-    /android|iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
-  );
-}
-
 function VRBtn(graphSelector = ".node_graph") {
   const graphEl = document.querySelector(graphSelector);
   const vrBtn =
@@ -437,14 +430,9 @@ function VRBtn(graphSelector = ".node_graph") {
     document.body.prepend(vrBtn);
   }
 
-  const sceneEl = container.querySelector("a-scene");
-    if (sceneEl && isMobileTouchDevice()) {
-      sceneEl.setAttribute("vr-mode-ui", "enabled: false");
-   }
-
   return vrBtn;
 
-
+  
 }
 
 
