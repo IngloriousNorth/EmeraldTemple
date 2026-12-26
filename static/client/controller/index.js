@@ -97,7 +97,7 @@ const config = {
                 const infoHashParams = TEMPEST.paramREC().infoHash;
 
                 if(!Array.isArray(infoHashParams)){
-                    DL(infoHash);
+                    DL(infoHashParams);
                 }
                 else{
                     infoHashParams.forEach(function(infoHash){
