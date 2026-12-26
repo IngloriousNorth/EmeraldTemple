@@ -1238,8 +1238,8 @@ a.adv_toggle{
 /* CAPTAIN'S LOG 8:28 */
  
 .active .page-link{
-  background-color:black !important;
-  color:gold !important;
+  background-color:goldenrod !important;
+  color:lightseagreen !important;
   font-family:"Headland One", serif;
 }
 
