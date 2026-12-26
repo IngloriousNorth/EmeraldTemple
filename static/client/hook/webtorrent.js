@@ -163,6 +163,26 @@ function assertFile(file, infoHash, index) {
     assertButton(file, infoHash, index, $("#hero").find("option:selected").text());
 }
 
+let blobFallbackStarted = false;
+element.addEventListener("error", async () => {
+    if (blobFallbackStarted) return;
+    blobFallbackStarted = true;
+    const resumeTime = element.currentTime || 0;
+    const wasPlaying = !element.paused;
+    try {
+        const blob = await file.blob();
+        const url = URL.createObjectURL(blob);
+        element.src = url;
+        element.load();
+        element.addEventListener("loadedmetadata", () => {
+            if (resumeTime > 0) element.currentTime = resumeTime;
+            if (wasPlaying) element.play().catch(() => {});
+        }, { once: true });
+    } catch (err) {
+        console.error("Blob fallback failed after 404:", err);
+    }
+});
+
 function assertButton(file, infoHash, index, apaName) {
     const statusId = `status-${infoHash}-${index}`;
     const $statusElement = $("#" + statusId);

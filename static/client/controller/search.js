@@ -11,7 +11,7 @@ function walkGraph() {
       encodeURIComponent($("#search_authors").val()) +
       "&classes=" +
       ($("#search_classes").val()
-        ? JSON.stringify(encodeURIComponent($("#adv_classes").val()))
+        ? JSON.stringify(encodeURIComponent($("search_classes").val()))
         : "") +
       "&publisher=" +
       encodeURIComponent($("#search_publishers").val()) +

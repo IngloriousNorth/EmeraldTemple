@@ -302,7 +302,7 @@ function ensureUploadModal() {
 				<div class="torrentArea"></div>
 				<div id="MG"></div>
 
-				<div class="DMCA">DMCA: Only public domain ebooks are allowed (anything on Internet Archive OR Project Gutenberg). Your contribution functions to globally seed civilized ownership of Public Domain, Free Information.</div>
+				<div class="DMCA">DMCA: Only public domain ebooks are allowed (anything on Internet Archive OR Project Gutenberg OR accredited U.S. .edu sites). Your contribution functions to globally seed civilized ownership of Public Domain, Free Information.</div>
 				<div class="newUpload"></div>
 				<button type="submit" id="up_submit">Preserve the Knowledge.</button>
 			</form>

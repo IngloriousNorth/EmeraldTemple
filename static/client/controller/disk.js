@@ -2,7 +2,7 @@
 const config = {
     defaultPage: "sources",
     dir: "client/fragment",
-    fade: true,
+    fade: false,
     pages: ["webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
@@ -39,6 +39,7 @@ const config = {
                 initializeTorrents("alltime", function(){
 
                 })
+
             }
         },
         {
@@ -57,12 +58,7 @@ const config = {
 
                 });
                 
-                processGlyph();
-
-                $.get(`/aten/${TEMPEST.paramREC().uuid}`, function(data){
-                    if(data.aten._fields[0])
-                        $("#hieroglyph").html(data.aten._fields[0].properties.html_entity);
-                })                
+                processGlyph();        
 
             }
         },
@@ -172,6 +168,8 @@ function go() {
         //$("h2 span a").hide();
 
         $('.a-enter-vr-button, .a-enter-ar-button').remove();
+
+        $("#stupa").html("&#x13274;");
        
     })
 

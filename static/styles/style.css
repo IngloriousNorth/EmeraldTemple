@@ -74,6 +74,10 @@ footer{
   box-shadow:2px -2px 2px whitesmoke;
 }
 
+audio{
+  background:palegoldenrod;
+}
+
 aside{
   width:280px;
   background:radial-gradient(whitesmoke, #03fc6c, palegoldenrod);
@@ -83,13 +87,13 @@ aside{
   z-index:9998;
   border-right:24px solid gold;
   border-left:24px solid gold;
-  border-top:45px solid #CDCDCD;
+  border-top:45px solid darkslategray;
   border-collapse:collapse;
 }
 
 #hieroglyph{
   position:fixed;
-  left:281px;
+  left:280px;
   top:0px;
   width:27px;
   display:block;
@@ -995,7 +999,7 @@ table.dataTable {
 }
 
 .torrentsTable a:hover{
-  border:4px solid gold;
+  border:4px solid goldenrod;
   color:palevioletred !important;
   box-shadow:7x 7px 7px silver;
 }
@@ -1901,10 +1905,9 @@ header{
   color:dimgray;
   text-shadow:2px 2px darkgoldenrod;
   font-size:18px;
-  padding-top:7px;
+  height:45px;
   position:relative;
   z-index:5;
-  padding-bottom:7px;
   font-family:"Cinzel Decorative", system-ui !important;
 
 }
@@ -1915,6 +1918,13 @@ header{
 
 .silver{
   color:silver !important; /* EXTREMELY IMPORTANT */
+}
+
+#top10{
+  text-align:center !important;
+  font-size:36px;
+  font-family: "Cinzel Decorative", serif;
+  color:silver;
 }
 
 table.dataTable tr.dtrg-group th{

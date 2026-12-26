@@ -64,16 +64,7 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
 
   // Resolve cover via database property -> localStorage -> async API fallback
   const finalCoverUrl = resolveCoverUrl(record, sourceUuid, sourceIMG);
-
-  // Clipboard SVG Icon + Copy Trigger with flex inline-block lock
-  const copyBtnHtml = 
-    "<button class='copy-citation-btn' data-uuid='" + editionUuid + "' title='Copy APA Citation' style='background:transparent; border:none; cursor:pointer; padding:0 0 0 6px; color:#a0a0a0; display:inline-flex; align-items:center; vertical-align:middle; line-height:1;'>" +
-      "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-        "<rect x='9' y='9' width='13' height='13' rx='2' ry='2'></rect>" +
-        "<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'></path>" +
-      "</svg>" +
-    "</button>";
-
+  
   dtRecs[editionsAdded.indexOf(editionUuid)] = [
     "<img class='tableImg' id='source_" + sourceUuid + "' src='" + finalCoverUrl + "'>" +
     "<span class='sourceType'>" + decodeEntities(decodeEntities(record._fields[0].properties.type)) + "</span>" +
@@ -87,7 +78,6 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
       "<span class='apa-text bold' id='edition_" + editionUuid + "_field'>" +
         citationHtml +
       "</span>" +
-      copyBtnHtml +
     "</div>",
 
     edition_torrent.edition.properties.snatches,
