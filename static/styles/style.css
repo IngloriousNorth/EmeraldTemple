@@ -314,11 +314,11 @@ aside input::placeholder, aside input{
   display:block;
   text-align:center;
   font-family:"Noto Sans Egyptian Hieroglyphs";
-  color:gold;
+  color:darkgoldenrod;
 }
 
 #stupa:hover{
-  color:goldenrod;
+  color:gold;
 }
 
 .output a{
@@ -1238,7 +1238,7 @@ a.adv_toggle{
 /* CAPTAIN'S LOG 8:28 */
  
 .active .page-link{
-  background-color:goldenrod !important;
+  background-color:darkgoldenrod !important;
   color:lightseagreen !important;
   font-family:"Headland One", serif;
 }
