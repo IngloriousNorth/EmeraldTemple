@@ -360,7 +360,7 @@ Graph.onNodeHover(node => {
     Graph.cooldownTime(3333);
 
     setTimeout(function(){
-        moveVrButtonToTopOfDom();
+        VRBtn();
     }, 500)
 
     const sceneEl = container.querySelector('a-scene');
@@ -413,9 +413,50 @@ Graph.onNodeHover(node => {
     }, true);
 }
 
+async function hasHeadsetXR() {
+  if (!navigator.xr || typeof navigator.xr.isSessionSupported !== "function") {
+    return false;
+  }
+  const isMobileTouch =
+    /android|iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+
+  try {
+    const vrSupported = await navigator.xr.isSessionSupported("immersive-vr");
+    if (!vrSupported) return false;
+    // On phones, avoid auto-entering immersive-vr unless a headset/secondary display is detected
+    if (isMobileTouch) return false;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function requestNormalFullscreen(targetEl) {
+  const el = targetEl || document.documentElement;
+  const req =
+    el.requestFullscreen ||
+    el.webkitRequestFullscreen ||
+    el.mozRequestFullScreen ||
+    el.msRequestFullscreen;
+  if (req) {
+    await req.call(el);
+  }
+}
+
+async function handleVrButtonClick(e, containerEl = ".node_graph") {
+  if (e) e.preventDefault();
+  const canUseVr = await hasHeadsetXR();
+  if (!canUseVr) {
+    await requestNormalFullscreen(containerEl);
+    return;
+  }
+  // Existing WebXR session start path here
+}
+
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
 
-function moveVrButtonToTopOfDom(graphSelector = ".node_graph") {
+function VRBtn(graphSelector = ".node_graph") {
   const graphEl = document.querySelector(graphSelector);
   const vrBtn =
     (graphEl && graphEl.querySelector(VR_BTN_SELECTOR)) ||
@@ -429,6 +470,10 @@ function moveVrButtonToTopOfDom(graphSelector = ".node_graph") {
   if (document.body.firstElementChild !== vrBtn) {
     document.body.prepend(vrBtn);
   }
+
+  $(".a-enter-vr-button").click(function(e){
+    handleVrButtonClick(e, ".node_graph");
+  })
 
   return vrBtn;
 }
