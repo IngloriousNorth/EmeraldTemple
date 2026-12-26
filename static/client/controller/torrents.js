@@ -69,7 +69,7 @@ function initializeTorrents(table ,cb) {
         order: [[ 4, "desc" ]],
         processing: true,
         scroller :true,
-        scrollY: 'calc(100vh - 92px)',
+        scrollY: 'calc(100vh - 103px)',
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
@@ -224,7 +224,7 @@ function initializeTorrents(table ,cb) {
           // Optional: Give visual feedback to the user
           const $el = $(this);
           const originalText = $el.text();
-          $el.text('[Copied!]');
+          $el.text('Copied');
           $el.css('color', '#03fc7c');
           setTimeout(() => { $el.text(originalText); $el.css('color', 'darkgoldenrod'); }, 2000);
         })
@@ -241,7 +241,7 @@ function initializeTorrents(table ,cb) {
     //called on webtorrent route load, either refresh or a.webtorrent route()
         $(this).text("Peers: 0");
         $(this).css("background", "seagreen")
-
+        $(this).css("border", "3px solid gold")
         DL(d.infohash)
     });
   

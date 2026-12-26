@@ -89,6 +89,16 @@ const config = {
             fn: function() {
                 $("h1 a").text("Privacy Policy").css("color", "silver");
             }
+        },
+        {
+            page : "webtorrent",
+            fn: function(){
+                $("h1 a").text("Platonopolis").css("color", "#03fc8c")
+                const infoHashParams = TEMPEST.paramREC().infoHash;
+                infoHashParams.forEach(function(infoHash){
+                    DL(infoHash);
+                })
+            }
         }
     ]
 };

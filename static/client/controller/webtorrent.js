@@ -1,6 +1,7 @@
 function DL(infoHash) {
     console.log("[WT] Downloading.");
 
+
     // intended with public domain, educational use-case --> Open Source = Legal
     // then the website instance must meet DMCA safe-harbor requirements (civil), what is a matter of CONTENT, rather than CODE
     client.add(getMagnetURI(infoHash), (torrent) => {
@@ -41,7 +42,7 @@ function onProgress(torrent) {
     btns.each((_, el) => {
         el.style.setProperty(
             "background",
-            `linear-gradient(to right, palegoldenrod ${pct}%, #03fc7c ${pct}%, seagreen ${pct}%)`,
+            `linear-gradient(to right, #03fc8c ${pct}%, seagreen ${pct}%)`,
             "important"
         );
     });

@@ -241,15 +241,28 @@ var TEMPEST = {
             window.history.replaceState({ path: newUrl }, '', newUrl);
         }
     },
-    /* paramREC, paramRemove, sParams maintained in their original 'Thrown-ness' */
-    paramREC: function() {
+   paramREC: function() {
         var search = window.location.hash.split("?")[1];
         if (!search) return undefined;
         var pairs = search.split('&');
         var result = {};
         pairs.forEach(function(pair) {
-            pair = pair.split('=');
-            result[pair[0]] = decodeURIComponent(pair[1] || '');
+            if (!pair) return;
+            var eqIdx = pair.indexOf('=');
+            var key = eqIdx === -1 ? pair : pair.slice(0, eqIdx);
+            var rawVal = eqIdx === -1 ? '' : pair.slice(eqIdx + 1);
+            key = decodeURIComponent(key);
+            var val = decodeURIComponent(rawVal.replace(/\+/g, ' '));
+
+            if (Object.prototype.hasOwnProperty.call(result, key)) {
+                if (Array.isArray(result[key])) {
+                    result[key].push(val);
+                } else {
+                    result[key] = [result[key], val];
+                }
+            } else {
+                result[key] = val;
+            }
         });
         return result;
     },
