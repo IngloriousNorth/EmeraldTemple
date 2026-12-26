@@ -662,11 +662,26 @@ header{
   pointer-events: auto !important;
 }
 
+#fs{
+  position:absolute;
+  top:227px;
+  right:7px;
+  background:goldenrod;
+  color:#007BFF;
+  border:3px solid whitesmoke;
+  box-shadow:2px 3px 2px #000;
+  text-decoration:none;
+  padding:16px;
+  z-index:9998;
+  border-radius:14px;
+  font-family:"Cinzel Decorative", serif;
+}
+
 .dt-container{
   position:relative;
   z-index:9997;
   padding-top:77px;
-  border:10px solid palegoldenrod;
+  border-:10px solid palegoldenrod;
   border-radius:888px;
 }
 

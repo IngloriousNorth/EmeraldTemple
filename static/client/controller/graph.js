@@ -9,6 +9,13 @@ function initializeGraph() {
             graph(data);
         });
     }
+    
+    $("#fs").off("click").click(function(e){
+        e.preventDefault();
+         const el = document.querySelector(".node_graph");
+        (el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen).call(el);
+    })
+   
 }
 
 
@@ -385,7 +392,7 @@ Graph.onNodeHover(node => {
     let pointerDownX = 0;
     let pointerDownY = 0;
     let hasDragged = false;
-    const DRAG_THRESHOLD = 10; // Pixels of movement allowed before considering it a drag/pan
+    const DRAG_THRESHOLD = 40; // Pixels of movement allowed before considering it a drag/pan
 
     container.addEventListener('pointerdown', (e) => {
         pointerDownX = e.clientX;
