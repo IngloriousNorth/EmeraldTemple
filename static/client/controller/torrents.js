@@ -69,7 +69,7 @@ function initializeTorrents(table ,cb) {
         order: [[ 4, "desc" ]],
         processing: true,
         scroller :true,
-        scrollY: 'calc(100vh - 103px)',
+        scrollY: TEMPEST.pageREC() === "sources" ? 'calc(100vh - 103px)' : 'calc(100vh - 337',
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
@@ -201,7 +201,8 @@ function initializeTorrents(table ,cb) {
                         scrollBody.scrollTop = 0;
                     }
                 }          
-        },
+            
+        }
     })
 
     if (TEMPEST.pageREC() === "top10") $('th').unbind('click.DT')

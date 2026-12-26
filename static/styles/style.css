@@ -87,7 +87,7 @@ aside{
   z-index:9998;
   border-right:24px solid LIGHTGOLDENRODYELLOW !important;
   border-left:24px solid LIGHTGOLDENRODYELLOW !important;
-  border-top:50px solid DARKGOLDENROD !important;
+  border-top:50px solid ORANGERED !important;
   border-collapse:collapse;
 }
 
@@ -344,14 +344,22 @@ aside input::placeholder, aside input{
 }
 
 .torrents_graph, .node_graph{
-
-  height:calc(100% - 88px) !important;
+  border-bottom:33px solid DIMGRAY !important;
+  border-bottom-left-radius:47px;
+  border-bottom-right-radius:32px;
+  height:333px !important;
   display:none;
-  width:100%;
+
+  width:calc(100% - 280px);
   top:0;
   position:fixed;
   background-color:lightgoldenrodyellow;
   z-index:1 !important;
+}
+
+.node_graph div{
+  width:calc(100% - 77px) !important;
+  margin: 0 auto;
 }
 
 .dt-container > .row:not(.dt-container > .row:last-child){
@@ -657,6 +665,9 @@ header{
 .dt-container{
   position:relative;
   z-index:9997;
+  padding-top:77px;
+  border:10px solid palegoldenrod;
+  border-radius:888px;
 }
 
 .dataTable{
@@ -1410,6 +1421,9 @@ h1{
 .node_graph:-webkit-full-screen > div,
 .node_graph.is-pseudo-fullscreen > div {
     width: 100% !important;
+    top:0px;
+    position:absolute;
+    height:333px;
     height: 100% !important;
     max-width: none !important;
     max-height: none !important;
@@ -1982,8 +1996,13 @@ div.TEMPEST {
 }
 
 .dt-container{
-  padding-top:0px;
-  margin-top:0px;
+  margin-top:15px;
+  position:relative !important;
+  background:gold;
+} 
+
+.node .dt-container{
+  top:333px;
 }
 
 
@@ -2192,6 +2211,10 @@ div.upload{
   width: 100%;       
   margin-top:13px;    /* Ensure it spans the full container */
   box-sizing: border-box;
+}
+
+.node_graph{
+  width:100%;
 }
 
 .torrentClasses a {
