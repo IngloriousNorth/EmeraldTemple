@@ -1,4 +1,4 @@
-Beginning with an educational intention, I have legally Open-Sourced this Software. Please follow applicable Law.
+Beginning with a public educational intention, I have legally Open-Sourced this Software. Please follow applicable Law.
 
 Instructions:<br>
 Create Neo4J [Aura] Instance<br>
