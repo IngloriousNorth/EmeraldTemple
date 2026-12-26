@@ -96,14 +96,17 @@ const config = {
                 $("h1 a").text("Platonopolis").css("color", "#03fc8c")
                 const infoHashParams = TEMPEST.paramREC().infoHash;
 
-                if(!Array.isArray(infoHashParams)){
-                    DL(infoHashParams);
-                }
-                else{
-                    infoHashParams.forEach(function(infoHash){
-                        DL(infoHash);
-                    })
-                }
+                //shim to wait for serviceworker
+                setTimeout(function(){
+                    if(!Array.isArray(infoHashParams)){
+                        DL(infoHashParams);
+                    }
+                    else{
+                        infoHashParams.forEach(function(infoHash){
+                            DL(infoHash);
+                        })
+                    }
+                },1700)
             }
         }
     ]

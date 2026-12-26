@@ -1,4 +1,5 @@
 const infoHashes = [];
+let interval;
 
 function getMagnetURI(infoHash) {
     var trackers = [

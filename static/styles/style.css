@@ -917,7 +917,7 @@ aside img{
 }
 
 .child{
-  border-bottom:5px solid palegoldenrod;
+  border-bottom:45px solid palegoldenrod;
 }
 
 .TEMPEST .about_us h2 span a{
@@ -1955,7 +1955,7 @@ table.dataTable tr.dtrg-group th{
   top: auto !important;
   display: block;
   width: 100%;
-  height: 80vh;
+  height: 77vh;
   max-width: 100%;
 }
 
