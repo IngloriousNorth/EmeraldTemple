@@ -151,7 +151,7 @@ function go() {
         $("#mermaid").hide();
         setTimeout(function(){
             $(".ui-autocomplete").hide();
-        },333)
+        },1337)
         //$("h2 span a").hide();
 
         $('.a-enter-vr-button, .a-enter-ar-button').remove();

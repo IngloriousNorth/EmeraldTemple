@@ -2255,6 +2255,10 @@ div.upload{
   aside select:first-child{
     margin-top:14px;
   }
+
+  .tableHeading a{
+    font-size:16px !important;
+  }
   
   table{
     font-size:16px;
@@ -2342,7 +2346,7 @@ div.upload{
     height:49px;
     color:gold !important;
     top:3px;
-    left:2px;
+    left:4px;
     z-index:9999;
   }
 
