@@ -5,7 +5,7 @@ function walkGraph() {
   } catch (_) {}
 
   TEMPEST.route(
-    "#sources?search=true&title=" +
+    "#sources?title=" +
       encodeURIComponent($("#search_sources").val()) +
       "&author=" +
       encodeURIComponent($("#search_authors").val()) +
