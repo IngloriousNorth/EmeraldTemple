@@ -9,7 +9,6 @@ const config = {
             page: "sources",
             fn: function() {
                 //removeGraph(".torrents_graph");
-                advAutocomplete();
 
                 initializeTorrents("sources", function () {
                     $("h1 a").text("Sources").css("color", "#007BFF").fadeIn(2000);
