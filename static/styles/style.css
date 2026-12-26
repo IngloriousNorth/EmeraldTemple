@@ -120,7 +120,7 @@ aside{
   padding: 8px 10px;
   border-radius: 6px;
   border: 2px dotted lightseagreen;
-  font-family:"Cinzel Decorative", sans-serif;
+  font-family:"Headland One", sans-serif;
   background: palegoldenrod;
   font-size: 0.95rem;
   color:dimgray;
@@ -535,8 +535,8 @@ label{
   position:fixed;
   bottom:5px;
   right:5px;
-  background-color:seagreen !important;
-  color:white !important;
+  background-color:palegoldenrod !important;
+  color:seagreen !important;
   z-index:9999;
   border:2px solid gold;
   font-family:"Cinzel Decorative", serif;
@@ -2328,8 +2328,8 @@ div.upload{
  div.TEMPEST{
     width:100%;
     left:0;
-    height:calc(100% - 60px) !important;
-    bottom:88px;
+    height:100% !important;
+    bottom:0px;
  }
 
   .desktop_1{
