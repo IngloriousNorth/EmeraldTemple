@@ -309,6 +309,7 @@ aside input::placeholder, aside input{
   right:5px;
   font-weight:bold;
   position:fixed !important;
+  z-index:9998;
   bottom:15px;
   width:27px;
   display:block;
@@ -375,7 +376,7 @@ aside input::placeholder, aside input{
   position: fixed !important;
   bottom: 7px !important;
   right: 95px !important;
-  z-index: 9999 !important;
+  z-index: 9998 !important;
 }
 
 .dataTables_length{
@@ -521,7 +522,7 @@ label{
   bottom:2px;
   right:44px;
   color:#03fc7c;
-  z-index:9999;
+  z-index:9998;
   font-size:32px;
   font-family:"Cinzel Decorative", serif;
   text-decoration:none;
@@ -2383,7 +2384,7 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:orangered !important;
+    color:gold !important;
     top:3px;
     left:4px;
     z-index:9999;
@@ -2394,7 +2395,7 @@ div.upload{
   }
 
   aside{
-    z-index:9999;
+    z-index:9998;
   }
 
   .node_graph{
