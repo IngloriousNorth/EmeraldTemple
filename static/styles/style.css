@@ -343,22 +343,22 @@ aside input::placeholder, aside input{
   display:none;
 }
 
-.torrents_graph, .node_graph{
+.node_graph{
   border-bottom:33px solid DIMGRAY !important;
   border-bottom-left-radius:47px;
   border-bottom-right-radius:32px;
   height:333px !important;
   display:none;
 
-  width:calc(100% - 280px);
+  width:calc(100% - 280px) !important;
   top:0;
   position:fixed;
-  background-color:lightgoldenrodyellow;
+  background-color:#000;
   z-index:1 !important;
 }
 
 .node_graph div{
-  width:calc(100% - 77px) !important;
+  width:calc(100% - 88px) !important;
   margin: 0 auto;
 }
 
@@ -664,17 +664,18 @@ header{
 
 #fs{
   position:fixed;
-  top:224px;
+  top:256px;
   right:7px;
-  background:goldenrod;
   color:#007BFF;
-  border:4px solid orangered;
-  box-shadow:2px 3px 2px #000;
   text-decoration:none;
   padding:16px;
   z-index:3;
   border-radius:14px;
   font-family:"Cinzel Decorative", serif;
+}
+
+#fs:hover{
+  color:orangered;
 }
 
 .dt-container{
@@ -1451,6 +1452,7 @@ h1 a, h1 a:visited{
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
   color:dimgray; 
+  text-shadow:1px 1px white;
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
