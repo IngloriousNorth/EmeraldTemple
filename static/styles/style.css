@@ -1449,7 +1449,7 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  border-bottom:5px dotted blue;
+  border-bottom:6px dotted blue;
   padding-top:17px;
   width:240px;
   z-index:9999;
