@@ -1919,7 +1919,7 @@ header{
   height:50px;
   position:relative;
   z-index:9999;
-  font-family:"Headland One", system-ui !important;
+  font-family:"Cinzel Decorative", system-ui !important;
 
 }
 
@@ -1991,7 +1991,7 @@ table.dataTable tr.dtrg-group th{
 }
 
 .tableHeading, .tableHeading a{
-  font-family: "Cinzel Decorative", serif !important;
+  font-family: "Headland One", serif !important;
   font-size:16px !important;
   letter-spacing:1px !important;
 }
