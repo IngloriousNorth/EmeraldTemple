@@ -1,6 +1,6 @@
 $(document).on("click", "#mobile_menu", function(e){
 	e.preventDefault()
-	$("div.TEMPEST").slideToggle(333);
+	$("div.TEMPEST").slideToggle();
 })
 
 $(document).on("TEMPEST", function(){
