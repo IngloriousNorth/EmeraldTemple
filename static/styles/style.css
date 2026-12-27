@@ -2017,7 +2017,7 @@ body{
   background:#000 !important;
 }
 
-.node .dt-container{
+.node .dt-container, .set .dt-container{
   padding-top:50px;
   padding-bottom:50px;
 }
