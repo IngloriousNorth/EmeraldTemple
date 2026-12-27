@@ -238,7 +238,7 @@ function ensureUploadModal() {
 				display: none;
 			}
 			#uploadHeading a{
-				color:#007BFF !important;
+				color:#deepskyblue !important;
 			}
 		`;
 		document.head.appendChild(style);
@@ -1303,10 +1303,10 @@ function uploadAutocomplete() {
 			getParams: function (request) { return { term: request.term }; },
 			formatLabel: function (item) { return decodeEntities(decodeEntities(item.label)); }
 		},
-		"#007BFF",
+		"BLUE",
 		null,
 		function (_event, ui, $input, uuid) {
-			$input.val(ui.item.label).css("color", "#007BFF");
+			$input.val(ui.item.label).css("color", "BLUE");
 			uploadModel.title = ui.item.label;
 			var targetUuid = uuid || extractAutocompleteUuid(ui && ui.item, $input);
 			if (targetUuid) {

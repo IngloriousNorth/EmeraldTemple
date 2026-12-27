@@ -86,7 +86,7 @@ function graph(data) {
             else if (label === "Source") {
                 nodeUUIDs.push(id);
                 var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
-                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "#007BFF" });
+                Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "BLUE" });
             } 
             else if (label === "Author") {
                 var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
@@ -358,7 +358,7 @@ Graph.onNodeHover(node => {
         })
         .linkColor("whitesmoke")
         .linkWidth(.08)
-        .linkDirectionalParticleColor('#007BFF')
+        .linkDirectionalParticleColor('blue')
         .linkOpacity(link => link.isGold ? 1 : 0.06);
 
     Graph.d3Force('charge').strength(-333);

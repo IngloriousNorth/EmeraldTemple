@@ -27,24 +27,6 @@ function initializeTorrents(table ,cb) {
     const page = TEMPEST.pageREC();
     let height;
 
-    if (page === "sources" || !page) {
-        if (width) {
-            // 50px thead
-            height = "calc(100vh - 100px)";
-        } else {
-            //works on my system
-            height = "calc(100vh - 150px)";
-        }
-    } else if (page === "node") {
-        if (width) {
-            // 50px padding-top on .dt-container + 300px graph + 50px thead
-            height = "calc(100vh - 450px)";
-        } else {
-            // 50px mobile header + 50px padding-top on .dt-container + 300px graph + 50px thead
-            height = "calc(100vh - 500px)";
-        }
-    }
-
     var hashes = []
     var url = ""
     var checkTable = table;
@@ -95,7 +77,7 @@ function initializeTorrents(table ,cb) {
         ],
         order: [[ 4, "desc" ]],
         processing: true,
-        scrollY : height,
+        //scrollY : height,
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,

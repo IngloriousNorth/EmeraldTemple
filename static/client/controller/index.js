@@ -11,7 +11,7 @@ const config = {
                 //removeGraph(".torrents_graph");
 
                 initializeTorrents("sources", function () {
-                    $("h1 a").text("Sources").css("color", "#007BFF");
+                    $("h1 a").text("Sources").css("color", "blue");
                 });
                 
                 $(".torrents_graph").hide();
