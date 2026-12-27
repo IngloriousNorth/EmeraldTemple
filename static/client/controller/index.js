@@ -158,7 +158,7 @@ function go() {
 
         $("#stupa").html("&#x13274;");
 
-        $("h1 a").text("EmeraldTemple").color("#03fc9c");
+        $("h1 a").text("EmeraldTemple").css("color", "#03fc9c").css("text-shadow", "1px 1px goldenrod", "important");
        
     })
 
