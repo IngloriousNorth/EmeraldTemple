@@ -205,6 +205,85 @@ function graph(data) {
 let highlightedNode = null;
 let highlightedLinks = new Set();
 let highlightedNodes = new Set();
+let activeDragTimer = null;
+
+function createDragTimer(cooldownMs = 350, threshold = 14) {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    let dragging = false;
+    let lastDragAt = 0;
+
+    const trip = () => {
+        dragging = true;
+        lastDragAt = performance.now();
+    };
+
+    const onStart = (x, y) => {
+        startX = x;
+        startY = y;
+        tracking = true;
+        dragging = false;
+    };
+
+    const onMove = (x, y) => {
+        if (!tracking) return;
+        if (Math.hypot(x - startX, y - startY) > threshold) {
+            trip();
+        }
+    };
+
+    const onEnd = () => {
+        if (dragging) {
+            lastDragAt = performance.now();
+        }
+        tracking = false;
+        dragging = false;
+    };
+
+    return {
+        onStart,
+        onMove,
+        onEnd,
+        trip,
+        hasDragged() {
+            return dragging || (performance.now() - lastDragAt) < cooldownMs;
+        },
+    };
+}
+
+function attachTouchDragTimer(container, cooldownMs = 350, threshold = 14) {
+    const dragTimer = createDragTimer(cooldownMs, threshold);
+
+    container.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) {
+            dragTimer.trip();
+            return;
+        }
+        const t = e.touches[0];
+        if (t) dragTimer.onStart(t.clientX, t.clientY);
+    }, { passive: true });
+
+    container.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 1) {
+            dragTimer.trip();
+            return;
+        }
+        const t = e.touches[0];
+        if (t) dragTimer.onMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    container.addEventListener('touchend', () => {
+        dragTimer.onEnd();
+    }, { passive: true });
+
+    container.addEventListener('touchcancel', () => {
+        dragTimer.trip();
+        dragTimer.onEnd();
+    }, { passive: true });
+
+    return dragTimer;
+}
 
 function graphRenderVR(selector) {
     const container = document.querySelector(selector);
@@ -216,6 +295,8 @@ function graphRenderVR(selector) {
     }
 
     assertScrollPause();
+
+    activeDragTimer = attachTouchDragTimer(container, 400, 14);
 
     const Graph = ForceGraphVR()(container)
         .width(container.clientWidth)
@@ -294,7 +375,10 @@ function graphRenderVR(selector) {
 
             return group;
         })
-        .onNodeClick(attachMobileDragGuard(container, handleNormalClick))
+        .onNodeClick((node) => {
+            if (activeDragTimer && activeDragTimer.hasDragged()) return;
+            handleNormalClick(node);
+        })
         .onEngineStop(() => {
             isSimulationStable = true;
         })
@@ -384,43 +468,6 @@ function graphRenderVR(selector) {
     }
 }
 
-function attachMobileDragGuard(container, onNodeClick, threshold = 18) {
-    let startX = 0, startY = 0, moved = false, blockedUntil = 0;
-
-    container.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'xr') return;
-        startX = e.clientX;
-        startY = e.clientY;
-        moved = false;
-    }, { passive: true });
-
-    container.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'xr' || moved) return;
-        if (Math.hypot(e.clientX - startX, e.clientY - startY) > threshold) {
-            moved = true;
-            blockedUntil = performance.now() + 300;
-        }
-    }, { passive: true });
-
-    container.addEventListener('pointercancel', () => {
-        moved = true;
-        blockedUntil = performance.now() + 300;
-    }, { passive: true });
-
-    const canvas = container.querySelector('canvas') || container;
-    canvas.addEventListener('click', (e) => {
-        if (moved || performance.now() < blockedUntil) {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-        }
-    }, true);
-
-    return (node) => {
-        if (!node || moved || performance.now() < blockedUntil) return;
-        onNodeClick(node);
-    };
-}
-
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
 
 function VRBtn(graphSelector = ".node_graph") {
@@ -478,6 +525,7 @@ let isRoutingNode = false;
 
 function handleNormalClick(clickedNode) {
     if (isRoutingNode) return;
+    if (activeDragTimer && activeDragTimer.hasDragged()) return;
     
     if (clickedNode) {
         isRoutingNode = true;
