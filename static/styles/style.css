@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(goldenrod, whitesmoke, #50C777);
+  background:linear-gradient(goldenrod, whitesmoke, #50C777);
   height:100%;
   position:fixed;
   overflow-y:auto;
@@ -88,7 +88,7 @@ aside{
   box-shadow:7px 7px 7px whitesmoke;
   border-right:24px solid #CDCDCD !important;
   border-left:24px solid #CDCDCD !important;
-  border-top:50px solid ORANGERED !important;
+  border-top:50px solid goldenrod !important;
   border-collapse:collapse;
 }
 
@@ -522,7 +522,7 @@ label{
   position:fixed;
   bottom:2px;
   right:44px;
-  color:#03fc7c;
+  color:darkcyan;
   z-index:9998;
   font-size:32px;
   font-family:"Cinzel Decorative", serif;
@@ -571,6 +571,7 @@ label{
 
 
 div.TEMPEST{
+
     overflow-y: auto;
     color:black;
     width:calc(100% - 280px);
@@ -686,7 +687,7 @@ header{
   z-index:9997;
   padding-top:77px;
   border-:10px solid palegoldenrod;
-  border-radius:1000px;
+  border-radius:1337px;
 }
 
 .dataTable{
@@ -1920,7 +1921,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   /* 1. Define your gradient */
   background: linear-gradient(180deg, goldenrod, whitesmoke, #50C777);
-  border-top:5px solid orangered;
+  border-top:4px solid orangered;
   color:goldenrod;
   font-size:19px;
   height:48px;
@@ -2020,9 +2021,6 @@ div.TEMPEST {
 .node .dt-container{
   top:256px;
 }
-
-
-
 
 .torrentsTable thead th{
   background:radial-gradient(palegoldenrod, whitesmoke) !important;
@@ -2343,6 +2341,10 @@ div.upload{
 
   .row:last-child{
     width:93.5%;
+  }
+
+  .webtorrent{
+    margin-top:47px;
   }
 
   h3{
