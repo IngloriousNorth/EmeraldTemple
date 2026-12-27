@@ -1928,17 +1928,6 @@ header{
   border-top-right-radius:33px;
 }
 
-table.dataTable > thead th::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 4px;
-  pointer-events: none;
-  background: linear-gradient(to bottom, darkviolet, transparent);
-}
-
 .dataTable thead th:first-child:not(.node .dataTable thead th:first-child){
   padding-left:4px;
 }
