@@ -687,7 +687,7 @@ header{
 }
 
 .dt-container{
-  position:relative;
+  position:absolute !important;
   z-index:9997;
 }
 
@@ -2316,7 +2316,6 @@ h1{
     font-size:37px;
     right:7px;
   }
-  
 
   .upload .titleBreak span{
     width:300px;

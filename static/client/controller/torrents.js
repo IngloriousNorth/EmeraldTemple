@@ -18,23 +18,30 @@ function initializeTorrents(table ,cb) {
     assertAdvSearchUI();
     assertAdvButton();
 
-    const width = $(window).width > 1080;
+    let width = false;
+    if($(window).width() >= 1080){
+        width = true;
+    }
+
+    console.info(width)
     const page = TEMPEST.pageREC();
     let height;
-    if(page === "sources"){
-        if(width){
-            height = 'calc(100vh - 103px)'
+
+    if (page === "sources" || !page) {
+        if (width) {
+            // 50px thead
+            height = "calc(100vh - 100px)";
+        } else {
+            //works on my system
+            height = "calc(100vh - 150px)";
         }
-        else{
-            height = 'calc(100vh - 153px)'
-        }   
-    }
-    else if(page === "node"){
-        if(width){
-            height = 'calc(100vh - 403px)'
-        }
-        else{
-            height = 'calc(100vh - 453px)'
+    } else if (page === "node") {
+        if (width) {
+            // 50px padding-top on .dt-container + 300px graph + 50px thead
+            height = "calc(100vh - 450px)";
+        } else {
+            // 50px mobile header + 50px padding-top on .dt-container + 300px graph + 50px thead
+            height = "calc(100vh - 500px)";
         }
     }
 
