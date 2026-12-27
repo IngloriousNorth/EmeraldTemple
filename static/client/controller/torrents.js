@@ -251,6 +251,10 @@ function initializeTorrents(table ,cb) {
         $(this).text("Peers: 0");
         $(this).css("background", "lightseagreen")
         $(this).css("border", "3px solid gold")
+
+        if(client.get(d.infohash)){
+            client.remove(d.infohash);
+        }
         DL(d.infohash)
     });
   
