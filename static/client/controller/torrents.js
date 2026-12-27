@@ -18,6 +18,27 @@ function initializeTorrents(table ,cb) {
     assertAdvSearchUI();
     assertAdvButton();
 
+    const width = $(window).width > 1080;
+    const page = TEMPEST.pageREC();
+    let height;
+    if(page === "sources" || page === "set"){
+        if(width){
+            height = 'calc(100vh - 103px)'
+        }
+        else{
+            height = 'calc(100vh - 153px)'
+        }   
+    }
+    else if(page === "node"){
+        if(width){
+            height = 'calc(100vh - 337px)'
+        }
+        else{
+            console.log("here")
+            height = 'calc(100vh - 437px('
+        }
+    }
+
     var hashes = []
     var url = ""
     var checkTable = table;
@@ -69,7 +90,7 @@ function initializeTorrents(table ,cb) {
         order: [[ 4, "desc" ]],
         processing: true,
         scroller :true,
-        scrollY: TEMPEST.pageREC() === "sources" ? 'calc(100vh - 103px)' : 'calc(100vh - 337',
+        scrollY : height,
         searching: false,
         paging: true,
         stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
