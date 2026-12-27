@@ -1925,8 +1925,8 @@ header{
 
 }
 
-.dt-scroll-head table.dataTable > thead > tr > th:not(.torrentsTable th)::after,
-.dataTables_scrollHead table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
+table.dataTable > thead > tr > th:not(.torrentsTable th)::after,
+table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   content: "";
   position: absolute;
   left: 0;
