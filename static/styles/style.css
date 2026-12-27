@@ -688,6 +688,7 @@ header{
   position:absolute !important;
   z-index:9997;
   padding-top:100px;
+  padding-bottom:100px;
   background:orangered;
   box-shadow:0px -7px 7px gold;
   border:5px solid blue;
@@ -1018,7 +1019,7 @@ table.dataTable {
   height:33px;
   background:radial-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   color:gold !important;
-  border:2px solid blue !important;
+  border:3px solid blue !important;
   text-shadow:1px 1px #000000 !important;
   display:block;
   text-align:center;
@@ -1034,6 +1035,11 @@ table.dataTable {
 
 .torrentsTable td:first-child, .torrentsTable th:first-child{
   padding-left:11px !important;
+}
+
+.file_attr{
+  display:block;
+  padding-bottom:4px;
 }
 
 .torrentsTable a:hover{
@@ -1919,7 +1925,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(mediumseagreen, palegoldenrod, goldenrod);
+  background: linear-gradient(#50C878, palegoldenrod, goldenrod);
   text-shadow:1px 1px #000;
   color:orangered;
   border-top:4px dotted deepskyblue;
@@ -1929,6 +1935,10 @@ header{
   z-index:9999;
   font-family:"Cinzel Decorative", system-ui !important;
 
+}
+
+.torrentsTable td{
+  border-bottom:1px solid silver;
 }
 
 .dataTable thead th:first-child{
@@ -2044,14 +2054,13 @@ body{
   font-family:"Cinzel Decorative", sans-serif !important;
   font-size:16px !important;
   font-weight:bold;
-  text-shadow:1px 1px whitesmoke !important;
-  color:whitesmoke !important;
+  text-shadow:1px 2px black !important;
   text-align:left !important;
   box-shadow:3px 6px 9px goldenrod !important;
   border-bottom:2px dotted whitesmoke;
   position:relative;
   z-index:9998;
-  color:seagreen !important;
+  color:coral !important;
 }
 
 .torrentsTable td{
@@ -2368,6 +2377,7 @@ h1{
 
   .dt-container{
     padding-top:60px;
+    padding-bottom:60px;
   }  
 
   .dataTables_wrapper{
@@ -2765,7 +2775,8 @@ div.TEMPLE.webtorrent{
     border-collapse: separate !important; 
     border-spacing: 0; /* Prevents gaps between cells when separate */
     box-shadow: 2px 3px 2px lightgoldenrodyellow;
-    border:5px dotted gold !important;
+
+    border:5px dotted mediumseagreen !important;
     /* 2. Set your border radius */
     border-radius: 14px; 
     /* 3. Clip any children (like the table header background) to the curve */

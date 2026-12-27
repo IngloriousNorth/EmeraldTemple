@@ -165,7 +165,7 @@ function initializeTorrents(table ,cb) {
 
                         if (editionsAdded.indexOf(edition_torrent.edition.properties.uuid) === -1) {
                             // NEW EDITION: Create the full table wrapper with just this first row
-                            var fullTable = "<table class='torrentsTable'><thead><tr><th>File</th><th>DL</th><th>Revs</th><th>Size</th></tr></thead><tbody>" + 
+                            var fullTable = "<table class='torrentsTable'><thead><tr><th>Attrs</th><th>DL</th><th>Revs</th><th>Size</th><th>Time</th></tr></thead><tbody>" + 
                                             singleTrRow + "</tbody></table>";
                             
                             assertFirstEditionRow(record, edition_torrent, editionsAdded, currentApa, sourceIMG, dateField, authorField, classesField, fullTable);
@@ -234,7 +234,7 @@ function initializeTorrents(table ,cb) {
         
     //called on webtorrent route load, either refresh or a.webtorrent route()
         $(this).text("Peers: 0");
-        $(this).css("background", "lightseagreen")
+        $(this).css("background", "#007007")
         $(this).css("border", "3px solid gold")
 
         const hash = await client.get(d.infohash);
