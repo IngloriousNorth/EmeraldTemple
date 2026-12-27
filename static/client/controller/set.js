@@ -23,9 +23,7 @@ function crossWard(cb) {
         pageLength: 25,
         processing: true,
         lengthChange : false,
-        scrollY: $(window).width() >= 1080 ? 'calc(100vh - 225px)' : 'calc(100vh - 375px)',
         searching: false,
-        scroller:true,
         ajax: {
             url: "/set/" + currentWard,
             type: "POST",

@@ -1938,7 +1938,7 @@ header{
   border-top-left-radius:33px;
 }
 
-.dataTable thead th:nth-last-child(2):not(.torrentsTable thead th:nth-last-child(2)){
+.dataTable thead th:nth-last-child(2):not(.torrentsTable thead th:nth-last-child(2), .set thead th:nth-last-child(2)){
   border-top-right-radius:33px;
 }
 
