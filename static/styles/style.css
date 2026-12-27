@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(#50C777, whitesmoke, goldenrod);
+  background:radial-gradient(goldenrod, whitesmoke, #50C777);
   height:100%;
   position:fixed;
   overflow-y:auto;

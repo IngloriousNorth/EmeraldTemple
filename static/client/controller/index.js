@@ -93,7 +93,7 @@ const config = {
         {
             page : "webtorrent",
             fn: function(){
-                $("h1 a").text("Platonopolis").css("color", "#03fc8c")
+                $("h1 a").text("WebTorrent").css("color", "#03fc8c")
                 const infoHashParams = TEMPEST.paramREC().infoHash;
 
                 //shim to wait for serviceworker
@@ -158,7 +158,7 @@ function go() {
 
         $("#stupa").html("&#x13274;");
 
-        $("h1 a").text("Platonopolis").color("#03fc9c").css("text-shadow", "1px 1px goldenrod");
+        $("h1 a").text("EmeraldTemple").color("#03fc9c").css("text-shadow", "1px 1px goldenrod", "important");
        
     })
 
