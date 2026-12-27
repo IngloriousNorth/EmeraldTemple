@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(goldenrod, whitesmoke, #50C777);
+  background:linear-gradient(#50C777, WHITESMOKE, gold);
   height:100%;
   position:fixed;
   overflow-y:auto;
@@ -1001,7 +1001,7 @@ table.dataTable {
 .torrentsTable a{
   width:140px;
   height:33px;
-  background:linear-gradient(90deg, #50C777, whitesmoke, goldenrod);
+  background:linear-gradient(90deg, #50C777, whitesmoke, gold);
   color:gold !important;
   border:4px solid gold;
   text-shadow:1px 1px #000000 !important;
@@ -1908,7 +1908,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(180deg, #50C777, whitesmoke, goldenrod);
+  background: linear-gradient(180deg, #50C777, whitesmoke, gold);
   color:goldenrod;
   font-size:19px;
   height:48px;
