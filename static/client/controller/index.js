@@ -157,6 +157,8 @@ function go() {
         $('.a-enter-vr-button, .a-enter-ar-button').remove();
 
         $("#stupa").html("&#x13274;");
+
+        $("h1 a").text("Platonopolis").color("#03fc9c").css("text-shadow", "1px 1px goldenrod");
        
     })
 
