@@ -21,20 +21,20 @@ function initializeTorrents(table ,cb) {
     const width = $(window).width > 1080;
     const page = TEMPEST.pageREC();
     let height;
-    if(page === "sources" || page === "set"){
+    if(page === "sources"){
         if(width){
-            height = 'calc(100vh - 50px)'
+            height = 'calc(100vh - 103px)'
         }
         else{
-            height = 'calc(100vh - 103px)'
+            height = 'calc(100vh - 153px)'
         }   
     }
     else if(page === "node"){
         if(width){
-            height = 'calc(100vh - 350px)'
+            height = 'calc(100vh - 403px)'
         }
         else{
-            height = 'calc(100vh - 400px)'
+            height = 'calc(100vh - 453px)'
         }
     }
 
