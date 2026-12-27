@@ -691,8 +691,8 @@ header{
   position:absolute !important;
   z-index:9997;
   padding-top:100px;
-  background:gold;
-  box-shadow:0px -7px 7px orangered;
+  background:orangered;
+  box-shadow:0px -7px 7px gold;
   border:5px solid blue;
   border-radius:1000px;
   margin-top:27px;
@@ -2403,7 +2403,7 @@ h1{
     width:49px;
     height:49px;
     color:whitesmoke !important;
-    top:3px;
+    top:4px;
     left:4px;
     z-index:9999;
   }
