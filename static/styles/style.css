@@ -135,7 +135,7 @@ aside{
 
 aside input::placeholder, aside input{
   font-size:16px;
-  color:cyan;
+  color:lightcyan;
   font-family:"Fira Code", serif;
 }
 
@@ -206,9 +206,9 @@ aside input::placeholder, aside input{
   height:33px !important;
   text-align:center;
   display:block;
-  background-color:#000000 !important;
+  background-color:#777 !important;
   border-radius:5px;
-  border:2px dotted darkcyan;
+  border:2px dotted cyan;
   margin:0 auto;
   height:33px;
   font-family:"Fira Code", serif;
