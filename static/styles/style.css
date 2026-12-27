@@ -1946,10 +1946,6 @@ header{
   border-top-right-radius:33px;
 }
 
-.dataTable thead th:first-child:not(.node .dataTable thead th:first-child){
-  padding-left:4px;
-}
-
 
 .silver{
   color:silver !important; /* EXTREMELY IMPORTANT */
@@ -2355,11 +2351,7 @@ h1{
   .row:last-child{
     width:93.5%;
   }
-
-  .webtorrent{
-    margin-top:47px;
-  }
-
+  
   h3{
     font-size:24px;
   }
@@ -2409,10 +2401,6 @@ h1{
     top:3px;
     left:4px;
     z-index:9999;
-  }
-
-  .dataTable thead th:first-child{
-    padding-left:37px;
   }
 
   aside{
