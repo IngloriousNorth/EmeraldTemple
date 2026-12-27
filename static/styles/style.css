@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(#50D888, palegoldenrod, goldenrod);
+  background:radial-gradient(circle, goldenrod, whitesmoke, lightseagreen);
   height:100%;
   /*style*/
   position:fixed;
@@ -128,7 +128,7 @@ aside{
   color:gold;
   display:block;
   font-size:14px;
-  box-shadow:2px 3px 2px gold;
+  box-shadow:2px 3px 2px palegoldenrod;
   margin:0 auto;
 }
 
@@ -138,7 +138,7 @@ aside{
 
 aside input::placeholder, aside input{
   font-size:16px;
-  color:gold;
+  color:palegoldenrod;
   font-family:"Fira Code", serif;
 }
 
@@ -246,7 +246,7 @@ aside input::placeholder, aside input{
   height:333px;
   font-size:22px;
   line-height:33px;
-  color:#50D888;
+  color:seagreen;
   text-shadow:1px 1px gold;
   text-align:center;
 }
@@ -667,7 +667,7 @@ header{
   position:fixed;
   top:230px;
   right:-4px;
-  color:light#50D888;
+  color:lightseagreen;
   text-decoration:none;
   padding:16px;
   font-size:24px;
@@ -677,7 +677,7 @@ header{
 }
 
 #fs:hover{
-  color:#50D888;
+  color:seagreen;
 }
 
 .node .dt-container{
@@ -740,7 +740,7 @@ header{
   font-size:33px;
   letter-spacing:4px;
   padding: 14px 18px;
-  border-bottom: 1px solid light#50D888;
+  border-bottom: 1px solid lightseagreen;
 }
 
 .adv-modal-header h2 {
@@ -810,7 +810,7 @@ header{
   border-radius: 6px;
   background: silver !important;
   font-weight: 600;
-  box-shadow:2px 3px 2px #50D888 !important;
+  box-shadow:2px 3px 2px seagreen !important;
   cursor: pointer;
   font-family:"Headland One", serif;
 }
@@ -824,7 +824,7 @@ header{
 }
 
 .tabs a.top10, .tabs a.top10:visited, .mobile_tabs a.top10, .mobile_tabs a.top10:visited{
-  color:#50D888 !important;
+  color:seagreen !important;
 }
 
 .tabs, .mobile_tabs{
@@ -907,6 +907,10 @@ h2{
   padding-top:0px;
 }
 
+.dataTable td:not(.torrentsTable td, .child td) {
+  border-top: 4px solid goldenrod !important;
+}
+
 thead tr{
   
 }
@@ -954,7 +958,7 @@ aside img{
   padding-bottom:13px !important;
 }
 
-.child{
+.dataTable td .child:not(.dataTable td .child:last-child){
   border-bottom:6px solid palegoldenrod;
 }
 
@@ -1014,7 +1018,7 @@ table.dataTable {
   height:33px;
   background:radial-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   color:gold !important;
-  border:5px solid BLUE !important;
+  border:2px solid blue !important;
   text-shadow:1px 1px #000000 !important;
   display:block;
   text-align:center;
@@ -1033,9 +1037,9 @@ table.dataTable {
 }
 
 .torrentsTable a:hover{
-  border:5px solid goldenrod !important;
+  border:4px solid goldenrod !important;
   color:whitesmoke !important;
-  box-shadow:7x 7px 7px #50D888 !important;
+  box-shadow:7x 7px 7px seagreen !important;
 }
 
 
@@ -1610,7 +1614,7 @@ a.publisher:hover{
 
 
 #top10Title span a{
-  color:#50D888;
+  color:seagreen;
   
 }
 
@@ -1843,7 +1847,7 @@ footer{
 }
 
 .magnetURI:hover, a.webtorrent:hover, #torrent_infoHash:hover, .torrent_download:hover{
-  color:#50D888;
+  color:seagreen;
 }
 
 
@@ -1907,7 +1911,7 @@ h3{
 header{
   box-shadow:1px 3px 7px darkgoldenrod !important;
   border-bottom:4px solid gold; !important;
-  background:linear-gradient(180deg, light#50D888, #03fc8c, lightgoldenrodyellow) !important;
+  background:linear-gradient(180deg, lightseagreen, #03fc8c, lightgoldenrodyellow) !important;
 }
 
 .dataTable thead th:not(.torrentsTable thead th){
@@ -1915,8 +1919,8 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(#50D888, palegoldenrod, goldenrod);
-  text-shadow:2px 3px gold;
+  background: linear-gradient(mediumseagreen, palegoldenrod, goldenrod);
+  text-shadow:1px 1px #000;
   color:orangered;
   border-top:4px dotted deepskyblue;
   font-size:19px;
@@ -1945,14 +1949,14 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
 
 }
-
+/*
 .dataTable thead th:first-child:not(.torrentsTable thead th:first-child){
   border-top-left-radius:33px;
 }
 
 .dataTable thead th:nth-last-child(2):not(.torrentsTable thead th:nth-last-child(2), .set thead th:nth-last-child(2)){
   border-top-right-radius:33px;
-}
+}*/
 
 
 .silver{
@@ -1968,14 +1972,19 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
 }
 
 table.dataTable tr.dtrg-group th{
-  background:linear-gradient(90deg, palegoldenrod, #50D888);
+  background:linear-gradient(135deg, palegoldenrod, #03fc9c);
   box-shadow:2px 2px 4px silver;
   padding-top:15px;
   padding-bottom:15px;
   padding-left:7px;
+  border-top:6px solid coral;
   border-bottom:1px dotted gold;
 
 
+}
+
+table.dataTable tr.dtrg-group:first-child th{
+  border-top:0;
 }
 
 .output {
@@ -2013,7 +2022,7 @@ table.dataTable tr.dtrg-group th{
 }
 
 div.TEMPLE {
-    background-color:lightgoldenrodyellow !important;
+    background-color:#007007 !important;
 }
 
 .dt-info, .dt-layout-end{
@@ -2042,13 +2051,13 @@ body{
   border-bottom:2px dotted whitesmoke;
   position:relative;
   z-index:9998;
-  color:#50D888 !important;
+  color:seagreen !important;
 }
 
 .torrentsTable td{
   color:black;
   text-align:left;
-  background: GOLD !important;
+  background: gold !important;
   padding:16px 0 16px 0 !important;
   font-family: "Fira Code", sans-serif !important;
 }

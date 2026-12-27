@@ -194,10 +194,6 @@ function initializeTorrents(table ,cb) {
             if (TEMPLE.pageREC() === "node") {
                 assertButtonTab();
             }
-
-            const api = this.api();
-            scrollBody = document.querySelector(".TEMPLE");
-            scrollBody.scrollTop = 0;  
             
         }
     })

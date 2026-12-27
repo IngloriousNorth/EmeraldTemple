@@ -148,7 +148,7 @@ function formatAPACitationHTML(record, edition_torrent) {
 
   // 4. Build Publisher HTML
   if (publisher && publisher.properties && publisher.properties.name) {
-    var pubName = normalizeNoSpacing(toTitleCase(decodeEntities(decodeEntities(publisher.properties.name))));
+    var pubName = normalizeNoSpacing(toTitleCase(decodeEntities(decodeEntities(decodeEntities(publisher.properties.name)))));
     publisherHtml = "<a id='edition_span_publisher' class='TEMPLE node publisher' href='#node?label=publisher&uuid=" +
       publisher.properties.uuid + "'>" + toTitleCase(pubName) + "</a>" +
       (pubName.endsWith(".") ? "" : (source.type !== "Journal Article" ? ". " : ", "));
