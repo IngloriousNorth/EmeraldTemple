@@ -43,7 +43,7 @@ function processForce(){ //illocutionary force
 
 
 function processGlyph(){
-	if(TEMPEST.paramREC().uuid === "undefined")
+	if(TEMPLE.paramREC().uuid === "undefined")
 		return;
 
 	$.get("/aten/" + TEMPLE.paramREC().uuid, function(data){
