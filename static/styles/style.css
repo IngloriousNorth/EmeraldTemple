@@ -1909,7 +1909,7 @@ header{
   
   /* 1. Define your gradient */
   background: linear-gradient(180deg, #50C777, whitesmoke, goldenrod);
-  color:orangered;
+  color:goldenrod;
   font-size:19px;
   height:48px;
   position:relative;
