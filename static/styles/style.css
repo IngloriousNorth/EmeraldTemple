@@ -693,7 +693,7 @@ header{
   padding-top:100px;
   background:gold;
   box-shadow:0px -7px 7px orangered;
-  border:2px solid #000;
+  border:5px solid blue;
   border-radius:1000px;
   margin-top:27px;
 }
@@ -2363,7 +2363,7 @@ h1{
   }
  
   .dt-container{
-    padding-bottom:50px;
+    padding-bottom:37px;
   }
 
   .ui-autocomplete{
