@@ -82,6 +82,7 @@ aside{
   width:280px;
   background:radial-gradient(#50D888, palegoldenrod, goldenrod);
   height:100%;
+  /*style*/
   position:fixed;
   overflow-y:auto;
   z-index:9998;
