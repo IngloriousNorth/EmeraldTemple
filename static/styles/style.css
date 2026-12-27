@@ -80,14 +80,14 @@ audio{
 
 aside{
   width:280px;
-  background:linear-gradient(#50D888, palegoldenrod, goldenrod);
+  background:radial-gradient(#50D888, palegoldenrod, goldenrod);
   height:100%;
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid palegoldenrod !important;
-  border-left:24px solid palegoldenrod !important;
-  border-top:50px solid darkgoldenrod !important;
+  border-right:24px solid silver !important;
+  border-left:24px solid silver !important;
+  border-top:50px solid orangered !important;
   border-collapse:collapse;
 }
 
@@ -206,7 +206,7 @@ aside input::placeholder, aside input{
   height:33px !important;
   text-align:center;
   display:block;
-  background-color:#777 !important;
+  background:linear-gradient(silver, #777, slategray) !important;
   border-radius:5px;
   border:2px dotted cyan;
   margin:0 auto;
@@ -1450,6 +1450,7 @@ h1 a, h1 a:visited{
   letter-spacing:7px;
   display:block;
   border-bottom:6px dotted blue;
+  box-shadow: 0px 18px 5px -10px gold;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1909,7 +1910,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(seagreen, palegoldenrod, darkgoldenrod);
+  background: linear-gradient(#50D888, palegoldenrod, goldenrod);
   text-shadow:2px 3px gold;
   color:orangered;
   border-top:4px dotted deepskyblue;
@@ -1929,7 +1930,7 @@ table.dataTable thead th::after {
   bottom: -8px;
   height: 8px;
   pointer-events: none;
-  background: linear-gradient(to bottom, WHITESMOKE, transparent);
+  background: linear-gradient(to bottom, SLATEGRAY, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
@@ -2019,7 +2020,7 @@ body{
 }
 
 .torrentsTable thead th{
-  background:linear-gradient(silver, dimgray, slategray) !important;
+  background:linear-gradient(silver, #777, slategray) !important;
   border-bottom:none !important;
   box-shadow:none !important;
   font-family:"Cinzel Decorative", sans-serif !important;
