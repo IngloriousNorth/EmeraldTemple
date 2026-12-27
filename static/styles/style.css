@@ -87,7 +87,7 @@ aside{
   z-index:9998;
   border-right:24px solid silver !important;
   border-left:24px solid silver !important;
-  border-top:47px solid orangered !important;
+  border-top:50px solid seagreen !important;
   border-collapse:collapse;
 }
 
@@ -680,6 +680,10 @@ header{
 
 #fs:hover{
   color:seagreen;
+}
+
+.node .dt-container{
+  top:300px;
 }
 
 .dt-container{
@@ -2004,10 +2008,6 @@ div.TEMPEST {
 
 body{
   background:#000 !important;
-}
-
-.dt-container{
-  padding-bottom:50px;
 }
 
 .node .dt-container{

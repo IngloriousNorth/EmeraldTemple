@@ -23,18 +23,18 @@ function initializeTorrents(table ,cb) {
     let height;
     if(page === "sources" || page === "set"){
         if(width){
-            height = 'calc(100vh - 103px)'
+            height = 'calc(100vh - 50px)'
         }
         else{
-            height = 'calc(100vh - 153px)'
+            height = 'calc(100vh - 103px)'
         }   
     }
     else if(page === "node"){
         if(width){
-            height = 'calc(100vh - 337px)'
+            height = 'calc(100vh - 350px)'
         }
         else{
-            height = 'calc(100vh - 387px)'
+            height = 'calc(100vh - 400px)'
         }
     }
 
@@ -88,7 +88,6 @@ function initializeTorrents(table ,cb) {
         ],
         order: [[ 4, "desc" ]],
         processing: true,
-        scroller :true,
         scrollY : height,
         searching: false,
         paging: true,
