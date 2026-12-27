@@ -231,7 +231,7 @@ function initializeTorrents(table ,cb) {
         });
     });
 
-    $(document).off("click", "a.webtorrent").on("click", "a.webtorrent", function(e) {
+    $(document).off("click", "a.webtorrent").on("click", "a.webtorrent", async function(e) {
         e.preventDefault();
         const d = this.dataset;
         // Fix: Using d.infoHash (case sensitive) and adding quotes to selector       
@@ -241,9 +241,10 @@ function initializeTorrents(table ,cb) {
         $(this).css("background", "lightseagreen")
         $(this).css("border", "3px solid gold")
 
-        if(client.get(d.infohash)){
+        const hash = await client.get(d.infohash);
+        if(hash){
             client.remove(d.infohash);
-        }
+        };
         DL(d.infohash)
     });
   

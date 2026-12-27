@@ -92,21 +92,25 @@ const config = {
         },
         {
             page : "webtorrent",
-            fn: function(){
+            fn: async function(){
                 $("h1 a").text("EmeraldTemple").css("color", "#03fc8c").attr("href", "#");
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
-                //shim to wait for serviceworker
-                setTimeout(function(){
-                    if(!Array.isArray(infoHashParams)){
+                //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
+                if(!Array.isArray(infoHashParams)){
+                    if(!hash){
                         DL(infoHashParams);
                     }
-                    else{
-                        infoHashParams.forEach(function(infoHash){
+                }
+                else{
+                    infoHashParams.forEach(async function(infoHash){
+                        const hash = await client.get(infoHashParams);
+                        if(!hash){
                             DL(infoHash);
-                        })
-                    }
-                },1700)
+                        }
+                    })
+                }
+                //timeout is a shim to wait for client
             }
         }
     ]

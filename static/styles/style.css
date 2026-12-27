@@ -80,16 +80,15 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(lightseagreen, whitesmoke, goldenrod);
+  background:linear-gradient(#50D888, palegoldenrod, goldenrod);
   height:100%;
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid gold !important;
-  border-left:24px solid gold !important;
-  border-top:50px solid ORANGERED !important;
+  border-right:24px solid palegoldenrod !important;
+  border-left:24px solid palegoldenrod !important;
+  border-top:50px solid darkgoldenrod !important;
   border-collapse:collapse;
-  box-shadow:5px 5px 5px goldenrod;
 }
 
 #hieroglyph{
@@ -207,9 +206,9 @@ aside input::placeholder, aside input{
   height:33px !important;
   text-align:center;
   display:block;
-  background-color:#777 !important;
+  background-color:#000000 !important;
   border-radius:5px;
-  border:2px dotted cyan;
+  border:2px dotted darkcyan;
   margin:0 auto;
   height:33px;
   font-family:"Fira Code", serif;
@@ -244,7 +243,7 @@ aside input::placeholder, aside input{
   height:333px;
   font-size:22px;
   line-height:33px;
-  color:seagreen;
+  color:#50D888;
   text-shadow:1px 1px gold;
   text-align:center;
 }
@@ -670,7 +669,7 @@ header{
   position:fixed;
   top:230px;
   right:-4px;
-  color:lightseagreen;
+  color:light#50D888;
   text-decoration:none;
   padding:16px;
   font-size:24px;
@@ -680,7 +679,7 @@ header{
 }
 
 #fs:hover{
-  color:seagreen;
+  color:#50D888;
 }
 
 .node .dt-container{
@@ -692,14 +691,14 @@ header{
   z-index:9997;
   padding-top:100px;
   background:gold;
-  box-shadow:7px 7px 7px #000000;
-  border:6px solid skyblue;
+  box-shadow:0px -7px 7px orangered;
+  border:2px solid #000;
   border-radius:1000px;
   margin-top:27px;
 }
 
 .dataTable{
-  box-shadow:9px 9px 9px deepskyblue;
+  box-shadow:5px 5px 5px gold;
 
 }
 
@@ -741,7 +740,7 @@ header{
   font-size:33px;
   letter-spacing:4px;
   padding: 14px 18px;
-  border-bottom: 1px solid lightseagreen;
+  border-bottom: 1px solid light#50D888;
 }
 
 .adv-modal-header h2 {
@@ -811,7 +810,7 @@ header{
   border-radius: 6px;
   background: silver !important;
   font-weight: 600;
-  box-shadow:2px 3px 2px seagreen !important;
+  box-shadow:2px 3px 2px #50D888 !important;
   cursor: pointer;
   font-family:"Headland One", serif;
 }
@@ -825,7 +824,7 @@ header{
 }
 
 .tabs a.top10, .tabs a.top10:visited, .mobile_tabs a.top10, .mobile_tabs a.top10:visited{
-  color:seagreen !important;
+  color:#50D888 !important;
 }
 
 .tabs, .mobile_tabs{
@@ -956,7 +955,7 @@ aside img{
 }
 
 .child{
-  border-bottom:3px solid gold;
+  border-bottom:4px solid goldenrod;
 }
 
 .TEMPLE .about_us h2 span a{
@@ -1013,21 +1012,21 @@ table.dataTable {
 .torrentsTable a{
   width:140px;
   height:33px;
-  background:linear-gradient(90deg, #50C777, whitesmoke);
+  background:radial-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   color:gold !important;
-  border:4px solid blue;
+  border:4px solid #50D888;
   text-shadow:1px 1px #000000 !important;
   display:block;
   text-align:center;
   border-radius:10px;
   margin-bottom:13px;
   text-decoration:none !important;
-  box-shadow:2px 2px 2px dimgray;
+  box-shadow:3px 3px 3px dimgray;
 }
 
 .torrentsTable a:hover{
-  border:4px solid goldenrod;
-  color:palevioletred !important;
+  border:4px solid blue;
+  color:goldenrod !important;
   box-shadow:7x 7px 7px silver;
 }
 
@@ -1191,16 +1190,16 @@ h3{
 
 
 .torrentsTable th{
-  padding: 7px 0px 7px 0px !important;
+  padding: 15px 0px 15px 0px !important;
   font-size:16px;
 }
 
 .torrentsTable td:first-child, .torrentsTable th:first-child{
-  padding-left:5px;
+  padding-left:7px;
 }
 
 .torrentsTable td:last-child{
-  padding-right:5px;
+  padding-right:7px;
 }
 
 .dtr-details{
@@ -1212,15 +1211,9 @@ h3{
   
 }
 
-.torrentsTable .tr:last-child td{
-  padding-bottom:9px;
-}
-
-
-
 
 .torrentsTable{
-  font-size:13px;
+  font-size:14px;
 }
 
 a.link a.visited{
@@ -1456,7 +1449,7 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  border-bottom:5px solid blue;
+  border-bottom:5px dotted blue;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1612,7 +1605,7 @@ a.publisher:hover{
 
 
 #top10Title span a{
-  color:seagreen;
+  color:#50D888;
   
 }
 
@@ -1680,10 +1673,6 @@ a.source, a.author{
   padding-right:10px;
 }
 
-.torrentsTable td{
-  font-size:20px !important;
-}
-
 .sourceType{
   color:black;
   text-shadow:1px 2px GOLD;
@@ -1716,7 +1705,7 @@ a.TEMPLE:hover{
 }
 
 .ui-menu .ui-menu-item-wrapper.ui-state-active {
-    background: #000000 !important;
+    background: darkslategray !important;
     font-weight:italic !important;
     color:gold !important; /* Adjust text color for readability */
 }
@@ -1848,7 +1837,7 @@ footer{
 }
 
 .magnetURI:hover, a.webtorrent:hover, #torrent_infoHash:hover, .torrent_download:hover{
-  color:seagreen;
+  color:#50D888;
 }
 
 
@@ -1912,7 +1901,7 @@ h3{
 header{
   box-shadow:1px 3px 7px darkgoldenrod !important;
   border-bottom:4px solid gold; !important;
-  background:linear-gradient(180deg, lightseagreen, #03fc8c, lightgoldenrodyellow) !important;
+  background:linear-gradient(180deg, light#50D888, #03fc8c, lightgoldenrodyellow) !important;
 }
 
 .dataTable thead th:not(.torrentsTable thead th){
@@ -1920,10 +1909,10 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(seagreen, whitesmoke, palegoldenrod);
-  text-shadow:1px 2px gold;
-  color:goldenrod;
-  border-top:4px dotted orangered;
+  background: linear-gradient(#50D888, palegoldenrod, darkgoldenrod);
+  text-shadow:2px 3px gold;
+  color:orangered;
+  border-top:4px dotted deepskyblue;
   font-size:19px;
   height:50px;
   position:relative;
@@ -1940,7 +1929,7 @@ table.dataTable thead th::after {
   bottom: -8px;
   height: 8px;
   pointer-events: none;
-  background: linear-gradient(to bottom, #000000, transparent);
+  background: linear-gradient(to bottom, WHITESMOKE, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
@@ -1969,7 +1958,7 @@ table.dataTable thead th::after {
 }
 
 table.dataTable tr.dtrg-group th{
-  background:linear-gradient(90deg, palegoldenrod, #03fc8c);
+  background:linear-gradient(90deg, palegoldenrod, #50D888);
   box-shadow:2px 2px 4px silver;
   padding-top:15px;
   padding-bottom:15px;
@@ -2014,7 +2003,7 @@ table.dataTable tr.dtrg-group th{
 }
 
 div.TEMPLE {
-    background-color:lightcyan !important;
+    background-color:palegoldenrod !important;
 }
 
 .dt-info, .dt-layout-end{
@@ -2030,21 +2019,21 @@ body{
 }
 
 .torrentsTable thead th{
-  background:radial-gradient(palegoldenrod, whitesmoke) !important;
+  background:linear-gradient(silver, dimgray, slategray) !important;
   border-bottom:none !important;
   box-shadow:none !important;
   font-family:"Cinzel Decorative", sans-serif !important;
   font-size:16px !important;
   text-shadow:none !important;
-  color:#000 !important;
+  color:whitesmoke !important;
   text-align:left !important;
 }
 
 .torrentsTable td{
   color:black;
   text-align:left;
-
-  background:#EFEFEF;
+  background: palegoldenrod !important;
+  background:gold;
   padding:14px 0 14px 0 !important;
   font-family: "Fira Code", sans-serif !important;
 }
@@ -2212,7 +2201,7 @@ h2 span a{
 }
 
 .dataTable td:not(.torrentsTable td){
-  background-color:lightcyan;
+  background-color:lightgoldenrodyellow;
 }
 
 .torrents_graph{
@@ -2724,18 +2713,12 @@ div.TEMPLE.webtorrent{
 
 /* Force the torrentsTable to align with the indented text, not the margin */
 .torrentsTable {
-    width: calc(100% - 20px) !important; /* Subtract the padding amount */
-    margin-left: 10px !important; 
-    margin-right: 10px;
+    width: calc(100% - 64px) !important; /* Subtract the padding amount */
+    margin-left: 32px !important; 
+    margin-right: 32px;
 
 }
 
-/* Ensure the table header (thead) doesn't overflow or clip */
-.torrentsTable thead th {
-    padding: 5px 5px;
-    color:dimgray !important;
-    white-space: nowrap; /* Prevents text from wrapping and cutting off */
-}
 
 .torrentsTable td{
   padding-top:26px !important;
