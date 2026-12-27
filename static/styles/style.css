@@ -696,6 +696,8 @@ header{
   border:5px solid blue;
   border-radius:1000px;
   margin-top:27px;
+  border-left:0;
+  border-right:0;
 }
 
 .dataTable{
@@ -1923,7 +1925,8 @@ header{
 
 }
 
-table.dataTable thead th::after {
+.dt-scroll-head table.dataTable > thead > tr > th:not(.torrentsTable th)::after,
+.dataTables_scrollHead table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1931,7 +1934,7 @@ table.dataTable thead th::after {
   bottom: -8px;
   height: 8px;
   pointer-events: none;
-  background: linear-gradient(to bottom, ORAngereD, transparent);
+  background: linear-gradient(to bottom, orangered, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
