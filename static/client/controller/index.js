@@ -11,7 +11,7 @@ const config = {
                 //removeGraph(".torrents_graph");
 
                 initializeTorrents("sources", function () {
-                    $("h1 a").text("Sources").css("color", "#007BFF").fadeIn(2000);
+                    $("h1 a").text("Sources").css("color", "#007BFF");
                 });
                 
                 $(".torrents_graph").hide();
@@ -72,13 +72,13 @@ const config = {
                 crossWard(function(){
                     switch(TEMPEST.paramREC().ward){
                         case "authors":
-                            $("h2 span a").text("Authors").css("color", "gold").hide().fadeIn(1337);
+                            $("h1 a").text("Authors").css("color", "gold");
                             break;
                         case "classes":
-                            $("h2 span a").text("Classes").css("color", "#50C777").hide().fadeIn(1337);;
+                            $("h1 a").text("Classes").css("color", "cyan");
                             break;
                         case "publishers":
-                            $("h2 span a").text("Publishers").css("color", "mediumvioletred").hide().fadeIn(1337);;
+                            $("h1 a").text("Publishers").css("color", "palevioletred");
                             break;
                     }
                 });
