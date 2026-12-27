@@ -24,22 +24,22 @@ function initializeTorrents(table ,cb) {
     }
 
     console.info(width)
-    const page = TEMPEST.pageREC();
+    const page = TEMPLE.pageREC();
     let height;
 
     var hashes = []
     var url = ""
     var checkTable = table;
     if (table === "sources") {
-        if (!TEMPEST.paramREC()) {
+        if (!TEMPLE.paramREC()) {
             url = "/" + table
         } else {
             url = "/" + table + "/adv_search"
         }
-    } else if (TEMPEST.pageREC() === "top10") {
+    } else if (TEMPLE.pageREC() === "top10") {
         url = "/top10/" + table
     } else if (table === "node") {
-        url = "/" + table + "/" + TEMPEST.paramREC().label + "?uuid=" + TEMPEST.paramREC().uuid
+        url = "/" + table + "/" + TEMPLE.paramREC().label + "?uuid=" + TEMPLE.paramREC().uuid
     }
 
     dataTable = $("#" + table).DataTable({
@@ -80,7 +80,7 @@ function initializeTorrents(table ,cb) {
         //scrollY : height,
         searching: false,
         paging: true,
-        stateSave : (TEMPEST.pageREC() === "sources" && !TEMPEST.paramREC()) ? true : false,
+        stateSave : (TEMPLE.pageREC() === "sources" && !TEMPLE.paramREC()) ? true : false,
         info: true,
         lengthChange : false,
         rowGroup: {
@@ -92,15 +92,15 @@ function initializeTorrents(table ,cb) {
             url: url,
             type: "POST",
             data: {
-                title: TEMPEST.paramREC() ? TEMPEST.paramREC().title : "",
-                author: TEMPEST.paramREC() ? TEMPEST.paramREC().author : "",
-                classes: TEMPEST.paramREC() ? TEMPEST.paramREC().classes : "",
+                title: TEMPLE.paramREC() ? TEMPLE.paramREC().title : "",
+                author: TEMPLE.paramREC() ? TEMPLE.paramREC().author : "",
+                classes: TEMPLE.paramREC() ? TEMPLE.paramREC().classes : "",
                 all: "true",
-                publisher: TEMPEST.paramREC() ? TEMPEST.paramREC().publisher : "",
-                type: TEMPEST.paramREC() ? TEMPEST.paramREC().type : "",
-                media: TEMPEST.paramREC() ? TEMPEST.paramREC().media : "",
-                format: TEMPEST.paramREC() ? TEMPEST.paramREC().format : "",
-                res : TEMPEST.paramREC() ? TEMPEST.paramREC().res : ""
+                publisher: TEMPLE.paramREC() ? TEMPLE.paramREC().publisher : "",
+                type: TEMPLE.paramREC() ? TEMPLE.paramREC().type : "",
+                media: TEMPLE.paramREC() ? TEMPLE.paramREC().media : "",
+                format: TEMPLE.paramREC() ? TEMPLE.paramREC().format : "",
+                res : TEMPLE.paramREC() ? TEMPLE.paramREC().res : ""
             },
             dataSrc: function(data) {
                 refreshDTRecs();
@@ -120,11 +120,11 @@ function initializeTorrents(table ,cb) {
                         if(i===0)
                             authorField += "<span class='silver'> by </span>"
                         if (record._fields[1].length === 1){                            
-                            authorField += "<a class='TEMPEST node author' href='#node?label=author&uuid=" +
+                            authorField += "<a class='TEMPLE node author' href='#node?label=author&uuid=" +
                             field.properties.uuid + "'>" + decodeEntities(field.properties.name);
                         }
                         else{
-                            authorField += "<a class='TEMPEST node author' href='#node?label=author&uuid=" +
+                            authorField += "<a class='TEMPLE node author' href='#node?label=author&uuid=" +
                             field.properties.uuid + "'>" + decodeEntities(field.properties.name);
                             if(i < record._fields[1].length - 1){
                                 authorField += "<span class='silver'>, </span>"
@@ -143,7 +143,7 @@ function initializeTorrents(table ,cb) {
                     var classesField = " ";
                     record._fields[3].forEach(function(field, i) {
                         if (field.properties.uuid) {
-                            classesField += "<a class='TEMPEST node class' href='#node?label=class&uuid=" +
+                            classesField += "<a class='TEMPLE node class' href='#node?label=class&uuid=" +
                                 field.properties.uuid + "'>" + decodeEntities(field.properties.name);
                         }
                         if(record._fields[3].length > 1 && i < record._fields[3].length - 1){
@@ -191,29 +191,18 @@ function initializeTorrents(table ,cb) {
             })
 
             assertNodeNameFromData()
-            if (TEMPEST.pageREC() === "node") {
+            if (TEMPLE.pageREC() === "node") {
                 assertButtonTab();
             }
 
             const api = this.api();
-                const isScrollerDraw = Boolean(settings.oScroller || api.scroller);
-
-                // Only reset scrollTop on explicit page/filter/sort draws, not Scroller virtual-window draws
-                if (!isScrollerDraw && settings.iDraw > 1) {
-                    const container = api.table().container();
-                    const scrollBody = container
-                        ? container.querySelector(".dt-scroll-body, .dataTables_scrollBody")
-                        : null;
-
-                    if (scrollBody) {
-                        scrollBody.scrollTop = 0;
-                    }
-                }          
+            scrollBody = document.querySelector(".TEMPLE");
+            scrollBody.scrollTop = 0;  
             
         }
     })
 
-    if (TEMPEST.pageREC() === "top10") $('th').unbind('click.DT')
+    if (TEMPLE.pageREC() === "top10") $('th').unbind('click.DT')
     
     $(document).off("click", "#torrent_infoHash").on("click", "#torrent_infoHash", function(e){
       e.preventDefault();

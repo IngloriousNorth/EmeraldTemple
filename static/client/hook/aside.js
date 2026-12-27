@@ -1,15 +1,15 @@
 $(document).on("click", "#mobile_menu", function(e){
 	e.preventDefault()
-	$("div.TEMPEST").slideToggle();
+	$("div.TEMPLE").slideToggle();
 })
 
-$(document).on("TEMPEST", function(){
+$(document).on("TEMPLE", function(){
 	if($(window).width() < 1080) 
-		$("div.TEMPEST").show();
+		$("div.TEMPLE").show();
 })
 
 $(window).on("resize", function(){
 	if($(window).width() < 1080){
-		$("div.TEMPEST").show();
+		$("div.TEMPLE").show();
 	}
 })

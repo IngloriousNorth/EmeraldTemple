@@ -49,8 +49,8 @@ const config = {
                 
                 assertGraph();
                 initializeGraph();
-                if (!TEMPEST.paramREC() || !TEMPEST.paramREC().uuid) {
-                    TEMPEST.route("#torrents");
+                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().uuid) {
+                    TEMPLE.route("#torrents");
                     return;
                 }  
                 initializeTorrents("node", function(){
@@ -65,12 +65,12 @@ const config = {
             page: "set",
             fn: function() {
 
-                if (!TEMPEST.paramREC() || !TEMPEST.paramREC().ward) {
-                    TEMPEST.route("#torrents");
+                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().ward) {
+                    TEMPLE.route("#torrents");
                     return;
                 }  
                 crossWard(function(){
-                    switch(TEMPEST.paramREC().ward){
+                    switch(TEMPLE.paramREC().ward){
                         case "authors":
                             $("h1 a").text("People").css("color", "gold");
                             break;
@@ -93,8 +93,8 @@ const config = {
         {
             page : "webtorrent",
             fn: function(){
-                $("h1 a").text("WebTorrent").css("color", "#03fc8c")
-                const infoHashParams = TEMPEST.paramREC().infoHash;
+                $("h1 a").text("EmeraldTemple").css("color", "#03fc8c").attr("href", "#");
+                const infoHashParams = TEMPLE.paramREC().infoHash;
 
                 //shim to wait for serviceworker
                 setTimeout(function(){
@@ -115,7 +115,7 @@ const config = {
 function go() {
     $(".autosuggestBox").hide();
 
-    const params = TEMPEST.paramREC() ? TEMPEST.paramREC : {};
+    const params = TEMPLE.paramREC() ? TEMPLE.paramREC : {};
     $.get("../client/fragment/aside.html", function(data){
         $("aside").html(data);            
         headerAutocomplete();
@@ -141,10 +141,10 @@ function go() {
         })
         assertAdvSearchUI();
 
-        TEMPEST.initialize(config)
+        TEMPLE.initialize(config)
     })
 
-    $(document).on("TEMPEST", function(){       
+    $(document).on("TEMPLE", function(){       
             
         $("#hieroglyph").empty();
         // Hide routing search/warp UI

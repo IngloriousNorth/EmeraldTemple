@@ -4,7 +4,7 @@ function walkGraph() {
     gong.play().catch(function () {});
   } catch (_) {}
 
-  TEMPEST.route(
+  TEMPLE.route(
     "#sources?title=" +
       encodeURIComponent($("#search_sources").val()) +
       "&author=" +
@@ -27,8 +27,8 @@ function walkGraph() {
 }
 
 function traverseGraph(label, searchable){
-    TEMPEST.paramREM("label");
-    TEMPEST.paramREM("uuid");
+    TEMPLE.paramREM("label");
+    TEMPLE.paramREM("uuid");
     label = label.toLowerCase();
     var key = label;
     if(label === "source"){
@@ -41,12 +41,12 @@ function traverseGraph(label, searchable){
   if(key === "classes"){
     searchable = '"' + searchable + '"'
   }
-  TEMPEST.paramSET({search : true, [key] : searchable, type : "all", media : "all", format : "all", res : "all"})
+  TEMPLE.paramSET({search : true, [key] : searchable, type : "all", media : "all", format : "all", res : "all"})
 
   
   // YIELD TO EVENT LOOP: Defer routing so performance observers don't get starved
   setTimeout(function() {
-      TEMPEST.routeParams("#torrents");
+      TEMPLE.routeParams("#torrents");
   }, 0);
 }
 

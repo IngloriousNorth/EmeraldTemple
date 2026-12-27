@@ -38,7 +38,7 @@ function headerAutocomplete(){
             select: function(event, ui){
                 $(".search_sources_input").val("");
                 $(".mobile_menu").hide();
-                TEMPEST.route("#node?label=source&uuid=" + ui.item.value);
+                TEMPLE.route("#node?label=source&uuid=" + ui.item.value);
                 return false;
             }
         }).autocomplete("instance");
@@ -66,7 +66,7 @@ function headerAutocomplete(){
             },
             select: function(event, ui){
                 $(".search_authors_input").val("");
-                TEMPEST.route("#node?label=author&uuid=" + ui.item.value);
+                TEMPLE.route("#node?label=author&uuid=" + ui.item.value);
                 return false;
             }
         }).autocomplete("instance");
@@ -97,7 +97,7 @@ function headerAutocomplete(){
             select: function(event, ui){
                 $(".mobile_menu").hide();
                 $(".search_classes_input").val("");
-                TEMPEST.route("#node?label=class&uuid=" + ui.item.value);
+                TEMPLE.route("#node?label=class&uuid=" + ui.item.value);
                 return false;
             }
         }).autocomplete("instance");
@@ -126,7 +126,7 @@ function headerAutocomplete(){
             select: function(event, ui){
                 $(".search_publishers_input").val("");
                 $(".mobile_menu").hide();
-                TEMPEST.route("#node?label=publisher&uuid=" + encodeURIComponent(ui.item.value));
+                TEMPLE.route("#node?label=publisher&uuid=" + encodeURIComponent(ui.item.value));
                 return false;
             }
         }).autocomplete("instance");

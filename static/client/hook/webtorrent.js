@@ -23,7 +23,7 @@ $("html").off("click").on("click", "#files", function(e) {
     e.preventDefault();
     const infoHashes = getInfoHashArr();
     const query = buildInfoHashQuery(infoHashes);
-    TEMPEST.route(`#webtorrent${query}`);
+    TEMPLE.route(`#webtorrent${query}`);
 });
 
 function assertOutput(infoHash) {

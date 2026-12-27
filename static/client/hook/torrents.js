@@ -1,7 +1,7 @@
 
 
 function assertGraphParamsPendingReset(){
-  $("a TEMPEST.torrents").on("click", function(){
+  $("a TEMPLE.torrents").on("click", function(){
     resetGraphParams();
   })
 }
@@ -69,7 +69,7 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
     "<img class='tableImg' id='source_" + sourceUuid + "' src='" + finalCoverUrl + "'>" +
     "<span class='sourceType'>" + decodeEntities(decodeEntities(record._fields[0].properties.type)) + "</span>" +
     "<div class='torrentSource'>" +
-    "<div class='tableHeading'><a id='sourceTab' class='TEMPEST node source' href='#node?label=source&uuid=" + sourceUuid + "'>" +
+    "<div class='tableHeading'><a id='sourceTab' class='TEMPLE node source' href='#node?label=source&uuid=" + sourceUuid + "'>" +
     decodeEntities(decodeEntities(record._fields[0].properties.name)) +
     "</a>" + dateField + authorField + "</div><br><div class='torrentClasses'>" + classesField + "</div></div>",
 
@@ -149,7 +149,7 @@ function formatAPACitationHTML(record, edition_torrent) {
   // 4. Build Publisher HTML
   if (publisher && publisher.properties && publisher.properties.name) {
     var pubName = normalizeNoSpacing(toTitleCase(decodeEntities(decodeEntities(publisher.properties.name))));
-    publisherHtml = "<a id='edition_span_publisher' class='TEMPEST node publisher' href='#node?label=publisher&uuid=" +
+    publisherHtml = "<a id='edition_span_publisher' class='TEMPLE node publisher' href='#node?label=publisher&uuid=" +
       publisher.properties.uuid + "'>" + toTitleCase(pubName) + "</a>" +
       (pubName.endsWith(".") ? "" : (source.type !== "Journal Article" ? ". " : ", "));
   }
@@ -198,7 +198,7 @@ function assertGraphSearch(){
   $("#adv_all").prop("checked", false);
   $("#adv_any").prop("checked", true)
   
-  if(TEMPEST.paramREC() && TEMPEST.paramREC().all === "true"){
+  if(TEMPLE.paramREC() && TEMPLE.paramREC().all === "true"){
     
     $("#adv_all").prop("checked", true);
     $("#adv_any").prop("checked", false);
@@ -208,40 +208,40 @@ function assertGraphSearch(){
     $("#adv_any").prop("checked", true);
   }
   $("#adv_title").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().title
-      ? decodeURIComponent(TEMPEST.paramREC().title)
+    TEMPLE.paramREC() && TEMPLE.paramREC().title
+      ? decodeURIComponent(TEMPLE.paramREC().title)
       : ""
   );
   $("#adv_author").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().author
-      ? decodeURIComponent(TEMPEST.paramREC().author)
+    TEMPLE.paramREC() && TEMPLE.paramREC().author
+      ? decodeURIComponent(TEMPLE.paramREC().author)
       : ""
   );
   $("#adv_classes").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().classes
-      ? decodeURIComponent(TEMPEST.paramREC().classes) === "undefined"
+    TEMPLE.paramREC() && TEMPLE.paramREC().classes
+      ? decodeURIComponent(TEMPLE.paramREC().classes) === "undefined"
         ? ""
-        : decodeURIComponent(TEMPEST.paramREC().classes).replace(/['"]+/g, "")
+        : decodeURIComponent(TEMPLE.paramREC().classes).replace(/['"]+/g, "")
       : ""
   );
 
   $("#adv_publisher").val(
 
-    TEMPEST.paramREC() && TEMPEST.paramREC().publisher
-      ? toTitleCase(decodeURIComponent(TEMPEST.paramREC().publisher))
+    TEMPLE.paramREC() && TEMPLE.paramREC().publisher
+      ? toTitleCase(decodeURIComponent(TEMPLE.paramREC().publisher))
       : ""
   );
   $("#adv_type").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().type ? TEMPEST.paramREC().type : ""
+    TEMPLE.paramREC() && TEMPLE.paramREC().type ? TEMPLE.paramREC().type : ""
   );
   $("#adv_media").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().media
-      ? TEMPEST.paramREC().media
+    TEMPLE.paramREC() && TEMPLE.paramREC().media
+      ? TEMPLE.paramREC().media
       : ""
   );
   $("#adv_format").val(
-    TEMPEST.paramREC() && TEMPEST.paramREC().format
-      ? TEMPEST.paramREC().format
+    TEMPLE.paramREC() && TEMPLE.paramREC().format
+      ? TEMPLE.paramREC().format
       : ""
   );
 }
@@ -256,7 +256,7 @@ function assertAdvSearchUI(){
     $("#adv_format").append("<option value='all'>All Formats</option>");
     $("#adv_res").empty();
     $("#adv_res").append("<option value='all'>All Resolutions</option>")
-    if(TEMPEST.paramREC() && TEMPEST.paramREC().all === "true"){
+    if(TEMPLE.paramREC() && TEMPLE.paramREC().all === "true"){
       $("#adv_all").prop("checked", true);
       $("adv_any").prop("checked", false);
 
@@ -270,8 +270,8 @@ function assertAdvSearchUI(){
       $(option).val(val);
       $(option).text(decodeEntities(decodeEntities(val)));
       $("#adv_type").append(option);
-      if (TEMPEST.paramREC() && TEMPEST.paramREC().type) {
-        $("#adv_type").val(TEMPEST.paramREC() ? TEMPEST.paramREC().type : "");
+      if (TEMPLE.paramREC() && TEMPLE.paramREC().type) {
+        $("#adv_type").val(TEMPLE.paramREC() ? TEMPLE.paramREC().type : "");
       }
     });
     media.forEach(function (val) {
@@ -279,8 +279,8 @@ function assertAdvSearchUI(){
       $(option).val(val);
       $(option).text(decodeEntities(decodeEntities(val)));
       $("#adv_media").append(option);
-      if (TEMPEST.paramREC() && TEMPEST.paramREC().media) {
-        $("#adv_media").val(TEMPEST.paramREC() ? TEMPEST.paramREC().media : "");
+      if (TEMPLE.paramREC() && TEMPLE.paramREC().media) {
+        $("#adv_media").val(TEMPLE.paramREC() ? TEMPLE.paramREC().media : "");
       }
     });
     formats.forEach(function (val) {
@@ -288,9 +288,9 @@ function assertAdvSearchUI(){
       $(option).val(val);
       $(option).text(decodeEntities(decodeEntities(val)));
       $("#adv_format").append(option);
-      if (TEMPEST.paramREC() && TEMPEST.paramREC().format) {
+      if (TEMPLE.paramREC() && TEMPLE.paramREC().format) {
         $("#adv_format").val(
-          TEMPEST.paramREC() ? TEMPEST.paramREC().format : ""
+          TEMPLE.paramREC() ? TEMPLE.paramREC().format : ""
         );
 
       }
@@ -318,8 +318,8 @@ function assertAdvSearchUI(){
     $(option2).val("Scan");
     $(option2).text("Scan");
     $("#adv_res").append(option2);
-    if (TEMPEST.paramREC() && TEMPEST.paramREC().res) {
-        $("#adv_res").val(TEMPEST.paramREC().res);
+    if (TEMPLE.paramREC() && TEMPLE.paramREC().res) {
+        $("#adv_res").val(TEMPLE.paramREC().res);
     }
 }
 

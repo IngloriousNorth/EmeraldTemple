@@ -1,16 +1,16 @@
 /**
- * THE TEMPEST LOG: A fusion of maritime discipline and existential clarity.
+ * THE TEMPLE LOG: A fusion of maritime discipline and existential clarity.
  * We resolve to make the code sail by ensuring its properties are 'Ready-to-hand'.
  */
 
 // SMEE: This here listener is the lookout! 
 // If it ain't lookin' for the trigger, the ship won't move!
-$(document).on("TEMPEST", function() {
-    let page = TEMPEST.pageREC();
-    TEMPEST.render(page);
+$(document).on("TEMPLE", function() {
+    let page = TEMPLE.pageREC();
+    TEMPLE.render(page);
 });
 
-var TEMPEST = { 
+var TEMPLE = { 
     _dir: "client/partials",
     _fade: false,
     _helm: [],
@@ -41,7 +41,7 @@ var TEMPEST = {
             
             // If the path has actually changed, we must re-disclose the Truth (render)
             if (that.currentPage !== target) {
-                $(document).trigger("TEMPEST"); 
+                $(document).trigger("TEMPLE"); 
             } else {
                 // If only parameters changed, just update the helm rituals
                 that.helm(target); 
@@ -53,7 +53,7 @@ var TEMPEST = {
         var currentHash = window.location.hash.split('?')[0].substring(1);
         var startingPage = currentHash || that._default;
 
-        $(document).trigger("TEMPEST")
+        $(document).trigger("TEMPLE")
         that.DOM();
         if (cb) cb();
 
@@ -69,7 +69,7 @@ var TEMPEST = {
         // This ensures the signal only travels one way.
         const page = this._link_rec(origin).path;
         //this.render(page);
-        $(document).trigger("TEMPEST");
+        $(document).trigger("TEMPLE");
     },
     routeParams: function(newAnchor) {
         // 1. Get the current hash (e.g., "#home?id=123&user=jane")
@@ -138,15 +138,15 @@ var TEMPEST = {
         // GUARD: Only bind the lookout once!
         if (this._isBound) return; 
 
-        $(document).off("click", "a.TEMPEST").on("click", "a.TEMPEST", function(e) {
+        $(document).off("click", "a.TEMPLE").on("click", "a.TEMPLE", function(e) {
             /*if(e.shiftKey){
                 e.preventDefault(); // Added here as a secondary fallback
-                $(this).trigger("TEMPEST_SHIFT");
+                $(this).trigger("TEMPLE_SHIFT");
                 return;
             }
             else if(e.ctrlKey){
                 e.preventDefault();
-                $(this).trigger("TEMPEST_CTRL");
+                $(this).trigger("TEMPLE_CTRL");
                 return;
             }*/
 
@@ -185,7 +185,7 @@ var TEMPEST = {
    and we cast it into the abyss so that it may no longer 
    burden the 'Being-in-the-URL'! */
     paramREM: function(param) {
-        if (!this.paramREC() || !(param in TEMPEST.paramREC())) {
+        if (!this.paramREC() || !(param in TEMPLE.paramREC())) {
             return;
         }
         // 1. We disclose the horizon by splitting the path from the search-silt
@@ -284,7 +284,7 @@ var TEMPEST = {
     },
 
     _invisible_page: function(page) {
-        $(".TEMPEST div." + page).hide();
+        $(".TEMPLE div." + page).hide();
     },
 
     _show_div: function(path) {

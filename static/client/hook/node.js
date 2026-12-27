@@ -1,11 +1,11 @@
 function assertNodeNameFromData() {
-    if(TEMPEST.paramREC() && TEMPEST.paramREC().uuid === "undefined"){
+    if(TEMPLE.paramREC() && TEMPLE.paramREC().uuid === "undefined"){
         $("h2 span a").css("color", "red").text("No Node Found!").fadeIn(5555)
         $("#sentinel").hide();
         history.go(-2);
         return;
     }
-    const params = TEMPEST.paramREC();
+    const params = TEMPLE.paramREC();
     const targetUuid = params?.uuid ? String(params.uuid).trim().toLowerCase() : null;
     const targetLabel = params?.label; // 'source', 'author', 'class', 'publisher'
 
@@ -81,11 +81,11 @@ function updateTitleUI(name, label) {
     }
 
     $("h1 a").text(name.substr(0,88))
-       .attr("class", "TEMPEST node")
-       .attr("href", "#node?label=" + label + "&uuid=" + (TEMPEST.paramREC() ? TEMPEST.paramREC().uuid : "undefined"))
+       .attr("class", "TEMPLE node")
+       .attr("href", "#node?label=" + label + "&uuid=" + (TEMPLE.paramREC() ? TEMPLE.paramREC().uuid : "undefined"))
        .css("color", colors[label] || "whitesmoke")
 
-    TEMPEST.DOM();
+    TEMPLE.DOM();
   
 }
 

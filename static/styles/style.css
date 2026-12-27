@@ -80,15 +80,16 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(goldenrod, whitesmoke, seagreen);
+  background:radial-gradient(lightseagreen, whitesmoke, goldenrod);
   height:100%;
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid silver !important;
-  border-left:24px solid silver !important;
+  border-right:24px solid gold !important;
+  border-left:24px solid gold !important;
   border-top:50px solid ORANGERED !important;
   border-collapse:collapse;
+  box-shadow:5px 5px 5px goldenrod;
 }
 
 #hieroglyph{
@@ -119,7 +120,7 @@ aside{
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 2px dotted lightseagreen;
+  border: 2px dotted goldenrod;
   font-family:"Cinzel Decorative", sans-serif;
   background: palegoldenrod;
   font-size: 0.95rem;
@@ -135,7 +136,7 @@ aside{
 
 aside input::placeholder, aside input{
   font-size:16px;
-  color:silver;
+  color:cyan;
   font-family:"Fira Code", serif;
 }
 
@@ -206,9 +207,9 @@ aside input::placeholder, aside input{
   height:33px !important;
   text-align:center;
   display:block;
-  background-color:lightcyan !important;
+  background-color:#777 !important;
   border-radius:5px;
-  border:2px dotted orangered;
+  border:2px dotted cyan;
   margin:0 auto;
   height:33px;
   font-family:"Fira Code", serif;
@@ -276,7 +277,7 @@ aside input::placeholder, aside input{
   border-radius:2px;
 }
 
-.TEMPEST .home{
+.TEMPLE .home{
   position:fixed;
   z-index:9999;
   top:0;
@@ -285,7 +286,7 @@ aside input::placeholder, aside input{
   background:linear-gradient(137deg, lightgoldenrodyellow, #03fc8c, whitesmoke);
 }
 
-.TEMPEST > div{
+.TEMPLE > div{
   top:0px;
   position:relative;
 }
@@ -570,7 +571,7 @@ label{
 
 
 
-div.TEMPEST{
+div.TEMPLE{
 
     overflow-y: auto;
     color:black;
@@ -691,7 +692,8 @@ header{
   z-index:9997;
   padding-top:100px;
   background:gold;
-  border:6px sold whitesmoke;
+  box-shadow:7px 7px 7px #000000;
+  border:6px solid skyblue;
   border-radius:1000px;
   margin-top:27px;
 }
@@ -954,10 +956,10 @@ aside img{
 }
 
 .child{
-  border-bottom:4px solid coral;
+  border-bottom:3px solid gold;
 }
 
-.TEMPEST .about_us h2 span a{
+.TEMPLE .about_us h2 span a{
   color:goldenrod;
 }
 
@@ -1454,7 +1456,7 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  border-bottom:2px solid #000000;
+  border-bottom:5px solid blue;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1709,7 +1711,7 @@ a.source, a.author{
   position:relative;
 }
 
-a.TEMPEST:hover{
+a.TEMPLE:hover{
   color:hotpink !important;
 }
 
@@ -1913,21 +1915,32 @@ header{
   background:linear-gradient(180deg, lightseagreen, #03fc8c, lightgoldenrodyellow) !important;
 }
 
-.dataTable thead th{
+.dataTable thead th:not(.torrentsTable thead th){
   overflow:visible !important;                                                                  
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(seagreen, whitesmoke, goldenrod);
+  background: linear-gradient(seagreen, whitesmoke, palegoldenrod);
   text-shadow:1px 2px gold;
   color:goldenrod;
-  border-top:2px dotted white;
+  border-top:4px dotted orangered;
   font-size:19px;
   height:50px;
   position:relative;
   z-index:9999;
   font-family:"Headland One", system-ui !important;
 
+}
+
+table.dataTable thead th::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #000000, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
@@ -2000,8 +2013,8 @@ table.dataTable tr.dtrg-group th{
 
 }
 
-div.TEMPEST {
-    background-color:lightgoldenrodyellow !important;
+div.TEMPLE {
+    background-color:lightcyan !important;
 }
 
 .dt-info, .dt-layout-end{
@@ -2081,7 +2094,7 @@ body{
   padding:0px 5px 0px 5px;
 }
 
-.torrents_graph, a.TEMPEST{
+.torrents_graph, a.TEMPLE{
 
     /* Prevents all native browser touch actions (scroll, zoom, swipe-to-back) */
     touch-action: pan-y;
@@ -2247,7 +2260,7 @@ div.upload{
 }
 
 @media only screen and (max-width: 1079px) {
-  body, div.TEMPEST{
+  body, div.TEMPLE{
     overflow-x:hidden;
   }
 
@@ -2378,7 +2391,7 @@ h1{
   margin:0 auto;
  }
 
- div.TEMPEST{
+ div.TEMPLE{
     width:100%;
     left:0;
     height:100% !important;
@@ -2505,7 +2518,7 @@ h1{
     object-fit: contain; 
 }
 
-div.TEMPEST.webtorrent{
+div.TEMPLE.webtorrent{
   overflow-x:auto !important;
 }
   
@@ -2761,6 +2774,6 @@ div.TEMPEST.webtorrent{
   text-overflow: ellipsis;
 }
 }
-.TEMPEST .home{
+.TEMPLE .home{
 
 }

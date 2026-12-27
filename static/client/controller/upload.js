@@ -590,7 +590,7 @@ function submitUploadPost() {
 		resetUpload();
 		closeUploadModal();
 		if (data && data.uuid) {
-			TEMPEST.route("#node?label=source&uuid=" + data.uuid);
+			TEMPLE.route("#node?label=source&uuid=" + data.uuid);
 		}
 	}).fail(function () {
 		$("body").css("cursor", "default");
@@ -874,11 +874,11 @@ function loadSourceForUploadModal(sourceUuid) {
 			$("#newUploadHeader a")
 				.text(" " + toTitleCase(titleVal))
 				.attr("href", "#node?label=source&uuid=" + uploadModel.uuid)
-				.addClass("TEMPEST source")
+				.addClass("TEMPLE source")
 				.off("click")
 				.on("click", function (e) {
 					e.preventDefault();
-					TEMPEST.route("#source?uuid=" + uploadModel.uuid);
+					TEMPLE.route("#source?uuid=" + uploadModel.uuid);
 				});
 
 			uploadModel.title = titleVal;
@@ -1018,8 +1018,8 @@ function addAuthorArea(id, author, cb) {
 	$(a).attr("href", "#node?label=author&uuid=" + encodeURIComponent(id));
 	$(a).on("click", function (e) {
 		e.preventDefault();
-		if (window.TEMPEST && TEMPEST.route) {
-			TEMPEST.route("#node?label=author&uuid=" + encodeURIComponent(id));
+		if (window.TEMPLE && TEMPLE.route) {
+			TEMPLE.route("#node?label=author&uuid=" + encodeURIComponent(id));
 		}
 	});
 
@@ -1078,8 +1078,8 @@ function addAuthor(data) {
 function htmlUpload() {
 	ensureUploadModal();
 	resetUpload();
-	if (window.TEMPEST && typeof TEMPEST.DOM === "function") {
-		TEMPEST.DOM();
+	if (window.TEMPLE && typeof TEMPLE.DOM === "function") {
+		TEMPLE.DOM();
 	}
 	uploadAutocomplete();
 

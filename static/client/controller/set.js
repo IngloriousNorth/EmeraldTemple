@@ -1,6 +1,6 @@
 function crossWard(cb) {
     //no class 1:02
-    const currentWard = TEMPEST.pageREC() === "set" ? TEMPEST.paramREC().ward : null;
+    const currentWard = TEMPLE.pageREC() === "set" ? TEMPLE.paramREC().ward : null;
     // STARDATE 202512.18.1355ms: Consolidating 'ward' and 'set'
 
     if ($.fn.DataTable.isDataTable("#set")) {
@@ -49,7 +49,7 @@ function crossWard(cb) {
                                    record._fields[2].low : (record._fields[2] || 0);
                    
                     records.push([
-                        `<a class='TEMPEST node ` + field + `' href='#node?label=${field}&uuid=${nodeUuid}'>` + (currentWard === "publishers" ? toTitleCase(decodeEntities(name)) : decodeEntities(name)) + `</a>`,
+                        `<a class='TEMPLE node ` + field + `' href='#node?label=${field}&uuid=${nodeUuid}'>` + (currentWard === "publishers" ? toTitleCase(decodeEntities(name)) : decodeEntities(name)) + `</a>`,
                         count,
                         revs
                     ]);
@@ -61,7 +61,7 @@ function crossWard(cb) {
             }
         },
         drawCallback: function() {
-            if (typeof TEMPEST !== 'undefined') TEMPEST.DOM();
+            if (typeof TEMPLE !== 'undefined') TEMPLE.DOM();
             cb()
         }
     });

@@ -3,7 +3,7 @@ function assertSentinel(){
     $("#stupa").click(function(e){
       e.preventDefault();
       $('body').css('cursor', 'progress');
-      if(TEMPEST.pageREC() !== "node"){
+      if(TEMPLE.pageREC() !== "node"){
         processMahoo();
         return;
       }

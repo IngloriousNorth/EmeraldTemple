@@ -1,11 +1,11 @@
 function initializeGraph() {
-    if (TEMPEST.pageREC() === "sources" && TEMPEST.paramREC().search) {
-        $.post("/graph_search", TEMPEST.paramREC(), function(data) {
+    if (TEMPLE.pageREC() === "sources" && TEMPLE.paramREC().search) {
+        $.post("/graph_search", TEMPLE.paramREC(), function(data) {
             graph(data); 
         });
     }
-    else if(TEMPEST.pageREC() === "node"){
-        $.post("/node_graph/" + TEMPEST.paramREC().label, {uuid : TEMPEST.paramREC().uuid}, function(data){
+    else if(TEMPLE.pageREC() === "node"){
+        $.post("/node_graph/" + TEMPLE.paramREC().label, {uuid : TEMPLE.paramREC().uuid}, function(data){
             graph(data);
         });
     }
@@ -24,22 +24,22 @@ function graph(data) {
     renewObelisk();
 
     var titles = [];
-    if (TEMPEST.paramREC() && TEMPEST.paramREC().title) {
-        let cleanedTitleStr = remove_stopwords(decodeEntities(decodeEntities(TEMPEST.paramREC().title)));
+    if (TEMPLE.paramREC() && TEMPLE.paramREC().title) {
+        let cleanedTitleStr = remove_stopwords(decodeEntities(decodeEntities(TEMPLE.paramREC().title)));
         titles = cleanedTitleStr.split(" ").filter(t => t.length > 0).map(t => t.trim().toLowerCase().replace(/\s/g, '').replace(/[!,:]/g, ""));
     }
 
     var classes = [];
-    if (TEMPEST.paramREC() && TEMPEST.paramREC().classes) {
+    if (TEMPLE.paramREC() && TEMPLE.paramREC().classes) {
         try {
-            classes = JSON.parse(decodeEntities(decodeEntities(TEMPEST.paramREC().classes))).split(",");
+            classes = JSON.parse(decodeEntities(decodeEntities(TEMPLE.paramREC().classes))).split(",");
             classes = classes.map(c => decodeEntities(decodeEntities(c.trim().toLowerCase())).replace(/\s/g, ''));
         } catch(e) { classes = []; }
     }
 
     var publishers = [];
-    if (TEMPEST.paramREC() && TEMPEST.paramREC().publisher) {
-        let cleanedPubStr = remove_publisher_stopwords(decodeEntities(decodeEntities(TEMPEST.paramREC().publisher)));
+    if (TEMPLE.paramREC() && TEMPLE.paramREC().publisher) {
+        let cleanedPubStr = remove_publisher_stopwords(decodeEntities(decodeEntities(TEMPLE.paramREC().publisher)));
         publishers = cleanedPubStr.split(" ").filter(p => p.length > 0).map(t => t.trim().toLowerCase().replace(/\s/g, '').replace(/[!,:]/g, ""));
     }
 
@@ -85,19 +85,19 @@ function graph(data) {
             }
             else if (label === "Source") {
                 nodeUUIDs.push(id);
-                var isMatch = (TEMPEST.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPEST.paramREC().uuid);
+                var isMatch = (TEMPLE.pageREC() === "torrents") ? titles.some(t => rawName.toLowerCase().includes(t)) : (id === TEMPLE.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Source" : "Source", name: rawName, count: 0, color: "BLUE" });
             } 
             else if (label === "Author") {
-                var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
+                var isMatch = (TEMPLE.pageREC() === "node") && (id === TEMPLE.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Author" : "Author", name: rawName, count: 0, color: "gold" });
             } 
             else if (label === "Class") {
-                var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
+                var isMatch = (TEMPLE.pageREC() === "node") && (id === TEMPLE.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Class" : "Class", name: rawName, count: 0, color: "cyan" });
             }
             else if (label === "Publisher") {
-                var isMatch = (TEMPEST.pageREC() === "node") && (id === TEMPEST.paramREC().uuid);
+                var isMatch = (TEMPLE.pageREC() === "node") && (id === TEMPLE.paramREC().uuid);
                 Obelisk.nodes.push({ id: id, group: isMatch ? "Find Publisher" : "Publisher", name: toTitleCase(rawName), count: 0, color: "palevioletred" });
             }
         }
@@ -199,7 +199,7 @@ function graph(data) {
         });
     }
 
-    graphRenderVR("." + TEMPEST.pageREC() + "_graph");
+    graphRenderVR("." + TEMPLE.pageREC() + "_graph");
 }  
 
 let highlightedNode = null;
@@ -362,9 +362,9 @@ Graph.onNodeHover(node => {
         .linkOpacity(link => link.isGold ? 1 : 0.06);
 
     Graph.d3Force('charge').strength(-333);
-    Graph.d3Force('link').distance(333);
-    Graph.d3Force('center').strength(0.33);
-    Graph.cooldownTime(3333);
+    Graph.d3Force('link').distance(555);
+    Graph.d3Force('center').strength(0.0777);
+    Graph.cooldownTime(2250);
 
     setTimeout(function(){
         VRBtn();
@@ -537,7 +537,7 @@ function handleNormalClick(clickedNode) {
             processAbacus(d);
         }
         else{
-            TEMPEST.route(`#node?label=${label}&uuid=${d.id}`);
+            TEMPLE.route(`#node?label=${label}&uuid=${d.id}`);
         }
         
         setTimeout(() => {
