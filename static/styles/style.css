@@ -1015,7 +1015,7 @@ table.dataTable {
   height:33px;
   background:radial-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   color:gold !important;
-  border:4px solid #50D888;
+  border:4px solid GOLD !important;
   text-shadow:1px 1px #000000 !important;
   display:block;
   text-align:center;
@@ -1915,7 +1915,7 @@ header{
   text-shadow:2px 3px gold;
   color:orangered;
   border-top:4px dotted deepskyblue;
-  font-size:16px;
+  font-size:19px;
   height:50px;
   position:relative;
   z-index:9999;
