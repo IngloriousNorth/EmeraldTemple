@@ -80,11 +80,12 @@ audio{
 
 aside{
   width:280px;
-  background:linear-gradient(goldenrod, whitesmoke, #50C777);
+  background:radial-gradient(goldenrod, whitesmoke, #50C777);
   height:100%;
   position:fixed;
   overflow-y:auto;
   z-index:9998;
+  box-shadow:7px 7px 7px whitesmoke;
   border-right:24px solid #CDCDCD !important;
   border-left:24px solid #CDCDCD !important;
   border-top:50px solid ORANGERED !important;
@@ -665,7 +666,7 @@ header{
 
 #fs{
   position:fixed;
-  top:256px;
+  top:230px;
   right:-4px;
   color:lightseagreen;
   text-decoration:none;
@@ -1263,7 +1264,7 @@ a.adv_toggle{
 /* CAPTAIN'S LOG 8:28 */
  
 .active .page-link{
-  background-color:orangered !important;
+  background-color:black !important;
   color:gold !important;
   font-family:"Headland One", serif;
 }
@@ -1454,9 +1455,10 @@ h1 a, h1 a:visited{
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
-  padding-top:18px;
+  padding-top:14px;
   width:240px;
-  border-bottom:7px solid #007BFF !important;
+  border-bottom:7px solid skyblue !important;
+  box-shadow:0 7px 14px -7px white;
   z-index:9999;
   height:50px !important;
   overflow:hidden;
@@ -1675,7 +1677,7 @@ a.source, a.author{
 
 
 .titles a.source, .node a.source, .top10 a.source{
-  padding-right:11px;
+  padding-right:10px;
 }
 
 .torrentsTable td{
@@ -1913,39 +1915,36 @@ header{
   background:linear-gradient(180deg, lightseagreen, #03fc8c, lightgoldenrodyellow) !important;
 }
 
-.dataTable{
-  border-collapse:separate;
-  border-spacing:1px;
-  border-left:12px solid whitesmoke;
-  border-right:12px solid whitesmoke;
-}
-
-.dataTable thead{
-  width:100%;
-}
-
 .dataTable thead th{
-                                                                                   
+  overflow:visible !important;                                                                  
   border-bottom:2px dotted GOLD !important;
-  box-shadow:7px 7px 7px black !important;
   /* 1. Define your gradient */
   background: linear-gradient(180deg, goldenrod, whitesmoke, #50C777);
-  border-top:4px solid orangered;
-  color:dimgray;
-  text-shadow:2px 2px darkgoldenrod;
+  border-top:5px solid orangered;
+  color:goldenrod;
   font-size:19px;
-  z-index:9999;
-  height:50px;
+  height:48px;
   position:relative;
-
   z-index:9999;
   font-family:"Headland One", system-ui !important;
 
 }
 
+table.dataTable thead th::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, whitesmoke, transparent);
+}
+
 .dataTable thead th:first-child:not(.node .dataTable thead th:first-child){
   padding-left:4px;
 }
+
 
 .silver{
   color:silver !important; /* EXTREMELY IMPORTANT */
@@ -1999,7 +1998,7 @@ table.dataTable tr.dtrg-group th{
 
 .dataTable td{
   font-family:"Headland One", serif !important;
-  font-size:16px !important;
+  font-size:14px !important;
   text-align:justify;
 
 }
