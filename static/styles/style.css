@@ -1100,10 +1100,6 @@ input{
   padding: 0px;
 }
 
-.node .dt-container{
-  padding-bottom:50px;
-}
-
 /* Color-coding individual items by class */
 .ui-autocomplete .ui-menu-item a.source-item {
   color: blue !important; /* Default / Sources */
@@ -2351,7 +2347,7 @@ h1{
   .row:last-child{
     width:93.5%;
   }
-  
+
   h3{
     font-size:24px;
   }
@@ -2360,6 +2356,9 @@ h1{
     height:60px;
   }
  
+  .dt-container{
+    padding-bottom:50px;
+  }
 
   .ui-autocomplete{
     width:299px;
