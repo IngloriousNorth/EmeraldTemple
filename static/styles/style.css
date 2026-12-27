@@ -685,9 +685,7 @@ header{
 .dt-container{
   position:relative;
   z-index:9997;
-  padding-top:77px;
-  border-:10px solid palegoldenrod;
-  border-radius:777px;
+  padding-top:60px;
 }
 
 .dataTable{
@@ -1458,7 +1456,7 @@ h1 a, h1 a:visited{
   display:block;
   padding-top:14px;
   width:240px;
-  border-bottom:7px solid skyblue !important;
+  border-bottom:7px solid #007BFF !important;
   box-shadow:0 7px 14px -7px white;
   z-index:9999;
   height:50px !important;
@@ -1921,7 +1919,6 @@ header{
   border-bottom:2px dotted GOLD !important;
   /* 1. Define your gradient */
   background: linear-gradient(180deg, goldenrod, whitesmoke, #50C777);
-  border-top:4px solid orangered;
   color:goldenrod;
   font-size:19px;
   height:48px;
@@ -2015,7 +2012,6 @@ div.TEMPEST {
 .dt-container{
   margin-top:27px;
   position:relative !important;
-  background:gold;
 } 
 
 .node .dt-container{
@@ -2391,7 +2387,7 @@ div.upload{
     font-size:40px;
     width:49px;
     height:49px;
-    color:orangered !important;
+    color:whitesmoke !important;
     top:3px;
     left:4px;
     z-index:9999;
@@ -2412,7 +2408,7 @@ div.upload{
   }
 
   #mobile_menu:hover{
-    color: whitesmoke !important;
+    color: goldenrod !important;
   }
 
   .mobile_menu{
