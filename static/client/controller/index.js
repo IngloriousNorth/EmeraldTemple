@@ -72,7 +72,7 @@ const config = {
                 crossWard(function(){
                     switch(TEMPEST.paramREC().ward){
                         case "authors":
-                            $("h1 a").text("Authors").css("color", "gold");
+                            $("h1 a").text("People").css("color", "gold");
                             break;
                         case "classes":
                             $("h1 a").text("Classes").css("color", "cyan");
