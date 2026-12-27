@@ -1909,7 +1909,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(#50D888, palegoldenrod, darkgoldenrod);
+  background: linear-gradient(seagreen, palegoldenrod, darkgoldenrod);
   text-shadow:2px 3px gold;
   color:orangered;
   border-top:4px dotted deepskyblue;
