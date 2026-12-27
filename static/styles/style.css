@@ -194,6 +194,7 @@ aside input::placeholder, aside input{
 
 .tabs li a{
   font-size:21px !important;
+  text-shadow:1px 1px lightgoldenrodyellow !important;
 }
 
 .tabs li a:first-child:hover{
