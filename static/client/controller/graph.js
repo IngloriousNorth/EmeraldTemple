@@ -294,72 +294,68 @@ function graphRenderVR(selector) {
 
             return group;
         })
-        .onNodeClick((node) => {
-            handleNormalClick(node);
+        .onNodeClick(attachMobileDragGuard(container, handleNormalClick))
+        .onEngineStop(() => {
+            isSimulationStable = true;
         })
-        let isSimulationStable = false;
+        .onNodeHover(node => {
+            // Ignore hover events while the simulation is actively moving nodes
+            if (!isSimulationStable) return;
 
-// Enable hovers only after ForceAtlas2 finishes its initial layout
-Graph.onEngineStop(() => {
-    isSimulationStable = true;
-});
-
-Graph.onNodeHover(node => {
-    // Ignore hover events while the simulation is actively moving nodes
-    if (!isSimulationStable) return;
-
-    if (highlightedNode && highlightedNode.__sprite) {
-        if (highlightedNode.group !== "Hieroglyph") {
-            highlightedNode.__sprite.color = highlightedNode.__defaultColor || '#475569';
-            highlightedNode.__sprite.textHeight = 12;
-        } else {
-            highlightedNode.__sprite.textHeight = 110; 
-        }
-    }
-
-    if (node && node.__sprite) {
-        if (node.group === "Hieroglyph") {
-            const isConnectedToGold = Graph.graphData().links.some(link => {
-                const sId = typeof link.source === 'object' ? link.source.id : link.source;
-                const tId = typeof link.target === 'object' ? link.target.id : link.target;
-                return (sId === node.id || tId === node.id) && link.isGold;
-            }) || node.isGold;
-            node.__sprite.textHeight = isConnectedToGold ? 110 : 110; 
-            node.__sprite.color = isConnectedToGold ? 'gold' : 'gold';
-            insertObelisk(node.name, node.html_entity);
-        } else {
-            node.__sprite.color = 'gold';
-            node.__sprite.textHeight = 17;
-        }
-    }
-
-    highlightedNode = node;
-    highlightedNodes.clear();
-    highlightedLinks.clear();
-
-    if (node) {
-        highlightedNodes.add(node);
-
-        Graph.graphData().links.forEach(link => {
-            const sourceId = typeof link.source === 'object' ? link.source.id : link.source;
-            const targetId = typeof link.target === 'object' ? link.target.id : link.target;
-
-            if (sourceId === node.id || targetId === node.id) {
-                highlightedLinks.add(link);
-                if (typeof link.source === 'object') highlightedNodes.add(link.source);
-                if (typeof link.target === 'object') highlightedNodes.add(link.target);
+            if (highlightedNode && highlightedNode.__sprite) {
+                if (highlightedNode.group !== "Hieroglyph") {
+                    highlightedNode.__sprite.color = highlightedNode.__defaultColor || '#475569';
+                    highlightedNode.__sprite.textHeight = 12;
+                } else {
+                    highlightedNode.__sprite.textHeight = 110; 
+                }
             }
-        });
-    }
 
-        Graph
+            if (node && node.__sprite) {
+                if (node.group === "Hieroglyph") {
+                    const isConnectedToGold = Graph.graphData().links.some(link => {
+                        const sId = typeof link.source === 'object' ? link.source.id : link.source;
+                        const tId = typeof link.target === 'object' ? link.target.id : link.target;
+                        return (sId === node.id || tId === node.id) && link.isGold;
+                    }) || node.isGold;
+                    node.__sprite.textHeight = isConnectedToGold ? 110 : 110; 
+                    node.__sprite.color = isConnectedToGold ? 'gold' : 'gold';
+                    insertObelisk(node.name, node.html_entity);
+                } else {
+                    node.__sprite.color = 'gold';
+                    node.__sprite.textHeight = 17;
+                }
+            }
+
+            highlightedNode = node;
+            highlightedNodes.clear();
+            highlightedLinks.clear();
+
+            if (node) {
+                highlightedNodes.add(node);
+
+                Graph.graphData().links.forEach(link => {
+                    const sourceId = typeof link.source === 'object' ? link.source.id : link.source;
+                    const targetId = typeof link.target === 'object' ? link.target.id : link.target;
+
+                    if (sourceId === node.id || targetId === node.id) {
+                        highlightedLinks.add(link);
+                        if (typeof link.source === 'object') highlightedNodes.add(link.source);
+                        if (typeof link.target === 'object') highlightedNodes.add(link.target);
+                    }
+                });
+            }
+
+            Graph
                 .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'cyan' : 'whitesmoke')))
-                .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08))
+                .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08));
         })
         .linkColor("whitesmoke")
         .linkWidth(.08)
         .linkDirectionalParticleColor('blue')
         .linkOpacity(link => link.isGold ? 1 : 0.06);
+
+    let isSimulationStable = false;
 
     Graph.d3Force('charge').strength(-333);
     Graph.d3Force('link').distance(555);
@@ -386,73 +382,43 @@ Graph.onNodeHover(node => {
             sceneEl.addEventListener('loaded', bindRaycaster);
         }
     }
+}
 
-// --- DRAG VS TAP DISTANCE THRESHOLD (SURVIVES RELEASE OVER NODE) ---
-    let pointerDownX = 0;
-    let pointerDownY = 0;
-    let pointerDownId = null;
-    let hasDragged = false;
-    let pointerIsDown = false;
-    let pendingNode = null;
-    let suppressClickUntil = 0;
-    const DRAG_THRESHOLD = 10;
-    const POST_DRAG_SUPPRESS_MS = 350;
-
-    const tripDragSuppress = () => {
-        hasDragged = true;
-        pendingNode = null;
-        suppressClickUntil = performance.now() + POST_DRAG_SUPPRESS_MS;
-    };
+function attachMobileDragGuard(container, onNodeClick, threshold = 18) {
+    let startX = 0, startY = 0, moved = false, blockedUntil = 0;
 
     container.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'xr') return;
-        pointerDownX = e.clientX;
-        pointerDownY = e.clientY;
-        pointerDownId = e.pointerId;
-        pointerIsDown = true;
-        hasDragged = false;
-        pendingNode = null;
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
     }, { passive: true });
 
     container.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'xr' || !pointerIsDown) return;
-        if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > DRAG_THRESHOLD) {
-            tripDragSuppress();
+        if (e.pointerType === 'xr' || moved) return;
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > threshold) {
+            moved = true;
+            blockedUntil = performance.now() + 300;
         }
     }, { passive: true });
 
-    const releasePointer = (e) => {
-        if (e.pointerType === 'xr') return;
-        const wasDragged = hasDragged || performance.now() < suppressClickUntil;
-        const node = pendingNode;
-        pointerIsDown = false;
-        pointerDownId = null;
-        pendingNode = null;
-        if (wasDragged) {
-            suppressClickUntil = performance.now() + POST_DRAG_SUPPRESS_MS;
-            return;
-        }
-        if (node) {
-            handleNormalClick(node);
-        }
-    };
-
-    container.addEventListener('pointerup', releasePointer, { passive: true });
-    container.addEventListener('pointercancel', (e) => {
-        if (e.pointerType === 'xr') return;
-        pointerIsDown = false;
-        pointerDownId = null;
-        tripDragSuppress();
+    container.addEventListener('pointercancel', () => {
+        moved = true;
+        blockedUntil = performance.now() + 300;
     }, { passive: true });
 
-    const rendererDom = container.querySelector('canvas') || container;
-    rendererDom.addEventListener('click', (e) => {
-        if (hasDragged || performance.now() < suppressClickUntil) {
+    const canvas = container.querySelector('canvas') || container;
+    canvas.addEventListener('click', (e) => {
+        if (moved || performance.now() < blockedUntil) {
             e.stopImmediatePropagation();
             e.preventDefault();
-            hasDragged = false;
         }
     }, true);
+
+    return (node) => {
+        if (!node || moved || performance.now() < blockedUntil) return;
+        onNodeClick(node);
+    };
 }
 
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
@@ -473,8 +439,6 @@ function VRBtn(graphSelector = ".node_graph") {
   }
 
   return vrBtn;
-
-
 }
 
 
