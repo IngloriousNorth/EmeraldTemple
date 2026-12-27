@@ -165,7 +165,7 @@ function initializeTorrents(table ,cb) {
 
                         if (editionsAdded.indexOf(edition_torrent.edition.properties.uuid) === -1) {
                             // NEW EDITION: Create the full table wrapper with just this first row
-                            var fullTable = "<table class='torrentsTable'><thead><tr><th>File</th><th>Download</th><th>Revs</th><th>Size</th></tr></thead><tbody>" + 
+                            var fullTable = "<table class='torrentsTable'><thead><tr><th>File</th><th>DL</th><th>Revs</th><th>Size</th></tr></thead><tbody>" + 
                                             singleTrRow + "</tbody></table>";
                             
                             assertFirstEditionRow(record, edition_torrent, editionsAdded, currentApa, sourceIMG, dateField, authorField, classesField, fullTable);
