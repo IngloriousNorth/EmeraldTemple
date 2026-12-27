@@ -1911,7 +1911,7 @@ header{
   /* 1. Define your gradient */
   background: linear-gradient(180deg, #50C777, whitesmoke);
   text-shadow:1px 2px gold;
-  color:orangered;
+  color:goldenrod;
   font-size:19px;
   height:50px;
   position:relative;
@@ -2017,11 +2017,13 @@ body{
   background:#000 !important;
 }
 
-.node .dt-container, .set .dt-container{
-  padding-top:50px;
+.dt-container{
   padding-bottom:50px;
 }
 
+.node .dt-container{
+  padding-top:50px;
+}
 
 .torrentsTable thead th{
   background:radial-gradient(palegoldenrod, whitesmoke) !important;

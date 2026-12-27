@@ -34,8 +34,7 @@ function initializeTorrents(table ,cb) {
             height = 'calc(100vh - 337px)'
         }
         else{
-            console.log("here")
-            height = 'calc(100vh - 437px('
+            height = 'calc(100vh - 387px)'
         }
     }
 
