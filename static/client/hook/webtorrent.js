@@ -185,21 +185,13 @@ function assertFile(file, infoHash, index) {
         containerNode.appendChild(element);
 
         if (typeof file.streamTo === "function") {
-            file.streamTo(element, (err) => {
-                if (err) {
-                    file.blob().then((blob) => {
-                        element.src = URL.createObjectURL(blob);
-                    }).catch((bErr) => console.error("Media render failed:", bErr));
-                }
-            });
+            file.streamTo(element);
         } else if (typeof file.render === "function") {
-            file.render(element, (err) => {
-                if (err) console.error("Media stream render failed:", err);
-            });
+            file.render(element);
         } else {
             file.blob().then((blob) => {
                 element.src = URL.createObjectURL(blob);
-            }).catch((err) => console.error("Media render failed:", err));
+            });
         }
     } else if (!isVideo && !isAudio && !containerNode.querySelector("embed, img")) {
         file.blob().then((blob) => {
