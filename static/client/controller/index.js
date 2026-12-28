@@ -25,7 +25,6 @@ const config = {
             page: "top10",
             fn: function(page, {fromBack = false} = {}) {
                 //TEMPLE evt is called BEFORE HELM
-                console.info("[TEMPLE HELM] Helm cb().");
 
                 setTimeout(function(){
                     $("h2 a").text("Top 10").css("color", "silver")

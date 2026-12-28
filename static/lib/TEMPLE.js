@@ -1,6 +1,5 @@
 //i am calling render after the TEMPLE event fires; render calls the helm 
 $(document).on("TEMPLE", function() {
-    console.info("[TEMPLE] Temple evt.")
     let page = TEMPLE.pageREC();
     TEMPLE.render(page);
 });
