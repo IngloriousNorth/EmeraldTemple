@@ -1,12 +1,12 @@
-Beginning with a public educational intention, I have legally Open-Sourced this Software. Please follow applicable Law.
+Beginning with a public educational intention, I have legally Open-Sourced this Software. Please see LICENSE and follow applicable Law.
 
 Instructions:<br>
 Create Neo4J [Aura] Instance<br>
 Create .env in root (for Neo4J):<br>
 ```
-	URI=
-    USER=
-    PASSWORD=
+URI=
+USER=
+PASSWORD=
 ```
 <br><br>
 Copy and paste db-init.txt into a Neo4J Browser.<br>
