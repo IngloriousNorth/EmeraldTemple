@@ -86,8 +86,8 @@ aside{
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid silver !important;
-  border-left:24px solid silver !important;
+  border-right:24px solid darkgoldenrod !important;
+  border-left:24px solid darkgoldenrod !important;
   border-top:50px solid orangered !important;
   border-collapse:collapse;
 }
@@ -523,7 +523,7 @@ label{
 }
 
 .dt-info{
-  color:deepskyblue;
+  color:#03fc8c;
 }
 
  #files{
@@ -693,14 +693,16 @@ a.sources{
   top:300px;
 }
 
+/* this is the sun icon */
+
 .dt-container{
   position:absolute !important;
   z-index:9997;
   padding-top:100px;
   padding-bottom:100px;
   background:orangered;
-  box-shadow:0px -8px 8px gold;
-  border:5px solid blue;
+  box-shadow:0px -8px 8px  #03fc8c;
+  border:7px solid gold;
   border-radius:1000px;
   margin-top:27px;
   border-left:0;
@@ -1027,7 +1029,7 @@ table.dataTable {
   height:33px;
   background:radial-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   color:gold !important;
-  border:3px solid blue !important;
+  border:3px solid #50C999 !important;
   text-shadow:1px 1px #000000 !important;
   display:block;
   text-align:center;
@@ -1066,7 +1068,7 @@ table.dataTable {
   position:relative;
   z-index:0;
   border-radius:16px;
-  border:2px dotted orangered;
+  border:2px dotted gold;
   box-shadow:1px 2px 1px dimgray;
   margin-left:0px;
 }
@@ -1334,7 +1336,7 @@ a.publishers{
 
 
 h2 a{
-  text-shadow:5px 5px whitesmoke;
+  text-shadow:1px 1px whitesmoke;
 }
 
 
@@ -1464,6 +1466,8 @@ h1{
 
 }
 
+/* col cornerstone border is in h1_a */
+
 h1 a, h1 a:visited{
   font-size:15px !important;
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
@@ -1475,8 +1479,8 @@ h1 a, h1 a:visited{
   text-decoration:none;
 
   display:block;
-  border-bottom:6px dotted blue;
-  box-shadow: 0px 18px 5px -12px gold;
+  border-bottom:7px dotted gold;
+  box-shadow: 0px 16px 5px -8px #03fc8c;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1944,7 +1948,7 @@ header{
   background: linear-gradient(#50D999, palegoldenrod, goldenrod);
   text-shadow:1px 1px #000;
   color:orangered;
-  border-top:7px dotted deepskyblue;
+  border-top:6px dotted deepskyblue;
   font-size:19px;
   height:60px;
   position:relative;
@@ -1961,15 +1965,26 @@ header{
   padding-left:7px;
 }
 
+table.dataTable > thead > tr > th:not(.torrentsTable th)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 7px;
+  pointer-events: none;
+  background: linear-gradient(to top, ORANGERED, transparent);
+}
+
 table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -5px;
-  height: 5px;
+  bottom: -7px;
+  height: 7px;
   pointer-events: none;
-  background: linear-gradient(to bottom, orangered, transparent);
+  background: linear-gradient(to bottom, whitesmoke, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
@@ -2049,7 +2064,7 @@ table.dataTable tr.dtrg-group:first-child th{
 }
 
 div.TEMPLE {
-    background-color:#007007 !important;
+    background:linear-gradient(137deg, lightseagreen, #007007, whitesmoke, silver) !important;
 }
 
 .dt-info, .dt-layout-end{
