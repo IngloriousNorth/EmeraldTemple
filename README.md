@@ -44,7 +44,7 @@ Browser to access all manner of public domain content, with no Centralized Autho
 ### Neo4J
 I have chosen Neo4J to allow for Graph Visualization; VR-enabled. This entails that <b>students and scholars</b> may conduct research in <i>Virtual Reality</i>.
 
-## Quantum App
+### Quantum App
 Call me a Fool, but I have quantum-enabled the Graph Recommendation system. Thus we use <b>Quantum Graph Recommendations</b>.
 
 <i>Amongst the royal pious<br>
