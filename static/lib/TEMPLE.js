@@ -1,4 +1,6 @@
+//i am calling render after the TEMPLE event fires; render calls the helm 
 $(document).on("TEMPLE", function() {
+    console.info("[TEMPLE] Temple evt.")
     let page = TEMPLE.pageREC();
     TEMPLE.render(page);
 });
@@ -41,6 +43,7 @@ var TEMPLE = {
             } else {
                 that.helm(target, { fromBack: true });
             }
+            return;
         });
 
         var currentHash = window.location.hash.split('?')[0].substring(1);

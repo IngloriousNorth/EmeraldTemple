@@ -80,7 +80,7 @@ function updateTitleUI(name, label) {
             break;
     }
 
-    $("h1 a").text(name.substr(0,88))
+    $("h2 a").text(name.substr(0,88))
        .attr("class", "TEMPLE node")
        .attr("href", "#node?label=" + label + "&uuid=" + (TEMPLE.paramREC() ? TEMPLE.paramREC().uuid : "undefined"))
        .css("color", colors[label] || "whitesmoke")

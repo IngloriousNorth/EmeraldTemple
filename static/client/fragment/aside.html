@@ -1,3 +1,5 @@
+<h1><a href="#">EmeraldTemple</a></h1>
+
 <div class="selectArea adv_show">
       <!-- Row 1 -->
       <select class="adv_type" id="adv_type">
@@ -22,29 +24,29 @@
 
 	<ul class="tabs">
 
-			<li><a href="#top10" class="TEMPEST top10">Top 10</a></li>	
-			<li><a href="#sources" class="TEMPEST sources">Sources</a></li>
+			<li><a href="#top10" class="TEMPLE top10">Top 10</a></li>	
+			<li><a href="#sources" class="TEMPLE sources">Sources</a></li>
 			<li class="search_sources"><input id="search_sources" class="searchField search_sources_input" placeholder="Search"><ul class="autosuggestBox"></ul></li>
-			<li><a href="#set?ward=authors" class="TEMPEST set authors">People</a></li>
+			<li><a href="#set?ward=authors" class="TEMPLE set authors">People</a></li>
 			<li class="search_authors"><input id="search_authors" class="searchField search_authors_input" placeholder="Search"><ul class="autosuggestBox"></ul></li>
-			<li><a href="#set?ward=classes" class="TEMPEST set classes">Classes</a></li>
+			<li><a href="#set?ward=classes" class="TEMPLE set classes">Classes</a></li>
 			<li class="search_classes"><input id="search_classes" class="searchField search_classes_input" placeholder="Search"><ul class="autosuggestBox"></ul></li>
-			<li><a href="#set?ward=publishers" class="TEMPEST set publishers">Publishers</a></li>		<!--!-->
+			<li><a href="#set?ward=publishers" class="TEMPLE set publishers">Publishers</a></li>		<!--!-->
 			<li class="search_publisher"><input id="search_publishers" class="searchField search_publishers_input" placeholder="Search"></li>
 			<li><a id="road" href="#" title='?'>&#x131B8;</a></li>
 
 	</ul>
 
 <ul class="glyphs"> 
-	<!--<li><a class="TEMPEST upload" href="#upload">Upload</a></li>!-->
+	<!--<li><a class="TEMPLE upload" href="#upload">Upload</a></li>!-->
 	<li><a class="upload">Preserve the Knowledge.</a></li><br><br>
 
-	<li><a class="TEMPEST privacy" href="#privacy">Privacy</a>&nbsp;|&nbsp;</li>
+	<li><a class="privacy" href="#">Privacy</a>&nbsp;|&nbsp;</li>
 	<li ><a class="DMCA" href="#">DMCA</a>&nbsp;|&nbsp;</li>
 
-	<!--<li><a class="TEMPEST webtorrent_seeding" href="#webtorrent_seeding">WebTorrent Seeding</a></li>!-->	
+	<!--<li><a class="TEMPLE webtorrent_seeding" href="#webtorrent_seeding">WebTorrent Seeding</a></li>!-->	
 	
-	<!--<li><a class="TEMPEST mission" href="#mission">Mission Statement</a></li>!-->	
+	<!--<li><a class="TEMPLE mission" href="#mission">Mission Statement</a></li>!-->	
 	<li><a class="git" href="https://github.com/IngloriousNorth/propagate-info" target="_blank">Code</a></li>	
 </ul>				
 				
@@ -56,6 +58,12 @@
 })
 
 	$(".upload").on("click", function(e){
-		alert("Simply drag-drop a public domain File, and meticulously fill out the Upload Form.")
+		e.preventDefault()
+		alert("Simply drag-drop a legal File, and meticulously fill out the Upload Form.")
+	})
+
+	$(".privacy").on("click", function(e){
+		e.preventDefault();
+		alert("Welcome to our Privacy Policy! We do not use cookies. We do sell (or even save, or monitor) any user data. The only client data that we record in the DataBase are Revs, what is a Public Anonymous Download Counter, for the Daily Top 10 feature.")
 	})
 </script>

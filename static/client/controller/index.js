@@ -9,19 +9,33 @@ const config = {
         {
             page: "sources",
             fn: function(page, { fromBack = false } = {}) {
+                setTimeout(function(){
+                    $("h2 a").text("Sources").css("color", "blue")
+                },333)
+
                 if (fromBack && $.fn.DataTable.isDataTable("#sources")) {
                     return;
                 }
                 initializeTorrents("sources", ()=>{});
+
+
             }
         },
         {
             page: "top10",
             fn: function(page, {fromBack = false} = {}) {
+                //TEMPLE evt is called BEFORE HELM
+                console.info("[TEMPLE HELM] Helm cb().");
+
+                setTimeout(function(){
+                    $("h2 a").text("Top 10").css("color", "silver")
+                },333)
+
                 // Ensure socket.io client script is loaded in your HTML, then:
-                if (fromBack && $.fn.DataTable.isDataTable("#top10")) {
+                if (fromBack && $.fn.DataTable.isDataTable("#day")) {
                     return;
                 }
+
                 initializeTorrents("day", function(){
                 });  
                 initializeTorrents("week", function(){
@@ -76,28 +90,23 @@ const config = {
                 crossWard(function(){
                     switch(TEMPLE.paramREC().ward){
                         case "authors":
-                            $("h1 a").text("People").css("color", "gold");
+                            $("h2 a").text("People").css("color", "gold");
                             break;
                         case "classes":
-                            $("h1 a").text("Classes").css("color", "cyan");
+                            $("h2 a").text("Classes").css("color", "cyan");
                             break;
                         case "publishers":
-                            $("h1 a").text("Publishers").css("color", "palevioletred");
+                            $("h2 a").text("Publishers").css("color", "palevioletred");
                             break;
                     }
                 });
             }
         },      
-        {
-            page: "privacy",
-            fn: function() {
-                $("h1 a").text("Privacy Policy").css("color", "silver");
-            }
-        },
+
         {
             page : "webtorrent",
             fn: async function(){
-                $("h1 a").text("EmeraldTemple").css("color", "#03fc8c").attr("href", "#");
+                $("h2 a").text("WebTorrent").css("color", "lightseagreen").attr("href", "#");
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
                 //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
@@ -154,6 +163,8 @@ function go() {
 
     $(document).on("TEMPLE", function(){       
             
+        $("h2 a").text("")
+
         $("#hieroglyph").empty();
         // Hide routing search/warp UI
         $("#mermaid").hide();
@@ -166,8 +177,7 @@ function go() {
 
         $("#stupa").html("&#x13274;");
 
-        $("h1 a").text("EmeraldTemple").css("color", "#03fc9c").css("text-shadow", "1px 1px goldenrod", "important");
-       
+
     })
 
 

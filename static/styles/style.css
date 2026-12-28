@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(circle, goldenrod, whitesmoke, lightseagreen);
+  background:radial-gradient(circle, lightseagreen, whitesmoke, goldenrod);
   height:100%;
   /*style*/
   position:fixed;
@@ -139,7 +139,7 @@ aside{
 aside input::placeholder, aside input{
   font-size:16px;
   color:palegoldenrod;
-  font-family:"Fira Code", serif;
+  font-family:"Jersey 15", serif;
 }
 
 #search_sources{
@@ -214,7 +214,7 @@ aside input::placeholder, aside input{
   border:2px dotted cyan;
   margin:0 auto;
   height:33px;
-  font-family:"Fira Code", serif;
+  font-family:"Jersey 15", serif;
 }
 
 .tabs li{
@@ -223,7 +223,7 @@ aside input::placeholder, aside input{
 
   width:232px !important;
   text-shadow:1px 1px lightgoldenrodyellow !important;
-  font-family:"Headland One", "Times New Roman";
+  font-family:"Zen Dots", "Times New Roman";
 }
 
 .tabs li:first-child a{
@@ -240,7 +240,7 @@ aside input::placeholder, aside input{
 }
 
 .gate{
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
   padding:0px 5px 0px 5px;
   padding-top:110px;
   height:333px;
@@ -436,7 +436,7 @@ div.webtorrent,
 }
 
 #hero, #hero option{
-  font-family:"Fira Code", system-ui;
+  font-family:"Jersey 15", system-ui;
 }
 
 
@@ -604,7 +604,7 @@ h3{
   font-size:32px;
   text-decoration:underline;
   font-variant:small-caps;
-  font-family:  "Fira Code", serif;
+  font-family:  "Jersey 15", serif;
   
 }
 
@@ -652,6 +652,10 @@ header{
   color:blue;
 
 
+}
+
+a.sources{
+  color:blue !important;
 }
 
 #vr-button-portal,
@@ -813,7 +817,7 @@ header{
   font-weight: 600;
   box-shadow:2px 3px 2px seagreen !important;
   cursor: pointer;
-  font-family:"Headland One", serif;
+  font-family:"Zen Dots", serif;
 }
 
 .adv-search-btn:hover {
@@ -853,12 +857,11 @@ header{
 }
 
 .titleBreak{
-  display:none !important;
   width:100%;
-  text-align:left;
+  text-align:center;
   position:relative;
   z-index:9997;
-  padding:5px 0px 5px 0px;
+  padding:33px 0px 33px 0px;
 }
 
 
@@ -908,7 +911,7 @@ h2{
   padding-top:0px;
 }
 
-.dataTable td:not(.torrentsTable td, .child td) {
+.dataTable td:not(.torrentsTable td, .child td, .set .dataTable td) {
   border-top: 4px solid goldenrod !important;
 }
 
@@ -1096,7 +1099,7 @@ input{
 .ui-autocomplete{
   max-height:310px;
   width:180px;
-  font-family: "Fira Code", system-ui;
+  font-family: "Jersey 15", system-ui;
   position:relative;
   z-index:9999;
   overflow-y:auto;
@@ -1282,7 +1285,7 @@ a.adv_toggle{
 .active .page-link{
   background-color:black !important;
   color:gold !important;
-  font-family:"Headland One", serif;
+  font-family:"Zen Dots", serif;
 }
 
 .page-link{
@@ -1325,6 +1328,9 @@ a.publishers{
 }
 
 
+h2 a{
+  text-shadow:3px 3px whitesmoke;
+}
 
 
 
@@ -1344,7 +1350,7 @@ a.publishers{
 
 .removeAuthor{
   color:HOTPINK;
-  font-family:"Fira Code",serif;
+  font-family:"Jersey 15",serif;
 }
 
 .sourceTab{
@@ -1458,8 +1464,8 @@ h1 a, h1 a:visited{
   /*background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;*/
-  color:dimgray; 
-  text-shadow:1px 1px;
+  color:#03fc7c; 
+  text-shadow:1px 3px gold;
   text-decoration:underline;
   letter-spacing:7px;
   display:block;
@@ -1476,6 +1482,10 @@ h1 a, h1 a:visited{
 
 }
 
+.node .titleBreak{
+  top:300px;
+}
+
 .TEMPLAR, header{
   display:none;
 }
@@ -1486,7 +1496,7 @@ h1 a, h1 a:visited{
   font-size:12px;
   left:5px;
   top:40px;
-  font-family:"Fira Code", serif;
+  font-family:"Jersey 15", serif;
 }
 
 #total, #downloaded{
@@ -1670,7 +1680,7 @@ a.publisher:hover{
 }
 
 .torrentClasses a{
-  font-family:"Fira Code", system-ui !important;
+  font-family:"Jersey 15", system-ui !important;
   font-size:14px;
   letter-spacing:1px;
   text-decoration:none;
@@ -1733,7 +1743,7 @@ input[type="file"]{
 
 h3{
   font-size:24px;
-  font-family:"Fira Code", serif;
+  font-family:"Jersey 15", serif;
   text-align:center;
   width:100%;
   color:silver;
@@ -1793,7 +1803,7 @@ footer{
   position:fixed;
   left:5px;
   top:88px;
-  background:#1a1a1a; color:#00ccff; border:1px solid #00ccff; text-decoration:none; font-family:"Fira Code", sans-serif; font-size:14px; border-radius:3px; cursor:pointer;
+  background:#1a1a1a; color:#00ccff; border:1px solid #00ccff; text-decoration:none; font-family:"Jersey 15", sans-serif; font-size:14px; border-radius:3px; cursor:pointer;
 }
 
 .output img{
@@ -1887,7 +1897,7 @@ h3{
 }
 
 .search input{
-  font-family:"Fira Code", "Pirata One";
+  font-family:"Jersey 15", "Pirata One";
 }
 
 .set a.publisher, .set a.class, .set a.author{
@@ -1973,9 +1983,9 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   color:silver !important; /* EXTREMELY IMPORTANT */
 }
 
-#top10{
+.titleBreak h2 a{
   text-align:center !important;
-  font-size:36px;
+  font-size:40px;
   font-family: "Cinzel Decorative", serif;
   color:silver;
   padding-top:7px;
@@ -2018,15 +2028,15 @@ table.dataTable tr.dtrg-group:first-child th{
 }
 
 .tableHeading, .tableHeading a{
-  font-family: "Headland One", serif !important;
+  font-family: "Zen Dots", serif !important;
   font-size:16px !important;
   letter-spacing:1px !important;
 }
 
 
 .dataTable td{
-  font-family:"Fira Code", serif !important;
-  font-size:14px !important;
+  font-family:"Jersey 15", serif !important;
+  font-size:18px !important;
   text-align:justify;
 
 }
@@ -2068,7 +2078,8 @@ body{
   text-align:left;
   background: gold !important;
   padding:16px 0 16px 0 !important;
-  font-family: "Fira Code", sans-serif !important;
+  font-size:18px;
+  font-family: "Jersey 15", sans-serif !important;
 }
 
 .dt-container .dt-processing {
@@ -2100,23 +2111,23 @@ body{
 }
 
 .authors_area div a{
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
 }
 
 .upload input, .upload select, .upload option, .upload input::placeholder{
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
 
 }
 
 .upload label{
-  font-family:"Headland One", sans-serif;
+  font-family:"Zen Dots", sans-serif;
 }
 
 .inst{
   color:#000;
   text-align:center;
   font-size:16px;
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
   padding:0px 5px 0px 5px;
 }
 
@@ -2155,7 +2166,7 @@ canvas:-webkit-full-screen {
   background:dimgray;
   box-shadow:2px 2px 3px gold !important;
   color:#42f58c;
-  font-family:"Fira Code", system-ui;
+  font-family:"Jersey 15", system-ui;
   font-size:21px;
   width:200px;
   margin-bottom:13px;
@@ -2219,7 +2230,7 @@ h2 span a{
 
 
 #status{
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
   color:darkgoldenrod !important;
 }
 
@@ -2234,7 +2245,7 @@ h2 span a{
 
 .panel li a, .panel li a:visited, .mobile_panel li a, .mobile_panel li a:visited{
   color:gold;
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
 }
 
 .dataTable td:not(.torrentsTable td){
@@ -2275,7 +2286,7 @@ div.upload{
 }
 
 .upload_inst{
-  font-family:"Fira Code", sans-serif;
+  font-family:"Jersey 15", sans-serif;
   color:dimgray;
 }
 
@@ -2425,7 +2436,7 @@ h1{
     left:0;
     height:100% !important;
     bottom:0px;
-    top:50px;
+    top:0px;
  }
 
   .desktop_1{

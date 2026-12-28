@@ -18,15 +18,6 @@ function initializeTorrents(table ,cb) {
     assertAdvSearchUI();
     assertAdvButton();
 
-    let width = false;
-    if($(window).width() >= 1080){
-        width = true;
-    }
-
-    console.info(width)
-    const page = TEMPLE.pageREC();
-    let height;
-
     var hashes = []
     var url = ""
     var checkTable = table;
