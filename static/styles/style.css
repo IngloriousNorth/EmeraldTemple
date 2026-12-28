@@ -80,7 +80,7 @@ audio{
 
 aside{
   width:280px;
-  background:radial-gradient(circle, lightseagreen, whitesmoke, goldenrod);
+  background:radial-gradient(circle, #50D999, palegoldenrod, goldenrod);
   height:100%;
   /*style*/
   position:fixed;
@@ -699,7 +699,7 @@ a.sources{
   padding-top:100px;
   padding-bottom:100px;
   background:orangered;
-  box-shadow:0px -7px 7px gold;
+  box-shadow:0px -8px 8px gold;
   border:5px solid blue;
   border-radius:1000px;
   margin-top:27px;
@@ -916,8 +916,8 @@ h2{
   padding-top:0px;
 }
 
-.dataTable td:not(.torrentsTable td, .child td, .set .dataTable td) {
-  border-top: 4px solid goldenrod !important;
+.dataTable td:not(.torrentsTable td, .child td, .set .dataTable td, .dataTable .dtrg-group + tr td) {
+  border-top: 4px solid coral !important;
 }
 
 thead tr{
@@ -1334,7 +1334,7 @@ a.publishers{
 
 
 h2 a{
-  text-shadow:3px 3px whitesmoke;
+  text-shadow:5px 5px whitesmoke;
 }
 
 
@@ -1471,11 +1471,12 @@ h1 a, h1 a:visited{
       -webkit-text-fill-color: transparent;*/
   color:#03fc7c; 
   text-shadow:1px 3px gold;
-  text-decoration:underline;
   letter-spacing:7px;
+  text-decoration:none;
+
   display:block;
   border-bottom:6px dotted blue;
-  box-shadow: 0px 18px 5px -10px gold;
+  box-shadow: 0px 18px 5px -12px gold;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1940,7 +1941,7 @@ header{
   border-bottom:2px dotted GOLD !important;
   
   /* 1. Define your gradient */
-  background: linear-gradient(#50C878, palegoldenrod, goldenrod);
+  background: linear-gradient(#50D999, palegoldenrod, goldenrod);
   text-shadow:1px 1px #000;
   color:orangered;
   border-top:7px dotted deepskyblue;
@@ -1998,12 +1999,12 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
 }
 
 table.dataTable tr.dtrg-group th{
-  background:linear-gradient(135deg, palegoldenrod, #03fc9c);
+  background:linear-gradient(135deg, palegoldenrod, #03fc6c);
   box-shadow:2px 2px 4px silver;
-  padding-top:15px;
-  padding-bottom:15px;
+  padding-top:27px;
+  padding-bottom:27px;
   padding-left:7px;
-  border-top:6px solid coral;
+  border-top:8px solid goldenrod;
   border-bottom:1px dotted gold;
 
 

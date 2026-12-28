@@ -78,14 +78,8 @@ const config = {
             page: "set",
             fn: function(page, {fromBack = false} = {}) {
 
-                if (fromBack && $.fn.DataTable.isDataTable("#set")) {
-                    return;
-                }
-                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().ward) {
-                    TEMPLE.route("#torrents");
-                    return;
-                }  
-                crossWard(function(){
+
+                setTimeout(function(){
                     switch(TEMPLE.paramREC().ward){
                         case "authors":
                             $("h2 a").text("People").css("color", "gold");
@@ -97,6 +91,17 @@ const config = {
                             $("h2 a").text("Publishers").css("color", "palevioletred");
                             break;
                     }
+                },333)
+                
+                if (fromBack && $.fn.DataTable.isDataTable("#set")) {
+                    return;
+                }
+                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().ward) {
+                    TEMPLE.route("#torrents");
+                    return;
+                }  
+                crossWard(function(){
+                    
                 });
             }
         },      
