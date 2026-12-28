@@ -18,7 +18,7 @@ node server.js
 As someone interested in the study of Ethics and Scholarship more generally, I wanted to give back by starting a 501(c)3 non-profit. The goal of this 501(c)3 would be, to <b>strengthen Democracy by educating the public</b>.  
 
 ### Why BitTorrent?
-BitTorrent allows for Universal <b>grassroots ownership</b> of information that is <b>already in the public domain</b>. It also allows for <b>costless servers</b>, entailing <i>No Corporate Overhead</i>.
+BitTorrent allows for Universal <b>grassroots ownership</b> of information that is <b>already in the public domain</b>. It also allows for <b>costless servers</b>, entailing <i>No Corporate Overhead</i>. In other words, <b>Nobody</b> controls your information.
 
 ### Architecture of the Public Square
 Lawrence Lessig stated that Code is [Like] Architecture. Whoever controls the Code, controls how We navigate the world. Scholars say that Athenian Democracy was born <i>thru the <b>Architecture</b> of the Public Square</i>. I taught myself Javascript for the sake of "Free Speech Architecture."
@@ -45,7 +45,7 @@ Browser to access all manner of public domain content, with no Centralized Autho
 I have chosen Neo4J to allow for Graph Visualization; VR-enabled. This entails that <b>students and scholars</b> may conduct research in <i>Virtual Reality</i>.
 
 ## Quantum App
-You may call me a Fool, but I have quantum-enabled the Graph Recommendation system. Thus we use <b>Quantum Graph Recommendations</b>.
+Call me a Fool, but I have quantum-enabled the Graph Recommendation system. Thus we use <b>Quantum Graph Recommendations</b>.
 
 <i>Amongst the royal pious<br>
 Graph from Hieroglyphs</i>
