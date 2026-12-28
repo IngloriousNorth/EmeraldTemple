@@ -128,7 +128,7 @@ aside{
   color:gold;
   display:block;
   font-size:14px;
-  box-shadow:2px 3px 2px palegoldenrod;
+  box-shadow:2px 3px 2px slategray;
   margin:0 auto;
 }
 
@@ -197,6 +197,7 @@ aside input::placeholder, aside input{
 
 .tabs li a{
   font-size:21px !important;
+  text-decoration:none;
   text-shadow:1px 1px lightgoldenrodyellow !important;
 }
 
@@ -1938,7 +1939,7 @@ header{
   background: linear-gradient(#50C878, palegoldenrod, goldenrod);
   text-shadow:1px 1px #000;
   color:orangered;
-  border-top:4px dotted deepskyblue;
+  border-top:7px dotted deepskyblue;
   font-size:19px;
   height:60px;
   position:relative;
@@ -1989,6 +1990,7 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   font-family: "Cinzel Decorative", serif;
   color:silver;
   padding-top:7px;
+  text-decoration:none;
 }
 
 table.dataTable tr.dtrg-group th{
@@ -2784,7 +2786,7 @@ div.TEMPLE.webtorrent{
     border-spacing: 0; /* Prevents gaps between cells when separate */
     box-shadow: 2px 3px 2px lightgoldenrodyellow;
 
-    border:5px dotted mediumseagreen !important;
+    border:5px dotted gold !important;
     /* 2. Set your border radius */
     border-radius: 14px; 
     /* 3. Clip any children (like the table header background) to the curve */

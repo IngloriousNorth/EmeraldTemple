@@ -341,7 +341,7 @@ app.post("/set/:ward", function(req, res) {
         switch (colIndex) {
             case '0': orderByClause = `${nodeVar}.name ${dir}`; break;
             case '1': orderByClause = `${countAlias} ${dir}`; break;
-            case '2': orderByClause = `snatches ${dir}`; break;
+            case '2': orderByClause = `revs ${dir}`; break;
         }
     }
 
@@ -358,10 +358,10 @@ app.post("/set/:ward", function(req, res) {
         `WITH ${nodeVar}, ` +
         // We count the unique Sources or Editions connected to the live torrents
         `count(DISTINCT ${connectedNodeLabel.split(':')[0]}) AS ${countAlias}, ` +
-        `coalesce(${nodeVar}.snatches, 0) AS snatches ` +
+        `coalesce(${nodeVar}.revs, 0) AS revs ` +
         `ORDER BY ${orderByClause} ` + 
         `SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) ` +
-        `RETURN ${nodeVar}, ${countAlias}, snatches`;
+        `RETURN ${nodeVar}, ${countAlias}, revs`;
 
     let totalCount = 0;
 
@@ -526,11 +526,11 @@ app.post("/sources/adv_search", check("res").trim().escape().isLength({max : 256
       break;
     case '2':
       if(req.body.order[0].dir === 'asc'){
-        query += "RETURN s, authors, edition_torrents, classes, count ORDER BY TOINTEGER(s.snatches) ASC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
+        query += "RETURN s, authors, edition_torrents, classes, count ORDER BY TOINTEGER(s.revs) ASC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
 
       }
       else{
-        query += "RETURN s, authors, edition_torrents, classes, count ORDER BY TOINTEGER(s.snatches) DESC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
+        query += "RETURN s, authors, edition_torrents, classes, count ORDER BY TOINTEGER(s.revs) DESC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
       }
       break;
     case '3':
@@ -632,7 +632,7 @@ app.post("/node/:label", [
         switch(order[0].column) {
             case '0': orderBy = `s1.updated ${dir}`; break;
             case '1': orderBy = `s1.title ${dir}`; break;
-            case '2': orderBy = `s1.snatches ${dir}`; break;
+            case '2': orderBy = `s1.revs ${dir}`; break;
             case '3': orderBy = `s1.adjDate ${dir}`; break;
             case '4': orderBy = `s1.updated ${dir}`; break;
         }
@@ -741,7 +741,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (c_elem)-[:TAGS]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE c_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
         RETURN s2
-        ORDER BY s2.snatches DESC LIMIT 5
+        ORDER BY s2.revs DESC LIMIT 5
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, collect(DISTINCT s2) AS s2_classes
 
@@ -751,7 +751,7 @@ const graphQuery = `WITH s
         WITH a_elem, s
         OPTIONAL MATCH (a_elem)-[:AUTHOR]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE a_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
-        RETURN s2 ORDER by s2.snatches DESC 
+        RETURN s2 ORDER by s2.revs DESC 
         LIMIT 3
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, collect(DISTINCT s2) AS s2_authors
@@ -762,7 +762,7 @@ const graphQuery = `WITH s
         WITH p_elem, s
         OPTIONAL MATCH (p_elem)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE p_elem IS NOT NULL AND t2.deleted = false AND s2 <> s AND p_elem.name <> '' 
-        RETURN s2 ORDER BY s2.snatches DESC 
+        RETURN s2 ORDER BY s2.revs DESC 
         LIMIT 3
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, s2_authors, collect(DISTINCT s2) AS s2_publishers
@@ -1139,11 +1139,11 @@ if(req.body.order){
       break;    
     case '2':
       if(req.body.order[0].dir === 'asc'){
-        query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), count ORDER BY s.snatches ASC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
+        query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), count ORDER BY s.revs ASC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
 
       }
       else{
-        query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), count ORDER BY s.snatches DESC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
+        query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), count ORDER BY s.revs DESC, s.uuid DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
       }
       break;
     case '4':
@@ -1218,7 +1218,7 @@ app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), as
   const query = `
     MATCH (t:Torrent {infoHash: $infoHash})
     WITH DISTINCT t
-    SET t.snatches = toFloat(coalesce(t.snatches, 0) + 1)
+    SET t.revs = toFloat(coalesce(t.revs, 0) + 1)
 
     WITH t
     OPTIONAL MATCH (e:Edition)-[:DIST_AS]->(t)
@@ -1226,14 +1226,14 @@ app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), as
     WITH t,
          [x IN collect(DISTINCT e) WHERE x IS NOT NULL] AS editions,
          [x IN collect(DISTINCT p) WHERE x IS NOT NULL] AS publishers
-    FOREACH (e IN editions | SET e.snatches = toFloat(coalesce(e.snatches, 0) + 1))
-    FOREACH (p IN publishers | SET p.snatches = toFloat(coalesce(p.snatches, 0) + 1))
+    FOREACH (e IN editions | SET e.revs = toFloat(coalesce(e.revs, 0) + 1))
+    FOREACH (p IN publishers | SET p.revs = toFloat(coalesce(p.revs, 0) + 1))
 
     WITH t, editions
     OPTIONAL MATCH (s:Source)-[:PUB_AS]->(e) WHERE e IN editions
     WITH t, [x IN collect(DISTINCT s) WHERE x IS NOT NULL] AS sources
     FOREACH (s IN sources |
-      SET s.snatches = toFloat(coalesce(s.snatches, 0) + 1),
+      SET s.revs = toFloat(coalesce(s.revs, 0) + 1),
           s.count = coalesce(s.count, 0) + 1,
           s.lastSnatched = datetime()
     )
@@ -1242,7 +1242,7 @@ app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), as
     OPTIONAL MATCH (c:Class)-[:TAGS]-(s) WHERE s IN sources
     WITH sources, [x IN collect(DISTINCT c) WHERE x IS NOT NULL] AS classes
     FOREACH (c IN classes |
-      SET c.snatches = toFloat(coalesce(c.snatches, 0) + 1),
+      SET c.revs = toFloat(coalesce(c.revs, 0) + 1),
           c.updated = datetime()
     )
 
@@ -1250,7 +1250,7 @@ app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), as
     OPTIONAL MATCH (a:Author)-[:AUTHOR]->(s) WHERE s IN sources
     WITH [x IN collect(DISTINCT a) WHERE x IS NOT NULL] AS authors
     FOREACH (a IN authors |
-      SET a.snatches = toFloat(coalesce(a.snatches, 0) + 1)
+      SET a.revs = toFloat(coalesce(a.revs, 0) + 1)
     )
   `;
 
@@ -1265,7 +1265,7 @@ app.post("/rev/:infoHash", check("infoHash").trim().escape().not().isEmpty(), as
   }
 });
 
-var top10Query = "WITH s, count ORDER BY s.snatches DESC LIMIT 250 " +
+var top10Query = "WITH s, count ORDER BY s.revs DESC LIMIT 250 " +
     "OPTIONAL MATCH (a:Author)-[]->(s)-[]-(e:Edition)-[]-(t:Torrent) WHERE t.deleted = false " + 
     "WITH s, a, count " +  
     "OPTIONAL MATCH (p:Publisher)<-[:PUBLISHED_BY]-(e:Edition)<-[:PUB_AS]-(s) " +
@@ -1305,17 +1305,17 @@ app.post("/top10/:time", check("time").trim().escape(), async function(req,res){
     }
 
     var query = "WITH DATETIME() - duration($time) AS threshold " +
-                "MATCH (t:Torrent)<-[]-(e:Edition)<-[]-(s:Source) WHERE t.deleted = false AND t.snatches > TOFLOAT(0) " + 
+                "MATCH (t:Torrent)<-[]-(e:Edition)<-[]-(s:Source) WHERE t.deleted = false AND t.revs > TOFLOAT(0) " + 
                 "AND s.top10 > threshold " + // set to s.top10 > threshold for top10 based on upload date
                 "WITH s LIMIT 250 " +
                 "WITH count(DISTINCT s) AS count " +
                 "WITH DATETIME() - duration($time) AS threshold, count " + // set to s.top10 > threshold for top10 based on upload date
-                "MATCH (t:Torrent)<-[]-(e:Edition)<-[]-(s:Source) WHERE t.deleted = false AND t.snatches > TOFLOAT(0) " + 
+                "MATCH (t:Torrent)<-[]-(e:Edition)<-[]-(s:Source) WHERE t.deleted = false AND t.revs > TOFLOAT(0) " + 
                 "AND s.top10 > threshold "
 
     query += top10Query;
     query += "WITH s, a, edition_torrents, c, count " 
-    query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), TOFLOAT(count) ORDER BY s.snatches DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
+    query += "RETURN s, collect(DISTINCT a), edition_torrents, collect(DISTINCT c), TOFLOAT(count) ORDER BY s.revs DESC SKIP TOINTEGER($skip) LIMIT TOINTEGER($limit) "
 
     session.run(query,params).then(async data => {
       session.close();
@@ -1340,7 +1340,7 @@ app.post("/create_author", check("name").trim().escape().not().isEmpty().isLengt
     const session = driver.session()
     var searchableDecoded = he.decode(req.body.name);
     var searchable = he.encode(searchableDecoded.split(",")[0]);
-    session.run('MERGE (a:Author {name : $authorName, searchable : $searchable, snatches : toFloat(0)}) ' +
+    session.run('MERGE (a:Author {name : $authorName, searchable : $searchable, revs : toFloat(0)}) ' +
     'ON CREATE SET a.uuid = randomUUID() ' +
     'RETURN a.uuid AS uuid, a.name AS name' ,{authorName : he.encode(req.body.name), searchable : searchable}).then(data => {
         session.close()
@@ -1529,26 +1529,26 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
 
       async function newUpload(){
 
-          query += 'MERGE (s:Source {name : $sourceTitle, coverUrl : $coverUrl, snatches: toFloat(0), top10: DATETIME(), count : 0, ' +
+          query += 'MERGE (s:Source {name : $sourceTitle, coverUrl : $coverUrl, revs: toFloat(0), top10: DATETIME(), count : 0, ' +
           'type: $sourceType, date: $sourceDate, adjDate : $adjDate, uuid : randomUUID(), updated : toFloat(TIMESTAMP()), ' +
           'created_at: toFloat(TIMESTAMP())}) ' +
 
             'FOREACH( ' + 
               'class IN $classes | MERGE (c:Class {name : class}) ' +
-              'ON CREATE SET c.uuid = randomUUID(), c.snatches = toFloat(0) ' +
+              'ON CREATE SET c.uuid = randomUUID(), c.revs = toFloat(0) ' +
               'MERGE (s)<-[:TAGS]-(c) ' + 
             ') ' +
 
-            'MERGE (e:Edition {title : $editionTitle, snatches: toFloat(0), publisher: $editionPublisher, uuid : randomUUID()})<-[:PUB_AS]-(s) ' +
+            'MERGE (e:Edition {title : $editionTitle, revs: toFloat(0), publisher: $editionPublisher, uuid : randomUUID()})<-[:PUB_AS]-(s) ' +
             'SET e.pages = $editionPages, e.no = $editionNo, e.date = $editionDate, e.img = $editionIMG, e.created_at = toFloat(TIMESTAMP()) '     
             if(req.body.edition_publisher){
                  query += 'MERGE (p:Publisher {name : $editionPublisher}) ' +
-                'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
+                'ON CREATE SET p.uuid = randomUUID(), p.revs = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             
             query += 'CREATE (t:Torrent {infoHash: $infoHash, Fsize : $torrentSize, res: $res, coverUrl : $coverUrl, media : $media, format: $format})<-[:DIST_AS]-(e) ' +
-            'SET t.snatches = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
+            'SET t.revs = toFloat(0), t.uuid = randomUUID(), t.created_at = toFloat(TIMESTAMP()), t.deleted = false, t.created_at = toFloat(TIMESTAMP()) '
 
           params["sourceTitle"] = he.encode(req.body.title);
           params["sourceDate"] = he.encode(req.body.date);
@@ -1633,7 +1633,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
             'WITH s ' +
             'FOREACH( ' + 
               'class IN $classes | MERGE (c:Class {name : class}) ' +
-              'ON CREATE SET c.uuid = randomUUID(), c.snatches = toFloat(0) ' +
+              'ON CREATE SET c.uuid = randomUUID(), c.revs = toFloat(0) ' +
               'MERGE (s)<-[:TAGS]-(c) ' + 
             ') '
             // 1. Find or create the node based on the UUID provided
@@ -1641,7 +1641,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
 
            //empty in dropdown, since coalesce null is not an edition.uuid
             query += 'ON CREATE SET ' +
-                     'e.uuid = randomUUID(), e.snatches = 0.0, e.no = $editionNo, ' +
+                     'e.uuid = randomUUID(), e.revs = 0.0, e.no = $editionNo, ' +
                      'e.date = $editionDate, e.created_at = TOFLOAT(TIMESTAMP()), ' +
                      'e.pages = $editionPages, e.title = $editionTitle, e.publisher = $editionPublisher '              
 
@@ -1649,13 +1649,13 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
             query += 'MERGE (s)-[pu:PUB_AS]->(e) ';
             if(req.body.edition_publisher){
                 query += 'MERGE (p:Publisher {name : $editionPublisher}) ' +
-                'ON CREATE SET p.uuid = randomUUID(), p.snatches = TOFLOAT(0) ' +
+                'ON CREATE SET p.uuid = randomUUID(), p.revs = TOFLOAT(0) ' +
                 'MERGE (p)<-[:PUBLISHED_BY]-(e) '
             }
             query += "WITH s, e "
             query += "MERGE (t:Torrent {infoHash: $torrentInfoHash, deleted : false, media : $torrentMedia, format: $torrentFormat, "+
             "res : $torrentRes" +
-            "}) SET t.snatches = TOFLOAT(0), t.Fsize = $size, t.created_at = toFloat(TIMESTAMP()), t.uuid = randomUUID() "
+            "}) SET t.revs = TOFLOAT(0), t.Fsize = $size, t.created_at = toFloat(TIMESTAMP()), t.uuid = randomUUID() "
             query += "MERGE (t)<-[di:DIST_AS]-(e) " 
         }
         //(:Source)->(:Edition)->(:Torrent), also (:Publisher)->(:Edition). A Publisher is distinct from an Edition (since one publisher may connect to multiple Editions)

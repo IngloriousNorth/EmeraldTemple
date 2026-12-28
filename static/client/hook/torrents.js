@@ -80,7 +80,7 @@ function assertFirstEditionRow(record, edition_torrent, editionsAdded, citationH
       "</span>" +
     "</div>",
 
-    edition_torrent.edition.properties.snatches,
+    edition_torrent.edition.properties.revs,
     "<span id='edition_date'>" +
     (edition_torrent.edition.properties.date && edition_torrent.edition.properties.date !== "undefined" && edition_torrent.edition.properties.date !== record._fields[0].properties.date ? record._fields[0].properties.date + (record._fields[0].properties.date ? "/" : "") + edition_torrent.edition.properties.date : record._fields[0].properties.date) +
     "</span>",
@@ -406,7 +406,7 @@ function assertTr(record, edition_torrent, apaHtml){
            "<a href='" + getMagnetURI(edition_torrent.torrent.properties.infoHash) + "' class='magnetURI' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>MagnetURI</a>" + 
            "<a href='#' id='torrent_infoHash'" + "' data-infohash='" + edition_torrent.torrent.properties.infoHash + "'>infoHash</a>"
       tr += "<td>" +
-        edition_torrent.torrent.properties.snatches
+        edition_torrent.torrent.properties.revs
         "</td>"
       tr += "<td>" + prettyBytes(edition_torrent.torrent.properties.Fsize) + "</td>"
       tr +=
