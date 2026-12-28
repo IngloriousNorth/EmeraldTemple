@@ -310,13 +310,13 @@ aside input::placeholder, aside input{
 }*/
 
 #stupa{
-  font-size:24px;
+  font-size:40px;
   right:5px;
   font-weight:bold;
   position:fixed !important;
   z-index:9998;
   bottom:15px;
-  width:27px;
+  width:40px;
   display:block;
   text-align:center;
   font-family:"Noto Sans Egyptian Hieroglyphs";
@@ -380,7 +380,7 @@ aside input::placeholder, aside input{
 .a-enter-vr-button, .a-enter-ar-button{
   position: fixed !important;
   bottom: 7px !important;
-  right: 90px !important;
+  right: 104px !important;
   z-index: 9998 !important;
 }
 
@@ -522,13 +522,17 @@ label{
   width:  300px;
 }
 
+.dt-info{
+  color:deepskyblue;
+}
+
  #files{
   position:fixed;
   bottom:2px;
-  right:42px;
+  right:50px;
   color:darkcyan;
   z-index:9998;
-  font-size:32px;
+  font-size:40px;
   font-family:"Cinzel Decorative", serif;
   text-decoration:none;
  }
