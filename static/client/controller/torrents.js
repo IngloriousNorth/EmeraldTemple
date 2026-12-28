@@ -225,9 +225,11 @@ function initializeTorrents(table ,cb) {
         
     //called on webtorrent route load, either refresh or a.webtorrent route()
         $(this).text("Connecting...");
-        $(this).css("background", "#03fc7c")
-        $(this).css("border", "4px solid goldenrod", "important")
+        $(this).css("background", "lightseagreen")
+        const that = $(this);
 
+        that.css("border", "5px dotted goldenrod", "important");
+       
         const hash = await client.get(d.infohash);
         if(hash){
             client.remove(d.infohash);
