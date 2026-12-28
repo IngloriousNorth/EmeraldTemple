@@ -125,11 +125,14 @@ aside{
   text-shadow:1px 1px #777;
   background: linear-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   font-size: 0.95rem;
-  color:gold;
+  color:whitesmoke;
   display:block;
   font-size:14px;
-  box-shadow:2px 3px 2px #000;
   margin:0 auto;
+}
+
+.selectArea select option{
+  background:dimgray;
 }
 
 .selectArea select:first-child{
