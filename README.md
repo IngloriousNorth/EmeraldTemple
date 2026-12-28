@@ -1,4 +1,4 @@
-Beginning with a public educational intention (documented since Cornell Spring 2014), I have legally Open-Sourced this Software. Please see LICENSE and follow applicable Law; I know reading minds is hard.
+As a Buddhist, I know how difficult it can be to read someone's Mind. Beginning with a public educational intention (documented since Cornell Spring 2014), I have legally Open-Sourced this Software. Please see LICENSE and follow applicable Law.
 
 Instructions:<br>
 Create Neo4J [Aura] Instance<br>
