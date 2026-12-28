@@ -9,7 +9,7 @@ $(document).on("TEMPLE", function(){
 })
 
 $(window).on("resize", function(){
-	if($(window).width() < 1080){
+	if($(window).width() >= 1080){
 		$("aside").slideDown();
 	}
 })

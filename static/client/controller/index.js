@@ -25,12 +25,11 @@ const config = {
             page: "top10",
             fn: function(page, {fromBack = false} = {}) {
                 //TEMPLE evt is called BEFORE HELM
-
+                //takes a few ms to catch evt (?)
                 setTimeout(function(){
                     $("h2 a").text("Top 10").css("color", "silver")
                 },333)
 
-                // Ensure socket.io client script is loaded in your HTML, then:
                 if (fromBack && $.fn.DataTable.isDataTable("#day")) {
                     return;
                 }
@@ -108,6 +107,18 @@ const config = {
                 $("h2 a").text("WebTorrent").css("color", "lightseagreen").attr("href", "#");
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
+                //sometimes index.html loads the client slower than the page refresh
+                const clientReady = new Promise((resolve) => {
+                    if (window.client?.get) return resolve(window.client);
+                    const id = setInterval(() => {
+                        if (window.client?.get) {
+                            clearInterval(id);
+                            resolve(window.client);
+                        }
+                    }, 50);
+                });
+
+                const wtClient = await clientReady;
                 //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
                 if(!Array.isArray(infoHashParams)){
                     if(!hash){
@@ -116,13 +127,12 @@ const config = {
                 }
                 else{
                     infoHashParams.forEach(async function(infoHash){
-                        const hash = await client.get(infoHashParams);
+                        const hash = await wtClient.get(infoHashParams);
                         if(!hash){
                             DL(infoHash);
                         }
                     })
                 }
-                //timeout is a shim to wait for client
             }
         }
     ]
