@@ -108,9 +108,10 @@ const config = {
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
                 const clientReady = new Promise((resolve) => {
-                    if (window.client?.get) return resolve(window.client);
+                    if (window.client) return resolve(window.client);
                     const id = setInterval(() => {
-                        if (window.client?.get) {
+                        if (window.client) {
+                            console.info(window.client)
                             clearInterval(id);
                             resolve(window.client);
                         }
@@ -120,7 +121,8 @@ const config = {
                 const wtClient = await clientReady;
                 //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
                 if(!Array.isArray(infoHashParams)){
-                    const hash = client.get(infoHashParams);
+                    const hash = await wtClient.get(infoHashParams);
+                    console.info(hash)
 
                     if(!hash){
                         DL(infoHashParams);
