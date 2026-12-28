@@ -1,0 +1,48 @@
+<script type="module">
+		  import WebTorrent from 'https://esm.sh/webtorrent/dist/webtorrent.min.js'
+			const client = new WebTorrent();
+	    	const controller = await navigator.serviceWorker.register('/sw.min.js', { scope: './' })
+		    await navigator.serviceWorker.ready
+		    client.createServer({ controller })
+			window.client = client;		
+</script>
+<!-- jQuery !-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<input id="file" name="file" type="file">
+<script>
+	const client = typeof window.client !== "undefined" && window.client ? window.client : new WebTorrent();
+	window.client = client;
+
+	function bytesToHex(bytes) {
+		const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+		return Array.from(view, (b) => b.toString(16).padStart(2, "0")).join("");
+	}
+
+	$("#file").on("change", function () {
+		const file = this.files && this.files[0];
+		if (!file) return;
+
+		const opts = {
+			urlList: [
+				"https://ia802802.us.archive.org/20/items/PlatoTheRepublicCambridgeTomGriffith/Plato%20The%20Republic%20(Cambridge%2C%20Tom%20Griffith).pdf"
+			]
+		};
+
+		client.seed(file, opts, (torrent) => {
+			const tf = torrent.torrentFile;
+			if (!tf) {
+				console.warn("torrent.torrentFile is not available");
+				return;
+			}
+
+			if (tf instanceof ArrayBuffer || ArrayBuffer.isView(tf)) {
+				console.log(bytesToHex(tf));
+			} else if (typeof tf.arrayBuffer === "function") {
+				tf.arrayBuffer().then((buf) => console.log(bytesToHex(buf)));
+			} else {
+				console.log(bytesToHex(Buffer.from(tf)));
+			}
+		});
+	});
+</script>

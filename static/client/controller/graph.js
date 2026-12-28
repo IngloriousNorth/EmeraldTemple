@@ -324,9 +324,9 @@ function graphRenderVR(selector) {
                 const sprite = new SpriteText(node.html_entity || '');
                 sprite.font = 'Noto Sans Egyptian Hieroglyphs';
                 sprite.color = spriteColor;
-                sprite.textHeight = isConnectedToGold ? 77 : 77; 
+                sprite.textHeight = isConnectedToGold ? 40 : 24; 
                 sprite.position.set(0, 0, 0); 
-                sprite.padding = 60;
+                sprite.padding = 40;
 
                 sprite.material.depthWrite = false;
 
