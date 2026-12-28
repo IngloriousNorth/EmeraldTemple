@@ -107,7 +107,6 @@ const config = {
                 $("h2 a").text("WebTorrent").css("color", "lightseagreen").attr("href", "#");
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
-                //sometimes index.html loads the client slower than the page refresh
                 const clientReady = new Promise((resolve) => {
                     if (window.client?.get) return resolve(window.client);
                     const id = setInterval(() => {
@@ -121,18 +120,21 @@ const config = {
                 const wtClient = await clientReady;
                 //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
                 if(!Array.isArray(infoHashParams)){
+                    const hash = client.get(infoHashParams);
+
                     if(!hash){
                         DL(infoHashParams);
                     }
                 }
                 else{
                     infoHashParams.forEach(async function(infoHash){
-                        const hash = await wtClient.get(infoHashParams);
+                        const hash = await client.get(infoHashParams);
                         if(!hash){
                             DL(infoHash);
                         }
                     })
                 }
+                //timeout is a shim to wait for client
             }
         }
     ]
