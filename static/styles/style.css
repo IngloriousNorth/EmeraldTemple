@@ -86,8 +86,8 @@ aside{
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid darkgoldenrod !important;
-  border-left:24px solid darkgoldenrod !important;
+  border-right:24px solid lightgoldenrodyellow !important;
+  border-left:24px solid lightgoldenrodyellow !important;
   border-top:50px solid orangered !important;
   border-collapse:collapse;
 }
@@ -116,16 +116,16 @@ aside{
 
 .selectArea select {
   width: 199px;
-  height:40px;
+  height:32px;
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
   border: 2px dotted #000000;
   font-family:"Cinzel Decorative", sans-serif;
-  text-shadow:1px 1px #000;
+  text-shadow:1px 1px #777;
   background: linear-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   font-size: 0.95rem;
-  color:gold;
+  color:whitesmoke;
   display:block;
   font-size:14px;
   box-shadow:2px 3px 2px slategray;
@@ -133,12 +133,12 @@ aside{
 }
 
 .selectArea select:first-child{
-  margin-top:14px;
+  margin-top:22px;
 }
 
 aside input::placeholder, aside input{
   font-size:16px;
-  color:palegoldenrod;
+  color:whitesmoke;
   font-family:"Jersey 15", serif;
 }
 
@@ -192,7 +192,7 @@ aside input::placeholder, aside input{
 }
 
 .tabs{
-  margin-top:14px;
+  margin-top:22px;
 }
 
 .tabs li a{
@@ -212,7 +212,7 @@ aside input::placeholder, aside input{
   display:block;
   background:linear-gradient(silver, #777, slategray) !important;
   border-radius:5px;
-  border:2px dotted cyan;
+  border:2px dotted gold;
   margin:0 auto;
   height:33px;
   font-family:"Jersey 15", serif;
@@ -701,8 +701,8 @@ a.sources{
   padding-top:100px;
   padding-bottom:100px;
   background:orangered;
-  box-shadow:0px -10px 10px  whitesmoke;
-  border:7px solid gold;
+  box-shadow:0px -8px 16px blue;
+  border:7px dotted gold;
   border-radius:1000px;
   margin-top:27px;
   border-left:0;
@@ -920,7 +920,7 @@ h2{
 }
 
 .dataTable td:not(.torrentsTable td, .child td, .set .dataTable td, .dataTable .dtrg-group + tr td) {
-  border-top: 4px solid coral !important;
+  border-top: 6px solid coral !important;
 }
 
 thead tr{
@@ -1481,7 +1481,7 @@ h1 a, h1 a:visited{
 
   display:block;
   border-bottom:7px dotted gold;
-  box-shadow: 0px 16px 5px -8px whitesmoke;
+  box-shadow: 0px 16px 6px -8px blue;
   padding-top:17px;
   width:240px;
   z-index:9999;
@@ -1949,7 +1949,6 @@ header{
   background: linear-gradient(#50D999, palegoldenrod, goldenrod);
   text-shadow:1px 1px #000;
   color:orangered;
-  border-top:10px dotted deepskyblue;
   font-size:19px;
   height:60px;
   position:relative;
@@ -1966,39 +1965,29 @@ header{
   padding-left:7px;
 }
 
-table.dataTable > thead > tr > th:not(.torrentsTable th)::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -7px;
-  height: 7px;
-  pointer-events: none;
-  background: linear-gradient(to top, ORANGERED, transparent);
-}
-
+/* datatable a little quirky with box-shadow, so AI did this suggestion */
 table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -7px;
-  height: 7px;
+  bottom: -8px;
+  height: 8px;
   pointer-events: none;
-  background: linear-gradient(to bottom, whitesmoke, transparent);
+  background: linear-gradient(to bottom, ORANGERED, transparent);
 }
 
 .dataTable thead th:not(.dataTable .torrentsTable thead th){
 
 }
-/*
+
 .dataTable thead th:first-child:not(.torrentsTable thead th:first-child){
-  border-top-left-radius:33px;
+  border-top-left-radius:45px;
 }
 
 .dataTable thead th:nth-last-child(2):not(.torrentsTable thead th:nth-last-child(2), .set thead th:nth-last-child(2)){
-  border-top-right-radius:33px;
-}*/
+  border-top-right-radius:45px;
+}
 
 
 .silver{
@@ -2059,7 +2048,7 @@ table.dataTable tr.dtrg-group:first-child th{
 
 .dataTable td{
   font-family:"Jersey 15", serif !important;
-  font-size:18px !important;
+  font-size:20px !important;
   text-align:justify;
 
 }
@@ -2101,7 +2090,7 @@ body{
   text-align:left;
   background: gold !important;
   padding:16px 0 16px 0 !important;
-  font-size:18px;
+  font-size:20px;
   font-family: "Jersey 15", sans-serif !important;
 }
 
