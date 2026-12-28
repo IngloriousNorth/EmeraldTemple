@@ -15,7 +15,7 @@ node server.js
 # WHITEPAPER
 ## Purpose
 ### Original Intention (documented @ Cornell SP2014)
-As someone interested in the study of Ethics and Scholarship more generally, I wanted to give back by starting a 501(c)3 non-profit. The goal of this 501(c)3 would have been, to <b>strengthen Democracy by educating the public</b>.
+As someone engaged in the study of Ethics and Scholarship more generally, I wanted to give back by starting a 501(c)3 non-profit, centered around a piece of Open Source educational Software. The goal of this 501(c)3 would have been, to <b>strengthen Democracy by educating the public</b>.
 
 ### What this Means
 Education of the public, to my Mind, entails: 1) grassroots research into ethics as such; 2) grassroots ownership of public domain information and 3) grassroots access to an ontology of public domain information.
