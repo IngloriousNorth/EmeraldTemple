@@ -21,7 +21,7 @@ function processSentinel(){
       const uuid = data.uuid;
 
       try {
-        var gong = new Audio("/sound/bell.mp3");
+        var gong = new Audio("/sound/ancient_egypt_consummated.mp3");
         gong.play().catch(function () {});
       } catch (_) {}
 
