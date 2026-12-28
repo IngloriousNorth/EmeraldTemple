@@ -6,7 +6,7 @@ $(document).on("TEMPLE", function() {
 var TEMPLE = { 
     _dir: "client/partials",
     _fade: false,
-    _fadeTime: 3333,
+    _fadeTime: 1000,
     _helm: [],
     _page : "home",
     _pages : [],

@@ -3,6 +3,7 @@ const config = {
     defaultPage: "sources",
     dir: "client/fragment",
     fade: true,
+    fadeTime : 777,
     pages: ["webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
