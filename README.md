@@ -15,7 +15,10 @@ node server.js
 # WHITEPAPER
 ## Purpose
 ### Original Intention (documented @ Cornell SP2014)
-As someone interested in the study of Ethics and Scholarship more generally, I wanted to give back by starting a 501(c)3 non-profit. The goal of this 501(c)3 would be, to <b>strengthen Democracy by educating the public</b>.  
+As someone interested in the study of Ethics and Scholarship more generally, I wanted to give back by starting a 501(c)3 non-profit. The goal of this 501(c)3 would have been, to <b>strengthen Democracy by educating the public</b>.
+
+### What this Means
+Education of the public, to my Mind, entails: 1) grassroots research into ethics as such; 2) grassroots ownership of public domain information and 3) grassroots access to an ontology of public domain information.
 
 ### Why BitTorrent?
 BitTorrent allows for Universal <b>grassroots ownership</b> of information that is <b>already in the public domain</b>. It also allows for <b>costless servers</b>, entailing <i>No Corporate Overhead</i>. In other words, <b>Nobody</b> controls your information.
@@ -25,6 +28,9 @@ Lawrence Lessig stated that Code is [Like] Architecture. Whoever controls the Co
 
 ### The Fate of the Internet
 While the Internet may be a Great Project, the People cannot rely on centralized servers and Administrators to safe-guard their very own public information. I began saying this in <b>2013</b>. Thus a secondary goal of my project is to <i>ensure the public has Peer-to-Peer ownership of all information in the public domain.</i>
+
+### Our Slogan
+<i>Preserve the Knowledge.</i>
 
 ## Information Architecture
 ### Open Ontology
