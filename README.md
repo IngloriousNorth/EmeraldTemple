@@ -28,7 +28,7 @@ While the Internet may be a Great Project, the People cannot rely on centralized
 
 ## Information Architecture
 ### Open Ontology
-The database ontology is coded to be Open, Free, and Universal. You can run EmeraldTemple for Documentaries, Classical Music, Renaissance Art, and Ebooks/Audiobooks, without changing a single line of code. 
+The database ontology is coded to be Open, Free, and Universal. You can run EmeraldTemple for public domain Documentaries, Classical Music, Renaissance Art, and Ebooks/Audiobooks, without changing a single line of code. 
 
 ### Class Structure
 Class-structure is inherently built into the Database Ontology. In fact, it's robustly and deeply built-in, as a "Class," in the sense of a 'tag', and a "Class", in the sense of a 'discipline', share a Jaro-Winkler score of 1.0. What this means is that, MIT, say, could upload 12 Ebooks under the Class, "Philosophy 101 SP26", and the public may download their high-calibre syllabus.
