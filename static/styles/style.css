@@ -125,10 +125,10 @@ aside{
   text-shadow:1px 1px #777;
   background: linear-gradient(palegoldenrod, goldenrod, darkgoldenrod);
   font-size: 0.95rem;
-  color:whitesmoke;
+  color:gold;
   display:block;
   font-size:14px;
-  box-shadow:2px 3px 2px silver;
+  box-shadow:2px 3px 2px #000;
   margin:0 auto;
 }
 
