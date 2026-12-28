@@ -1942,7 +1942,7 @@ header{
   font-size:19px;
   height:60px;
   position:relative;
-  z-index:9999;
+  z-index:9998;
   font-family:"Cinzel Decorative", system-ui !important;
 
 }
@@ -2329,11 +2329,6 @@ div.upload{
     width:100px;
   }
 
-  aside{
-    display:block !important;
-    z-index:0 !important;
-  }
-
 h1{
   width:100%;
   position:fixed;
@@ -2456,13 +2451,15 @@ h1{
   }
 
   aside{
-    z-index:9998;
+    display:none;
+    z-index:9998 !important;
+    position:fixed !important;
   }
 
   .node_graph{
     width:100% !important;
     left:0;
-    top:50px;
+    top:0px;
   }
 
   #mobile_menu:hover{
