@@ -205,7 +205,7 @@ function ensureUploadModal() {
 				border: 1px solid #d1d5db;
 				border-radius: 6px;
 				font-size: 14px;
-				font-family:"Fira Code", serif;
+				font-family:"Jersey 15", serif;
 			}
 
 			#uploadForm select{
@@ -213,7 +213,7 @@ function ensureUploadModal() {
 				border: 1px solid #d1d5db;
 				border-radius: 6px;
 				font-size: 14px;
-				font-family: "Headland One", sans-serif;
+				font-family: "Zen Dots", sans-serif;
 			}
 			#uploadModal .author-row {
 				display: flex;
