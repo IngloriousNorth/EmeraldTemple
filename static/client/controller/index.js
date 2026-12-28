@@ -2,28 +2,25 @@
 const config = {
     defaultPage: "sources",
     dir: "client/fragment",
-    fade: false,
+    fade: true,
     pages: ["webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
     helm: [
         {
             page: "sources",
-            fn: function() {
-                //removeGraph(".torrents_graph");
-
-                initializeTorrents("sources", function () {
-                    $("h1 a").text("Sources").css("color", "blue");
-                });
-                
-                $(".torrents_graph").hide();
-                
-                
+            fn: function(page, { fromBack = false } = {}) {
+                if (fromBack && $.fn.DataTable.isDataTable("#sources")) {
+                    return;
+                }
+                initializeTorrents("sources", ()=>{});
             }
         },
         {
             page: "top10",
-            fn: function() {
+            fn: function(page, {fromBack = false} = {}) {
                 // Ensure socket.io client script is loaded in your HTML, then:
-                
+                if (fromBack && $.fn.DataTable.isDataTable("#top10")) {
+                    return;
+                }
                 initializeTorrents("day", function(){
                 });  
                 initializeTorrents("week", function(){
@@ -43,10 +40,13 @@ const config = {
         },
         {
             page: "node",
-            fn: function() {
+            fn: function(page, {fromBack = false} = {}) {
+
+                if (fromBack && $.fn.DataTable.isDataTable("#node")) {
+                    return;
+                }
                 removeGraph(".node_graph");
 
-                
                 assertGraph();
                 initializeGraph();
                 if (!TEMPLE.paramREC() || !TEMPLE.paramREC().uuid) {
@@ -63,8 +63,11 @@ const config = {
         },
         {
             page: "set",
-            fn: function() {
+            fn: function(page, {fromBack = false} = {}) {
 
+                if (fromBack && $.fn.DataTable.isDataTable("#set")) {
+                    return;
+                }
                 if (!TEMPLE.paramREC() || !TEMPLE.paramREC().ward) {
                     TEMPLE.route("#torrents");
                     return;

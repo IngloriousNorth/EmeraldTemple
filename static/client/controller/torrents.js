@@ -233,9 +233,9 @@ function initializeTorrents(table ,cb) {
         // Fix: Using d.infoHash (case sensitive) and adding quotes to selector       
         
     //called on webtorrent route load, either refresh or a.webtorrent route()
-        $(this).text("Peers: 0");
+        $(this).text("Connecting...");
         $(this).css("background", "#007007")
-        $(this).css("border", "3px solid gold")
+        $(this).css("border", "4px solid goldenrod", "important")
 
         const hash = await client.get(d.infohash);
         if(hash){
