@@ -91,7 +91,7 @@ aside{
   border-top:50px solid orangered !important;
   border-collapse:collapse;
   border-bottom:23px dotted lightseagreen;
-
+  overflow-x:hidden;
 }
 
 #hieroglyph{
@@ -119,9 +119,9 @@ aside{
 .selectArea{
   width:232px !important;
   margin:0 auto;
-  margin-top:33px;
-  border-left:2px solid darkgoldenrod;
-  border-right:2px solid darkgoldenrod;
+  padding-top:33px;
+  border-left:3px solid darkcyan;
+  border-right:3px solid darkcyan;
 }
 
 .selectArea select {
@@ -141,7 +141,7 @@ aside{
   font-size:14px;
   margin:0 auto;
   margin-top:5px;
-  box-shadow:2px 3px 2px slategray;
+  box-shadow:2px 2px 2px cyan;
 }
 
 .selectArea select option{
@@ -174,14 +174,13 @@ aside input::placeholder, aside input{
 .glyphs{
   padding-top:88px;
   padding-bottom:60px;
-  color:cyan !important;
   text-align:center;
   display:block;
   margin:0 auto;
   width:232px !important;
   height:auto;
-  border-left:2px solid darkgoldenrod;
-  border-right:2px solid darkgoldenrod;
+  border-left:3px solid darkcyan;
+  border-right:3px solid darkcyan;
   font-family:"Cinzel Decorative", system-ui;
 }
 
@@ -190,7 +189,7 @@ aside input::placeholder, aside input{
 }
 
 .glyphs a{
-  color:darkcyan;
+  color:lightcyan !important;
 }
 
 .glyphs a:hover{
@@ -207,8 +206,8 @@ aside input::placeholder, aside input{
 .tabs{
   padding-top:33px;
 
-  border-left:2px solid darkgoldenrod;
-  border-right:2px solid darkgoldenrod;
+  border-left:3px solid darkcyan;
+  border-right:3px solid darkcyan;
 }
 
 .tabs li a{
@@ -228,7 +227,7 @@ aside input::placeholder, aside input{
   display:block;
   background:linear-gradient(silver, #777, slategray) !important;
   border-radius:5px;
-  border:2px dotted cyan;
+  border:2px dotted gold;
   margin:0 auto;
   height:33px;
   font-family:"Jersey 15", serif;
@@ -1076,7 +1075,7 @@ table.dataTable {
   border-radius:10px;
   margin-bottom:17px;
   text-decoration:none !important;
-  box-shadow:7px 7px 7px blue !important;
+  box-shadow:3px 3px 3px blue !important;
 }
 
 .torrentsTable a:last-child{
@@ -2123,9 +2122,9 @@ body{
   font-family:"Cinzel Decorative", sans-serif !important;
   font-size:16px !important;
   font-weight:bold;
-  text-shadow:1px 2px seagreen !important;
+  text-shadow:1px 1px coral !important;
   text-align:left !important;
-  box-shadow:6px 0px -9px black !important;
+  box-shadow:6px 0px -9px goldenrod !important;
   border-bottom:2px dotted whitesmoke;
   position:relative;
   z-index:9998;
@@ -2135,7 +2134,7 @@ body{
 .torrentsTable td{
   color:dimgray;
   text-align:left;
-  background: gold !important;
+  background: lightcyan !important;
   padding:16px 0 16px 0 !important;
   font-size:22px !important;
   font-family: "Jersey 15", sans-serif !important;
@@ -2851,12 +2850,13 @@ div.TEMPLE.webtorrent{
     border-spacing: 0; /* Prevents gaps between cells when separate */
     box-shadow: 2px 3px 2px lightgoldenrodyellow;
 
-    border:5px dotted gold !important;
+    border:3px dotted seagreen !important;
     /* 2. Set your border radius */
     border-radius: 14px; 
     /* 3. Clip any children (like the table header background) to the curve */
     overflow: hidden; 
     table-layout:fixed;
+    box-shadow:4px 4px 6px silver;
 }
 
 

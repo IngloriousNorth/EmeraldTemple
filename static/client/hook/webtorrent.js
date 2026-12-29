@@ -178,21 +178,10 @@ function assertFile(file, infoHash, index) {
     if ((isVideo || isAudio) && !containerNode.querySelector("video, audio")) {
         const element = document.createElement(isVideo ? "video" : "audio");
         element.controls = true;
-        element.preload = "metadata";
-        element.playsInline = true;
         element.style.width = "100%";
-        element.dataset.fileName = file.name;
         containerNode.appendChild(element);
 
-        if (typeof file.streamTo === "function") {
-            file.streamTo(element);
-        } else if (typeof file.render === "function") {
-            file.render(element);
-        } else {
-            file.blob().then((blob) => {
-                element.src = URL.createObjectURL(blob);
-            });
-        }
+        file.streamTo(element);
     } else if (!isVideo && !isAudio && !containerNode.querySelector("embed, img")) {
         file.blob().then((blob) => {
             const url = URL.createObjectURL(blob);
