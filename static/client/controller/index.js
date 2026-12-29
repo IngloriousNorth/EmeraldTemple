@@ -171,9 +171,6 @@ function go() {
     })
 
     $(document).on("TEMPLE", function(){       
-            
-        $("h2 a").text("")
-
         $("#hieroglyph").empty();
         // Hide routing search/warp UI
         $("#mermaid").hide();
@@ -185,8 +182,6 @@ function go() {
         $('.a-enter-vr-button, .a-enter-ar-button').remove();
 
         $("#stupa").html("&#x13274;");
-
-
     })
 
 
