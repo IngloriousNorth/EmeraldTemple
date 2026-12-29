@@ -129,6 +129,7 @@ aside{
   display:block;
   font-size:14px;
   margin:0 auto;
+  margin-top:5px;
 }
 
 .selectArea select option{
@@ -526,7 +527,7 @@ label{
 }
 
 .dt-info{
-  color:#03fc8c;
+  color:dimgray;
 }
 
  #files{
