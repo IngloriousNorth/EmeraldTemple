@@ -68,29 +68,28 @@ const config = {
         {
             page: "set",
             fn: function(page, {fromBack = false} = {}) {
-
-
-            function setH2(){
-                switch(TEMPLE.paramREC().ward){
-                    case "authors":
-                        $("h2 a").text("People").css("color", "gold");
-                        break;
-                    case "classes":
-                        $("h2 a").text("Classes").css("color", "cyan");
-                        break;
-                    case "publishers":
-                        $("h2 a").text("Publishers").css("color", "palevioletred");
-                        break;
+                function setH2(){
+                    switch(TEMPLE.paramREC().ward){
+                        case "authors":
+                            $("h2 a").text("People").css("color", "gold");
+                            break;
+                        case "classes":
+                            $("h2 a").text("Classes").css("color", "cyan");
+                            break;
+                        case "publishers":
+                            $("h2 a").text("Publishers").css("color", "palevioletred");
+                            break;
+                    }
                 }
-            }
-                    
-            if(!fromBack){
-                crossWard(()=>{
+                        
+                if(!fromBack){
+                    crossWard(()=>{
+                        setH2();
+                    })
+                }
+                else{
                     setH2();
-                })
-            }
-            else{
-                setH2();
+                }
             }
         },      
 
