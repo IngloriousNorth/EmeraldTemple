@@ -9,10 +9,14 @@ const config = {
         {
             page: "sources",
             fn: function(page, { fromBack = false } = {}) {
-                if(!fromBack)
-                    initializeTorrents("sources", ()=>{});
-                else
+                if(!fromBack){
                     $("h2 a").text("Sources").css("color", "blue")
+                        initializeTorrents("sources", ()=>{
+                    });
+                }
+                else{
+                    $("h2 a").text("Sources").css("color", "blue")
+                }
             }
         },
         {
