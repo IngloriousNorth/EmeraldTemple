@@ -58,6 +58,9 @@ const config = {
                         assertNodeNameFromData();
                     });
                 }
+                else{
+                    assertNodeNameFromData();
+                }
             }
         },
         {
@@ -80,13 +83,15 @@ const config = {
                     }
                 }
 
-                setH2();
 
                 if (!fromBack || !isMounted || ward !== lastSetWard) {
                     lastSetWard = ward;
                     crossWard(() => {
                         setH2();
                     });
+                }
+                else{
+                    setH2();
                 }
             }
         },
@@ -97,36 +102,27 @@ const config = {
                 $("h2 a").text("WebTorrent").css("color", "lightseagreen").attr("href", "#");
                 const infoHashParams = TEMPLE.paramREC().infoHash;
 
-                const clientReady = new Promise((resolve) => {
-                    if (window.client) return resolve(window.client);
-                    const id = setInterval(() => {
-                        if (window.client) {
-                            console.info(window.client)
-                            clearInterval(id);
-                            resolve(window.client);
-                        }
-                    }, 50);
-                });
-
-                const wtClient = await clientReady;
+         
                 //this is only for page refresh on #webtorrent partial; DL is called from torrents Controller on .webtorrent click
-                if(!Array.isArray(infoHashParams)){
-                    const hash = await wtClient.get(infoHashParams);
-                    console.info(hash)
-
-                    if(!hash){
-                        DL(infoHashParams);
-                    }
-                }
-                else{
-                    infoHashParams.forEach(async function(infoHash){
+                setTimeout(async () => {
+                    if(!Array.isArray(infoHashParams)){
                         const hash = await client.get(infoHashParams);
+                        console.info(hash)
+
                         if(!hash){
-                            DL(infoHash);
+                            DL(infoHashParams);
                         }
-                    })
-                }
-                //timeout is a shim to wait for client
+                    }
+                    else{
+                        infoHashParams.forEach(async function(infoHash){
+                            const hash = await client.get(infoHashParams);
+                            if(!hash){
+                                DL(infoHash);
+                            }
+                        })
+                    }
+                },1200)          
+                //timeout is a shim to wait for client loaded from index.html
             }
         }
     ]
