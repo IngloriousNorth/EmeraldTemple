@@ -225,13 +225,8 @@ function initializeTorrents(table ,cb) {
 
         that.css("border", "5px dotted goldenrod", "important");
        
-        const hash = await client.get(d.infohash);
-        if(hash){
-            client.remove(d.infohash);
-        };
         DL(d.infohash)
     });
-  
 }
 
 

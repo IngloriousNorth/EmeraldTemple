@@ -86,8 +86,8 @@ aside{
   position:fixed;
   overflow-y:auto;
   z-index:9998;
-  border-right:24px solid lightgoldenrodyellow !important;
-  border-left:24px solid lightgoldenrodyellow !important;
+  border-right:24px solid lightcyan !important;
+  border-left:24px solid lightcyan !important;
   border-top:50px solid orangered !important;
   border-collapse:collapse;
 }
@@ -114,8 +114,15 @@ aside{
   font-size:37px !important;
 }
 
+.selectArea{
+  width:232px !important;
+  margin-top:33px;
+  border-left:2px solid darkgoldenrod;
+  border-right:2px solid darkgoldenrod;
+}
+
 .selectArea select {
-  width: 199px;
+  width: 200px;
   height:40px;
   box-sizing: border-box;
   padding: 8px 10px;
@@ -127,18 +134,17 @@ aside{
   font-size: 0.95rem;
   color:whitesmoke;
   display:block;
+
   font-size:14px;
   margin:0 auto;
   margin-top:5px;
+  box-shadow:2px 3px 2px slategray;
 }
 
 .selectArea select option{
   background:dimgray;
 }
 
-.selectArea select:first-child{
-  margin-top:33px;
-}
 
 aside input::placeholder, aside input{
   font-size:16px;
@@ -162,41 +168,41 @@ aside input::placeholder, aside input{
   color:palevioletred;
 }
 
-.glyphs li{
-  display:block;
-  float:left;
-}
-
 .glyphs{
-  position:relative;
-  top:21px;
-  color:silver;
+  padding-top:88px;
+  padding-bottom:60px;
+  color:cyan !important;
   text-align:center;
   display:block;
-  width:199px;
   margin:0 auto;
+  width:232px !important;
+  height:auto;
+  border-left:2px solid darkgoldenrod;
+  border-right:2px solid darkgoldenrod;
   font-family:"Cinzel Decorative", system-ui;
+  border-bottom:23px dotted lightseagreen;
 }
 
-.glyphs li:first-child{
+.glyphs:first-child{
   padding-bottom:9px;
 }
 
 .glyphs a{
-  display:block;
-  float:left;
-  color:whitesmoke;
+  color:darkcyan;
 }
 
 .tabs{
   text-align:center;
   font-size:24px !important;
   width:232px !important;
-  height:333px;
+  height:350px;
 }
 
 .tabs{
-  margin-top:33px;
+  padding-top:33px;
+
+  border-left:2px solid darkgoldenrod;
+  border-right:2px solid darkgoldenrod;
 }
 
 .tabs li a{
@@ -1965,6 +1971,7 @@ header{
   height:60px;
   position:relative;
   z-index:9998;
+  border-top:2px solid lightcyan;
   font-family:"Cinzel Decorative", system-ui !important;
 
 }
@@ -2589,7 +2596,7 @@ div.TEMPLE.webtorrent{
   }
 
   .titleBreak a{
-    font-size:33px !important;
+    font-size:32px !important;
   }
 
   .tableHeading span, .tableHeading a{

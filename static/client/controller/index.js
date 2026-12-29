@@ -166,7 +166,7 @@ function go() {
             walkGraph();
         })
         assertAdvSearchUI();
-
+        console.info("And let this be our fundamental principle: for the receiving of information with ease, is naturally pleasing... -- Aristotle")
         TEMPLE.initialize(config)
     })
 

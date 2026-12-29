@@ -269,6 +269,8 @@ function ensureUploadModal() {
 					<input type="text" id="author_input" class="search_upload_authors_input" placeholder="Author (Last name, Initials)" />
 					<button style="background: goldenrod; !important" type="button" id="create_author">Create Author</button>
 				</div>
+				<br>
+				<span>Ensure that you either autocomplete the author, or create a new author with the button.</span>
 				<div id="authors_area"></div>
 
 				<input type="text" id="classes_input" class="search_upload_classes_input" placeholder="Classes / tags (comma-separated, e.g., Philosophy, History)" />
