@@ -240,6 +240,10 @@ function ensureUploadModal() {
 			#uploadHeading a{
 				color:#deepskyblue !important;
 			}
+
+			#edition_select{
+				font-family:"Cinzel Decorative", serif;
+			}
 		`;
 		document.head.appendChild(style);
 	}

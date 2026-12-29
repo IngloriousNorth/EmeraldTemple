@@ -130,7 +130,7 @@ aside{
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 3px dotted gold;
+  border: 4px dotted gold;
   font-family:"Cinzel Decorative", sans-serif;
   text-shadow:1px 1px #777;
   background: linear-gradient(palegoldenrod, goldenrod, darkgoldenrod);
@@ -191,6 +191,10 @@ aside input::placeholder, aside input{
 
 .glyphs a{
   color:darkcyan;
+}
+
+.glyphs a:hover{
+  cursor:pointer;
 }
 
 .tabs{
@@ -366,7 +370,6 @@ aside input::placeholder, aside input{
   border-bottom-left-radius:47px;
   border-bottom-right-radius:32px;
   height:300px !important;
-  display:none;
   left:280px;
   width:calc(100% - 280px) !important;
   top:0;
@@ -698,7 +701,7 @@ a.sources{
 }
 
 #fs:hover{
-  color:seagreen;
+  color:goldenrod;
 }
 
 .node .dt-container{
@@ -932,7 +935,30 @@ h2{
 }
 
 .dataTable td:not(.torrentsTable td, .child td, .set .dataTable td, .dataTable .dtrg-group + tr td) {
-  border-top: 6px solid coral !important;
+  border-top: 3px solid palegoldenrod !important;
+}
+
+/* Pull the arrow right up against the first visible td content */
+table.dataTable.dtr-inline > tbody > tr > td:first-child,
+table.dataTable.dtr-inline > tbody > tr > th:first-child {
+  position: relative;
+  padding-left: 22px !important;
+}
+
+table.dataTable.dtr-inline > tbody > tr > td:first-child::before,
+table.dataTable.dtr-inline > tbody > tr > th:first-child::before {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+}
+
+/* Keep the inner citation container from pushing away from the arrow */
+table.dataTable.dtr-inline > tbody > tr > td:first-child .apa-container {
+  display: inline-flex !important;
+  align-items: baseline;
+  margin-left: 0 !important;
 }
 
 thead tr{
@@ -2803,8 +2829,7 @@ div.TEMPLE.webtorrent{
 
 /* Force the torrentsTable to align with the indented text, not the margin */
 .torrentsTable {
-    width: calc(100% - 64px) !important; /* Subtract the padding amount */
-    margin-left: 32px !important; 
+    width: calc(100% - 32px) !important; /* Subtract the padding amount */
     margin-right: 32px;
     margin-bottom: 32px !important;
 }

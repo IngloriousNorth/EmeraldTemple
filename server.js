@@ -189,8 +189,8 @@ function quantumMermaid(len, cb) {
         if (finished) return;
         console.error(`QRNG failed due to ${errorType}. Falling back to Math.random().`);
         
-        const min = Math.ceil(0);
-        const max = Math.floor(Math.min(len - 1, 172));
+        const min = 0;
+        const max = len -1;
         const qrn = Math.floor(Math.random() * (max - min + 1)) + min;
 
         finished = true;
@@ -244,12 +244,7 @@ function quantumMermaid(len, cb) {
 
 function mermaidHex(qrn, ln){
   const decimal = parseInt(qrn, 16);
-  if(ln > 373){
-    return decimal % 373;
-  }
-  else{
-    return decimal % ln;
-  }
+  return decimal % ln;
 }
 
 app.post("/abacus/:uuid", check("uuid").trim().escape().not().isEmpty(), check('aten').trim().escape().not().isEmpty(), function(req,res){
@@ -708,7 +703,7 @@ const graphQuery = `WITH s
         WITH s
         OPTIONAL MATCH (s)<-[:AUTHOR]-(a:Author)
         OPTIONAL MATCH (h_a:Hieroglyph)<-[:CB_SCRIBE]-(a)
-        WITH a, h_a LIMIT 15
+        WITH a, h_a LIMIT 5
         RETURN collect(DISTINCT {node: a, hieroglyph: h_a}) AS authorPairs
     }
 
@@ -716,7 +711,7 @@ const graphQuery = `WITH s
         WITH s
         OPTIONAL MATCH (s)<-[:TAGS]-(c:Class)
         OPTIONAL MATCH (h_c:Hieroglyph)<-[:CB_SCRIBE]-(c)
-        WITH h_c, c LIMIT 15 
+        WITH h_c, c LIMIT 5
         RETURN collect(DISTINCT {node: c, hieroglyph: h_c}) AS classPairs
     }
 
@@ -725,7 +720,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (s)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p:Publisher)
         WHERE p.name <> ''
         OPTIONAL MATCH (h_p:Hieroglyph)<-[:CB_SCRIBE]-(p)
-        WITH h_p, p LIMIT 15 
+        WITH h_p, p LIMIT 5
         RETURN collect(DISTINCT {node: p, hieroglyph: h_p}) AS publisherPairs
     }
 
@@ -741,7 +736,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (c_elem)-[:TAGS]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE c_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
         RETURN s2
-        ORDER BY s2.revs DESC LIMIT 5
+        ORDER BY s2.revs DESC LIMIT 4
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, collect(DISTINCT s2) AS s2_classes
 
@@ -752,7 +747,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (a_elem)-[:AUTHOR]->(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE a_elem IS NOT NULL AND t2.deleted = false AND s2 <> s
         RETURN s2 ORDER by s2.revs DESC 
-        LIMIT 3
+        LIMIT 4
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, collect(DISTINCT s2) AS s2_authors
 
@@ -763,7 +758,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (p_elem)<-[:PUBLISHED_BY]-(:Edition)<-[:PUB_AS]-(s2:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(t2:Torrent)
          WHERE p_elem IS NOT NULL AND t2.deleted = false AND s2 <> s AND p_elem.name <> '' 
         RETURN s2 ORDER BY s2.revs DESC 
-        LIMIT 3
+        LIMIT 4
     }
     WITH s, h, authorPairs, classPairs, publisherPairs, authors, classes, publishers, s2_classes, s2_authors, collect(DISTINCT s2) AS s2_publishers
 
@@ -779,7 +774,7 @@ const graphQuery = `WITH s
         WITH s2
         OPTIONAL MATCH (s2)<-[:AUTHOR]-(a_s2:Author)
         OPTIONAL MATCH (h_a_s2:Hieroglyph)<-[:CB_SCRIBE]-(a_s2)
-        WITH a_s2, h_a_s2 LIMIT 15
+        WITH a_s2, h_a_s2 LIMIT 3
         RETURN collect(DISTINCT {node: a_s2, hieroglyph: h_a_s2}) AS authorPairs_s2
     }
 
@@ -787,7 +782,7 @@ const graphQuery = `WITH s
         WITH s2
         OPTIONAL MATCH (s2)<-[:TAGS]-(c_s2:Class)
         OPTIONAL MATCH (h_c_s2:Hieroglyph)<-[:CB_SCRIBE]-(c_s2)
-        WITH c_s2, h_c_s2 LIMIT 15
+        WITH c_s2, h_c_s2 LIMIT 3
         RETURN collect(DISTINCT {node: c_s2, hieroglyph: h_c_s2}) AS classPairs_s2
     }
 
@@ -796,7 +791,7 @@ const graphQuery = `WITH s
         OPTIONAL MATCH (s2)-[:PUB_AS]->(:Edition)-[:PUBLISHED_BY]->(p_s2:Publisher) 
         WHERE p_s2.name <> '' 
         OPTIONAL MATCH (h_p_s2:Hieroglyph)<-[:CB_SCRIBE]-(p_s2)
-        WITH p_s2, h_p_s2 LIMIT 15
+        WITH p_s2, h_p_s2 LIMIT 3
         RETURN collect(DISTINCT {node: p_s2, hieroglyph: h_p_s2}) AS publisherPairs_s2
     }
 
@@ -817,7 +812,7 @@ const graphQuery = `WITH s
            authorPairs, 
            classPairs, 
            publisherPairs, 
-           allConnectedSources LIMIT 64`;
+           allConnectedSources LIMIT 32`;
 
 app.post("/node_graph/:label", [
     check("label").trim().escape().isIn(['source', 'author', 'class', 'publisher']),

@@ -5,75 +5,69 @@ const config = {
     fade: true,
     fadeTime : 400,
     pages: ["webtorrent", "sources", "top10", "node", "set", "upload", "privacy"],
+
+    // these are the fns() called on each partial TEMPLE.route(), according to TEMPLE.js.
+    // This structure is modular and stands aside from EmeraldTemple.
+    // Furthermore each route (TEMPLE.js) emits the event "TEMPLE"
     helm: [
         {
             page: "sources",
             fn: function(page, { fromBack = false } = {}) {
-                if(!fromBack){
-                    $("h2 a").text("Sources").css("color", "blue")
-                        initializeTorrents("sources", ()=>{
-                    });
-                }
-                else{
-                    $("h2 a").text("Sources").css("color", "blue")
+                const params = TEMPLE.paramREC() || {};
+                const sourcesKey = JSON.stringify(params);
+                const isMounted = $.fn.DataTable.isDataTable("#sources");
+
+                $("h2 a").text("Sources").css("color", "blue");
+
+                if (!fromBack || !isMounted || sourcesKey !== lastSourcesKey) {
+                    lastSourcesKey = sourcesKey;
+                    initializeTorrents("sources", () => {});
                 }
             }
         },
         {
             page: "top10",
-            fn: function(page, {fromBack = false} = {}) {
-                if(!fromBack){
-                    initializeTorrents("day", function(){
-                    });  
-                    initializeTorrents("week", function(){
+            fn: function(page, { fromBack = false } = {}) {
+                const tables = ["day", "week", "month", "year", "alltime"];
+                const isMounted = tables.every((id) => $.fn.DataTable.isDataTable("#" + id));
 
+                $("h2 a").text("Top 10").css("color", "silver");
+
+                if (!fromBack || !isMounted) {
+                    tables.forEach((id) => {
+                        initializeTorrents(id, () => {});
                     });
-                    initializeTorrents("month", function(){
-
-                    });
-                    initializeTorrents("year", function(){
-
-                    });
-                    initializeTorrents("alltime", function(){
-
-                    })
                 }
-                else{
-                    $("h2 a").text("Top 10").css("color", "silver");
-                }
-                
-
             }
         },
         {
             page: "node",
-            fn: function(page, {fromBack = false} = {}) {
-                if (!fromBack) {
+            fn: function(page, { fromBack = false } = {}) {
+                const params = TEMPLE.paramREC() || {};
+                const nodeKey = `${params.label || ""}|${params.uuid || ""}`;
+                const isMounted = $.fn.DataTable.isDataTable("#node");
+
+                if (!fromBack || !isMounted || nodeKey !== lastNodeKey) {
+                    lastNodeKey = nodeKey;
                     removeGraph(".node_graph");
-                
-                    assertGraph();
+
                     initializeGraph();
-                    processGlyph();        
+                    processGlyph();
 
-                    if (!TEMPLE.paramREC() || !TEMPLE.paramREC().uuid) {
-                        TEMPLE.route("#torrents");
-                        return;
-                    }  
-                    initializeTorrents("node", ()=>{
+                    initializeTorrents("node", () => {
                         assertNodeNameFromData();
-                    })
+                    });
                 }
-                else{
-                    assertNodeNameFromData();
-                }
-
             }
         },
         {
             page: "set",
-            fn: function(page, {fromBack = false} = {}) {
-                function setH2(){
-                    switch(TEMPLE.paramREC().ward){
+            fn: function(page, { fromBack = false } = {}) {
+                const ward = TEMPLE.paramREC()?.ward || "";
+                const isMounted = $.fn.DataTable.isDataTable("#set");
+
+                function setH2() {
+                    switch (ward) {
                         case "authors":
                             $("h2 a").text("People").css("color", "gold");
                             break;
@@ -85,17 +79,17 @@ const config = {
                             break;
                     }
                 }
-                        
-                if(!fromBack){
-                    crossWard(()=>{
+
+                setH2();
+
+                if (!fromBack || !isMounted || ward !== lastSetWard) {
+                    lastSetWard = ward;
+                    crossWard(() => {
                         setH2();
-                    })
-                }
-                else{
-                    setH2();
+                    });
                 }
             }
-        },      
+        },
 
         {
             page : "webtorrent",
@@ -139,48 +133,44 @@ const config = {
 };
 
 function go() {
-    $(".autosuggestBox").hide();
-
-    const params = TEMPLE.paramREC() ? TEMPLE.paramREC : {};
+    //aside gets loaded on pageLoad, since it's outside the TEMPLE DOM structure
     $.get("../client/fragment/aside.html", function(data){
-        $("aside").html(data);            
-        headerAutocomplete();
+        $("aside").html(data);  
+        //a hook is a directive, in other words, a DOM manipulator
+        //hook fns() are prefixed w/ "assert"
+        asideAutocomplete();
+
+        //only called once          
+        assertScrollPause();
         assertSentinel();
-        document.addEventListener("keydown", function (e) {
-            const tabs = e.target && e.target.closest ? e.target.closest(".tabs") : null;
-            if (!tabs) return;
 
-            const input = e.target.closest("input");
-            if (!input || document.activeElement !== input) return;
+        assertSearchEnterBtn();
 
-            if (e.key === "Enter" && !e.isComposing) {
-                e.preventDefault();
-                if (typeof walkGraph === "function") {
-                    walkGraph();
-                }
-            }
-        });
-
-        $("#road").click(function(e){
-            e.preventDefault();
-            walkGraph();
-        })
+        //search (lotus) click
+        assertAdvSearch();
+        //types/media/format/res on aside
         assertAdvSearchUI();
-        console.info("And let this be our fundamental principle: for the receiving of information with ease, is naturally pleasing... -- Aristotle")
-        TEMPLE.initialize(config)
+
+        //uses document.on so the event is caught regardless of DT recs
+        assertTorrentButtons();
+
+        TEMPLE.initialize(config, ()=>{
+            console.info("And let this be our fundamental principle: for the receiving of information with ease, is naturally pleasing... -- Aristotle")
+        })
     })
 
     $(document).on("TEMPLE", function(){       
         $("#hieroglyph").empty();
-        // Hide routing search/warp UI
-        $("#mermaid").hide();
+
+        //shim for jquery-ui
         setTimeout(function(){
             $(".ui-autocomplete").hide();
         },1337)
-        //$("h2 span a").hide();
 
-        $('.a-enter-vr-button, .a-enter-ar-button').remove();
+        //button is put on top of DOM in graph.js, so it's clickable, so we remove it on each Route and it gets re-added on node route()
+        $('.a-enter-vr-button').remove();
 
+        //reset QRNG rec to pyramid hex
         $("#stupa").html("&#x13274;");
     })
 
@@ -189,10 +179,5 @@ function go() {
 }
 
 $(document).ready(function(){
-    setTimeout(function(){
-        $("header").fadeIn();
-        $(".TEMPLAR").show()
-    },222)
     go();
-
 })

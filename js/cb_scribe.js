@@ -37,7 +37,7 @@ export default {
           MATCH (s)<-[:TAGS]-(c:Class)`
       
 
-      
+      //just a funny thing i did
       if(propositional_content.length >= 7){
         query += weltgeist;
       }
@@ -61,13 +61,8 @@ export default {
             (n2:Author AND (n2)-[:AUTHOR]->(:Source)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent {deleted: false}))
             OR 
             (n2:Publisher AND (n2)-[:PUB_AS]->(:Edition)-[:DIST_AS]->(:Torrent{deleted : false}))
-        )
-          
-          WITH n2, count(DISTINCT h2) AS glyphCount
-          ORDER BY glyphCount DESC 
-          LIMIT 256 
-          
-          RETURN n2
+        ) 
+          RETURN n2 LIMIT 33
       `;
     
 

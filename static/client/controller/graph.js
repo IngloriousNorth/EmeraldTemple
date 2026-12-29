@@ -294,8 +294,6 @@ function graphRenderVR(selector) {
         return;
     }
 
-    assertScrollPause();
-
     activeDragTimer = attachTouchDragTimer(container, 400, 14);
 
     const Graph = ForceGraphVR()(container)
@@ -305,7 +303,7 @@ function graphRenderVR(selector) {
 
         .graphData({ nodes: Obelisk.nodes, links: Obelisk.links })
 
-        .nodeRelSize(7)
+        .nodeRelSize(18)
         .nodeLabel("")
         .nodeColor(d => d.color)
         .nodeThreeObject(node => {
@@ -346,7 +344,7 @@ function graphRenderVR(selector) {
             }
 
             const sprite = new SpriteText(node.name || '');
-            sprite.font = '16px Rationale';
+            sprite.font = 'Zen Dots';
             
             const textColor = node.color;
             sprite.color = textColor;
@@ -391,7 +389,7 @@ function graphRenderVR(selector) {
                     highlightedNode.__sprite.color = highlightedNode.__defaultColor || '#475569';
                     highlightedNode.__sprite.textHeight = 12;
                 } else {
-                    highlightedNode.__sprite.textHeight = 110; 
+                    highlightedNode.__sprite.textHeight = 40; 
                 }
             }
 
@@ -402,7 +400,7 @@ function graphRenderVR(selector) {
                         const tId = typeof link.target === 'object' ? link.target.id : link.target;
                         return (sId === node.id || tId === node.id) && link.isGold;
                     }) || node.isGold;
-                    node.__sprite.textHeight = isConnectedToGold ? 110 : 110; 
+                    node.__sprite.textHeight = isConnectedToGold ? 40 : 24; 
                     node.__sprite.color = isConnectedToGold ? 'gold' : 'gold';
                     insertObelisk(node.name, node.html_entity);
                 } else {
@@ -431,41 +429,22 @@ function graphRenderVR(selector) {
             }
 
             Graph
-                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'cyan' : 'whitesmoke')))
-                .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 0.08));
+                .linkColor(link => (highlightedLinks.has(link) ? 'gold' : (link.isGold ? 'cyan' : 'lightcyan')))
+                .linkWidth(link => ((highlightedLinks.has(link) || link.isGold) ? 3 : 1));
         })
-        .linkColor("whitesmoke")
-        .linkWidth(.08)
-        .linkDirectionalParticleColor('blue')
-        .linkOpacity(link => link.isGold ? 1 : 0.06);
 
     let isSimulationStable = false;
 
-    Graph.d3Force('charge').strength(-333);
-    Graph.d3Force('link').distance(555);
-    Graph.d3Force('center').strength(0.0777);
-    Graph.cooldownTime(2250);
+    Graph.d3Force('charge').strength(-111);
+    Graph.d3Force('link').distance(333);
+    Graph.d3Force('center').strength(0.07);
+    Graph.cooldownTime(3333);
 
     setTimeout(function(){
         VRBtn();
     }, 500)
 
     const sceneEl = container.querySelector('a-scene');
-
-    if (sceneEl) {
-        const bindRaycaster = () => {
-            setTimeout(() => {
-                window.dispatchEvent(new Event('resize'));
-                enableMouseRaycaster(sceneEl);
-            }, 100);
-        };
-
-        if (sceneEl.hasLoaded) {
-            bindRaycaster();
-        } else {
-            sceneEl.addEventListener('loaded', bindRaycaster);
-        }
-    }
 }
 
 const VR_BTN_SELECTOR = ".a-enter-vr-button";
@@ -488,7 +467,7 @@ function VRBtn(graphSelector = ".node_graph") {
   return vrBtn;
 }
 
-
+/*
 function enableMouseRaycaster(sceneEl) {
     const cameraEl = sceneEl.querySelector('[camera]') || (sceneEl.camera && sceneEl.camera.el);
     if (!cameraEl) return;
@@ -519,7 +498,7 @@ function enableMouseRaycaster(sceneEl) {
     if (cursorComp && cursorComp.updateCanvasBounds) {
         cursorComp.updateCanvasBounds();
     }
-}
+}*/
 
 let isRoutingNode = false;
 

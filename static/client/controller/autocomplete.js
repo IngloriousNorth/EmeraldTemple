@@ -1,4 +1,4 @@
-function headerAutocomplete(){
+function asideAutocomplete(){
     $(document).keyup(function(e) {
         if (e.key === "Escape") {
             $(".autosuggestBox").hide();

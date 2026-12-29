@@ -1,9 +1,30 @@
+function assertTorrentButtons(){
+   $(document).off("click", "#torrent_infoHash").on("click", "#torrent_infoHash", function (e) {
+        e.preventDefault();
+        const infoHash = $(this).data("infohash");
+        if (!infoHash) {
+            console.warn("No data-infohash attribute found on this element.");
+            return;
+        }
+        navigator.clipboard.writeText(infoHash)
+            .then(() => {
+                const $el = $(this);
+                const originalText = $el.text();
+                $el.text("Copied").css("color", "#03fc7c");
+                setTimeout(() => {
+                    $el.text(originalText).css("color", "darkgoldenrod");
+                }, 2000);
+            })
+            .catch(err => console.error("Failed to copy to clipboard:", err));
+    });
 
-
-function assertGraphParamsPendingReset(){
-  $("a TEMPLE.torrents").on("click", function(){
-    resetGraphParams();
-  })
+    $(document).off("click", "a.webtorrent").on("click", "a.webtorrent", async function (e) {
+        e.preventDefault();
+        const d = this.dataset;
+        $(this).text("Connecting...").css("background", "lightseagreen");
+        $(this).css("border", "5px dotted goldenrod");
+        DL(d.infohash);
+    });
 }
 
 function resolveCoverUrl(record, sourceUuid, defaultImg) {
@@ -191,201 +212,6 @@ function formatAPACitationHTML(record, edition_torrent) {
 
 function assertAPACitation(record, edition_torrent) {
   return stripHtmlToPlainText(formatAPACitationHTML(record, edition_torrent));
-}
-
-
-function assertGraphSearch(){
-  $("#adv_all").prop("checked", false);
-  $("#adv_any").prop("checked", true)
-  
-  if(TEMPLE.paramREC() && TEMPLE.paramREC().all === "true"){
-    
-    $("#adv_all").prop("checked", true);
-    $("#adv_any").prop("checked", false);
-  }
-  else{
-    $("#adv_all").prop("checked", false);
-    $("#adv_any").prop("checked", true);
-  }
-  $("#adv_title").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().title
-      ? decodeURIComponent(TEMPLE.paramREC().title)
-      : ""
-  );
-  $("#adv_author").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().author
-      ? decodeURIComponent(TEMPLE.paramREC().author)
-      : ""
-  );
-  $("#adv_classes").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().classes
-      ? decodeURIComponent(TEMPLE.paramREC().classes) === "undefined"
-        ? ""
-        : decodeURIComponent(TEMPLE.paramREC().classes).replace(/['"]+/g, "")
-      : ""
-  );
-
-  $("#adv_publisher").val(
-
-    TEMPLE.paramREC() && TEMPLE.paramREC().publisher
-      ? toTitleCase(decodeURIComponent(TEMPLE.paramREC().publisher))
-      : ""
-  );
-  $("#adv_type").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().type ? TEMPLE.paramREC().type : ""
-  );
-  $("#adv_media").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().media
-      ? TEMPLE.paramREC().media
-      : ""
-  );
-  $("#adv_format").val(
-    TEMPLE.paramREC() && TEMPLE.paramREC().format
-      ? TEMPLE.paramREC().format
-      : ""
-  );
-}
-
-function assertAdvSearchUI(){
- // $.get("/advanced_search_ui", function (data) {
-    $("#adv_type").empty();
-    $("#adv_type").append("<option value='all'>All Types</option>");
-    $("#adv_media").empty();
-    $("#adv_media").append("<option value='all'>All Media</option>");
-    $("#adv_format").empty();
-    $("#adv_format").append("<option value='all'>All Formats</option>");
-    $("#adv_res").empty();
-    $("#adv_res").append("<option value='all'>All Resolutions</option>")
-    if(TEMPLE.paramREC() && TEMPLE.paramREC().all === "true"){
-      $("#adv_all").prop("checked", true);
-      $("adv_any").prop("checked", false);
-
-    }
-    else{
-      $("adv_any").prop("checked", true);
-      $("#adv_all").prop("checked", false);
-    }
-    types.forEach(function (val) {
-      var option = document.createElement("option");
-      $(option).val(val);
-      $(option).text(decodeEntities(decodeEntities(val)));
-      $("#adv_type").append(option);
-      if (TEMPLE.paramREC() && TEMPLE.paramREC().type) {
-        $("#adv_type").val(TEMPLE.paramREC() ? TEMPLE.paramREC().type : "");
-      }
-    });
-    media.forEach(function (val) {
-      var option = document.createElement("option");
-      $(option).val(val);
-      $(option).text(decodeEntities(decodeEntities(val)));
-      $("#adv_media").append(option);
-      if (TEMPLE.paramREC() && TEMPLE.paramREC().media) {
-        $("#adv_media").val(TEMPLE.paramREC() ? TEMPLE.paramREC().media : "");
-      }
-    });
-    formats.forEach(function (val) {
-      var option = document.createElement("option");
-      $(option).val(val);
-      $(option).text(decodeEntities(decodeEntities(val)));
-      $("#adv_format").append(option);
-      if (TEMPLE.paramREC() && TEMPLE.paramREC().format) {
-        $("#adv_format").val(
-          TEMPLE.paramREC() ? TEMPLE.paramREC().format : ""
-        );
-
-      }
-    });
-
-    video_resolutions.forEach(function(val){
-      var option = document.createElement("option");
-      $(option).val(val);
-      $(option).text(decodeEntities(decodeEntities(val)));
-      $("#adv_res").append(option);
-    })
-
-    music_resolutions.forEach(function(val){
-        var option2 = document.createElement("option");
-        $(option2).val(val);
-        $(option2).text(decodeEntities(decodeEntities(val)));
-        $("#adv_res").append(option2);
-      })
-  //});
-    var option = document.createElement("option");
-    $(option).val("Digital");
-    $(option).text("Digital");
-    $("#adv_res").append(option);
-    var option2 = document.createElement("option");
-    $(option2).val("Scan");
-    $(option2).text("Scan");
-    $("#adv_res").append(option2);
-    if (TEMPLE.paramREC() && TEMPLE.paramREC().res) {
-        $("#adv_res").val(TEMPLE.paramREC().res);
-    }
-}
-
-function assertAdvButton() {
-  return;
-  const modal = document.getElementById("adv-search-modal");
-  const backdrop = modal.querySelector(".adv-modal-backdrop");
-  const closeBtn = modal.querySelector(".adv-modal-close");
-  const searchBtn = document.getElementById("adv-search-btn");
-
-  function openModal() {
-    modal.hidden = false;                 // make it available in the DOM
-    $(modal).stop(true, true).hide().fadeIn(250); // fade in
-  }
-
-  function closeModal() {
-    $(modal).stop(true, true).fadeOut(200, function () {
-      modal.hidden = true;                // fully hide after fade finishes
-    });
-  }
-
-  // Open on #road click
-  $("#road").on("click", function (e) {
-    e.preventDefault();
-    openModal();
-  });
-
-  // Close handlers
-  backdrop.addEventListener("click", closeModal);
-  closeBtn.addEventListener("click", closeModal);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !modal.hidden) closeModal();
-  });
-
-  // Search on button click
-  searchBtn.addEventListener("click", function () {
-    walkGraph();
-    closeModal();
-  });
-
-  // Search on Enter in any field inside the modal
-  modal.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      walkGraph();
-      closeModal();
-    }
-  });
-}
-
-function getWebseedRootUrl(webseed) {
-  var raw = Array.isArray(webseed) ? webseed.find(Boolean) : webseed;
-  if (!raw) return "";
-
-  var normalized = typeof decodeWebseedThreeTimes === "function"
-    ? decodeWebseedThreeTimes(raw)
-    : String(raw).trim();
-
-  if (!normalized) return "";
-
-  try {
-    return new URL(normalized).origin;
-  } catch (_) {
-    var match = normalized.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]+/);
-    return match ? match[0] : "";
-  }
 }
 
 function assertTr(record, edition_torrent, apaHtml){

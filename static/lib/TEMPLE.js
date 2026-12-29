@@ -1,8 +1,3 @@
-$(document).on("TEMPLE", function() {
-    let page = TEMPLE.pageREC();
-    TEMPLE.render(page);
-});
-
 var TEMPLE = {
     _dir: "client/partials",
     _fade: false,
@@ -52,13 +47,16 @@ var TEMPLE = {
 
         window.addEventListener("popstate", () => {
             const routeURL = that._resolveRouteURL(window.location.href);
-            const target = that.pageREC();
-            const paramsChanged = that.currentURL.search !== routeURL.search || that.currentURL.hash !== routeURL.hash;
+            const target = that.pageREC() || that._default;
+            const paramsChanged =
+                that.currentURL.search !== routeURL.search ||
+                that.currentURL.hash !== routeURL.hash;
+
             that._fromBack = true;
             that.currentURL = routeURL;
 
             if (that.currentPage !== target || paramsChanged) {
-                $(document).trigger("TEMPLE");
+                that.render(target);
             } else {
                 that.helm(target, { fromBack: true });
             }
@@ -68,7 +66,7 @@ var TEMPLE = {
         var startingPage = currentHash || that._default;
         this._page = startingPage;
 
-        $(document).trigger("TEMPLE");
+        that.render(startingPage);
         that.DOM();
         if (cb) cb();
     },
@@ -76,31 +74,20 @@ var TEMPLE = {
     route: function(origin = window.location.hash) {
         const routeURL = this._resolveRouteURL(origin);
         const targetHref = routeURL.pathname + routeURL.search + routeURL.hash;
-        const urlChanged = this.currentURL.href !== routeURL.href;
+        const page = this._link_rec(origin).path || this._default;
 
         history.pushState({ path: targetHref }, "", targetHref);
         this.currentURL = routeURL;
+        this._page = page;
 
-        if (urlChanged) {
-            $(document).trigger("TEMPLE");
-        } else {
-            const page = this._link_rec(origin).path || this._default;
-            this.render(page);
-        }
+        this.render(page);
     },
 
-    routeParams: function(newAnchor) {
-        const currentHash = window.location.hash;
-        const paramIndex = currentHash.indexOf("?");
-        const params = paramIndex !== -1 ? currentHash.substring(paramIndex) : "";
-        const base = newAnchor.startsWith("#") ? newAnchor : `#${newAnchor}`;
-
-        this.route(base + params);
-    },
 
     render: function(page) {
         var that = this;
         if (!page) page = this._default;
+        this._page = page;
 
         this._pages.forEach(p => $("div." + p).hide());
 
@@ -120,29 +107,15 @@ var TEMPLE = {
             });
         }
     },
-
-    helm: function(targetPage, options = {}) {
-        this.currentPage = targetPage;
-
-        this._helm.forEach((item) => {
-            if (item.page === targetPage) {
-                item.fn(targetPage, options);
-            }
-        });
-    },
-
     DOM: function() {
         var that = this;
         if (this._isBound) return;
 
         $(document).off("click", "a.TEMPLE").on("click", "a.TEMPLE", function(e) {
-            const $target = $(this);
-            const href = $target.attr("href");
-
-            if (!href || href === "#" || href.includes("undefined")) return;
-
             e.preventDefault();
             e.stopImmediatePropagation();
+
+            const $target = $(this);
 
             var path = that._path($target);
             var params = that._params($target);
@@ -155,6 +128,15 @@ var TEMPLE = {
         this._isBound = true;
     },
 
+    helm: function(targetPage, options = {}) {
+        this.currentPage = targetPage;
+
+        this._helm.forEach((item) => {
+            if (item.page === targetPage) {
+                item.fn(targetPage, options);
+            }
+        });
+    },
     pageREC: function() {
         return this._link_rec(window.location.hash).path;
     },
@@ -162,47 +144,6 @@ var TEMPLE = {
     pageSet: function(page) {
         this._page = page;
     },
-
-    paramREM: function(param) {
-        if (!this.paramREC() || !(param in this.paramREC())) {
-            return;
-        }
-        const parts = window.location.hash.split("?");
-        const pathPart = parts[0];
-        const searchPart = parts[1] || "";
-
-        const params = new URLSearchParams(searchPart);
-        params.delete(param);
-
-        const newQuery = params.toString();
-        const newHash = pathPart + (newQuery ? "?" + newQuery : "");
-        const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + newHash;
-
-        window.history.replaceState(null, "", newUrl);
-        this._syncCurrentURL();
-    },
-
-    paramSET: function(kvPairs, createNewEntry = false) {
-        const parts = window.location.hash.split("?");
-        const pathPart = parts[0] || "#";
-        const searchPart = parts[1] || "";
-        const params = new URLSearchParams(searchPart);
-
-        for (const [key, value] of Object.entries(kvPairs)) {
-            params.set(key, value);
-        }
-        const queryString = params.toString().replace(/\+/g, "%20");
-        const newHash = pathPart + "?" + queryString;
-        const newUrl = window.location.origin + window.location.pathname + newHash;
-
-        if (createNewEntry) {
-            window.history.pushState({ path: newUrl }, "", newUrl);
-        } else {
-            window.history.replaceState({ path: newUrl }, "", newUrl);
-        }
-        this._syncCurrentURL();
-    },
-
     paramREC: function() {
         var search = window.location.hash.split("?")[1];
         if (!search) return undefined;
@@ -228,7 +169,44 @@ var TEMPLE = {
         });
         return result;
     },
+    paramREM: function(param) {
+        if (!this.paramREC() || !(param in this.paramREC())) {
+            return;
+        }
+        const parts = window.location.hash.split("?");
+        const pathPart = parts[0];
+        const searchPart = parts[1] || "";
 
+        const params = new URLSearchParams(searchPart);
+        params.delete(param);
+
+        const newQuery = params.toString();
+        const newHash = pathPart + (newQuery ? "?" + newQuery : "");
+        const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + newHash;
+
+        window.history.replaceState(null, "", newUrl);
+        this._syncCurrentURL();
+    },
+    paramSET: function(kvPairs, createNewEntry = false) {
+        const parts = window.location.hash.split("?");
+        const pathPart = parts[0] || "#";
+        const searchPart = parts[1] || "";
+        const params = new URLSearchParams(searchPart);
+
+        for (const [key, value] of Object.entries(kvPairs)) {
+            params.set(key, value);
+        }
+        const queryString = params.toString().replace(/\+/g, "%20");
+        const newHash = pathPart + "?" + queryString;
+        const newUrl = window.location.origin + window.location.pathname + newHash;
+
+        if (createNewEntry) {
+            window.history.pushState({ path: newUrl }, "", newUrl);
+        } else {
+            window.history.replaceState({ path: newUrl }, "", newUrl);
+        }
+        this._syncCurrentURL();
+    },
     _link_rec: function(origin) {
         var parts = origin.split("?");
         var pathPart = parts[0].split("#");
@@ -241,7 +219,8 @@ var TEMPLE = {
     _visible_page: function(path) {
         if (!path) path = this._default;
         var target = $("div." + path);
-        this._fade ? target.fadeIn(this._fadeTime) : target.show();
+        const fadeTime = this._fadeTime || 1000;
+        this._fade ? target.fadeIn(fadeTime) : target.show();
     },
 
     _invisible_page: function(page) {
