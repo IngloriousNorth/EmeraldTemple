@@ -91,7 +91,7 @@ aside{
   border-top:50px solid orangered !important;
   border-collapse:collapse;
   border-bottom:23px dotted lightseagreen;
-  
+
 }
 
 #hieroglyph{
@@ -118,6 +118,7 @@ aside{
 
 .selectArea{
   width:232px !important;
+  margin:0 auto;
   margin-top:33px;
   border-left:2px solid darkgoldenrod;
   border-right:2px solid darkgoldenrod;
