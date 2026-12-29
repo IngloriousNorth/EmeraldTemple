@@ -88,8 +88,3 @@ function updateTitleUI(name, label) {
     TEMPLE.DOM();
   
 }
-
-function assertButtonTab(){
-    $(".graph_search").show();
-    $("#mermaid").show();
-}

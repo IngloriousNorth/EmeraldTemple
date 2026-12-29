@@ -180,11 +180,6 @@ function initializeTorrents(table ,cb) {
                 const infoHash = $(this).data("infohash");
                 $.post("/rev/" + infoHash)
             })
-
-            assertNodeNameFromData()
-            if (TEMPLE.pageREC() === "node") {
-                assertButtonTab();
-            }
             
         }
     })

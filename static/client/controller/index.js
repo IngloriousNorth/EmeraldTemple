@@ -9,68 +9,59 @@ const config = {
         {
             page: "sources",
             fn: function(page, { fromBack = false } = {}) {
-                setTimeout(function(){
+                if(!fromBack)
+                    initializeTorrents("sources", ()=>{});
+                else
                     $("h2 a").text("Sources").css("color", "blue")
-                },333)
-
-                if (fromBack && $.fn.DataTable.isDataTable("#sources")) {
-                    return;
-                }
-                initializeTorrents("sources", ()=>{});
-
-
             }
         },
         {
             page: "top10",
             fn: function(page, {fromBack = false} = {}) {
-                //TEMPLE evt is called BEFORE HELM
-                //takes a few ms to catch evt (?)
-                setTimeout(function(){
-                    $("h2 a").text("Top 10").css("color", "silver")
-                },333)
+                if(!fromBack){
+                    initializeTorrents("day", function(){
+                    });  
+                    initializeTorrents("week", function(){
 
-                if (fromBack && $.fn.DataTable.isDataTable("#day")) {
-                    return;
+                    });
+                    initializeTorrents("month", function(){
+
+                    });
+                    initializeTorrents("year", function(){
+
+                    });
+                    initializeTorrents("alltime", function(){
+
+                    })
                 }
-
-                initializeTorrents("day", function(){
-                });  
-                initializeTorrents("week", function(){
-
-                });
-                initializeTorrents("month", function(){
-
-                });
-                initializeTorrents("year", function(){
-
-                });
-                initializeTorrents("alltime", function(){
-
-                })
+                else{
+                    $("h2 a").text("Top 10").css("color", "silver");
+                }
+                
 
             }
         },
         {
             page: "node",
             fn: function(page, {fromBack = false} = {}) {
-
-                if (fromBack && $.fn.DataTable.isDataTable("#node")) {
-                    return;
-                }
-                removeGraph(".node_graph");
-
-                assertGraph();
-                initializeGraph();
-                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().uuid) {
-                    TEMPLE.route("#torrents");
-                    return;
-                }  
-                initializeTorrents("node", function(){
-
-                });
+                if (!fromBack) {
+                    removeGraph(".node_graph");
                 
-                processGlyph();        
+                    assertGraph();
+                    initializeGraph();
+                    processGlyph();        
+
+                    if (!TEMPLE.paramREC() || !TEMPLE.paramREC().uuid) {
+                        TEMPLE.route("#torrents");
+                        return;
+                    }  
+                    initializeTorrents("node", ()=>{
+                        assertNodeNameFromData();
+                    })
+                }
+                else{
+                    assertNodeNameFromData();
+                }
 
             }
         },
@@ -79,30 +70,27 @@ const config = {
             fn: function(page, {fromBack = false} = {}) {
 
 
-                setTimeout(function(){
-                    switch(TEMPLE.paramREC().ward){
-                        case "authors":
-                            $("h2 a").text("People").css("color", "gold");
-                            break;
-                        case "classes":
-                            $("h2 a").text("Classes").css("color", "cyan");
-                            break;
-                        case "publishers":
-                            $("h2 a").text("Publishers").css("color", "palevioletred");
-                            break;
-                    }
-                },333)
-                
-                if (fromBack && $.fn.DataTable.isDataTable("#set")) {
-                    return;
+            function setH2(){
+                switch(TEMPLE.paramREC().ward){
+                    case "authors":
+                        $("h2 a").text("People").css("color", "gold");
+                        break;
+                    case "classes":
+                        $("h2 a").text("Classes").css("color", "cyan");
+                        break;
+                    case "publishers":
+                        $("h2 a").text("Publishers").css("color", "palevioletred");
+                        break;
                 }
-                if (!TEMPLE.paramREC() || !TEMPLE.paramREC().ward) {
-                    TEMPLE.route("#torrents");
-                    return;
-                }  
-                crossWard(function(){
+            }
                     
-                });
+            if(!fromBack){
+                crossWard(()=>{
+                    setH2();
+                })
+            }
+            else{
+                setH2();
             }
         },      
 
