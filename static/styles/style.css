@@ -2582,6 +2582,15 @@ div.TEMPLE.webtorrent{
   overflow-x:auto !important;
 }
   
+  .titleBreak{
+    padding-top:15px;
+
+  }
+
+  .titleBreak a{
+    font-size:33px !important;
+  }
+
   .tableHeading span, .tableHeading a{
     font-size:14px;
   }
