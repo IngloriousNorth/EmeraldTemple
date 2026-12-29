@@ -90,6 +90,8 @@ aside{
   border-left:24px solid lightcyan !important;
   border-top:50px solid orangered !important;
   border-collapse:collapse;
+  border-bottom:23px dotted lightseagreen;
+  
 }
 
 #hieroglyph{
@@ -180,7 +182,6 @@ aside input::placeholder, aside input{
   border-left:2px solid darkgoldenrod;
   border-right:2px solid darkgoldenrod;
   font-family:"Cinzel Decorative", system-ui;
-  border-bottom:23px dotted lightseagreen;
 }
 
 .glyphs:first-child{
