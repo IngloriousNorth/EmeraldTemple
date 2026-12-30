@@ -216,8 +216,9 @@ aside input::placeholder, aside input{
   text-shadow:1px 1px lightgoldenrodyellow !important;
 }
 
+/* why is this necessary? */
 .tabs li a:first-child:hover{
-  color:hotpink !important;
+  color:palegoldenrod !important;
 }
 
 .tabs input{
@@ -884,9 +885,6 @@ a.sources{
   z-index:9997;
   padding:55px 0px 55px 0px;
 }
-
-
-
 
 h2{
   display:block;
@@ -1783,7 +1781,7 @@ a.source, a.author{
 }
 
 a.TEMPLE:hover{
-  color:hotpink !important;
+  color:palegoldenrod !important;
 }
 
 .ui-menu .ui-menu-item-wrapper.ui-state-active {
@@ -2399,7 +2397,6 @@ h1{
     margin:0 auto;
     display:block;
     top:0px;
-    z-index:9999;
     text-align:center;
     background:transparent;
   }
@@ -2510,7 +2507,7 @@ h1{
 
   aside{
     display:none;
-    z-index:9998 !important;
+    z-index:9999 !important;
     position:fixed !important;
   }
 

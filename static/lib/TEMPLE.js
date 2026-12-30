@@ -83,7 +83,6 @@ var TEMPLE = {
         this.render(page);
     },
 
-
     render: function(page) {
         var that = this;
         if (!page) page = this._default;
@@ -95,18 +94,23 @@ var TEMPLE = {
         const fromBack = Boolean(that._fromBack);
         that._fromBack = false;
 
-        if ($targetDiv.children().length > 0) {
+        const finishRender = function() {
             that._visible_page(page);
             that.helm(page, { fromBack });
+            $(document).trigger("TEMPLE", [page, { fromBack, url: that.currentURL }]);
+        };
+
+        if ($targetDiv.children().length > 0) {
+            finishRender();
         } else {
             var fileTarget = page + ".html";
             $.get(this._dir + "/" + fileTarget, function(data) {
                 $targetDiv.html(data);
-                that._visible_page(page);
-                that.helm(page, { fromBack });
+                finishRender();
             });
         }
     },
+
     DOM: function() {
         var that = this;
         if (this._isBound) return;
@@ -137,6 +141,7 @@ var TEMPLE = {
             }
         });
     },
+
     pageREC: function() {
         return this._link_rec(window.location.hash).path;
     },
@@ -144,6 +149,7 @@ var TEMPLE = {
     pageSet: function(page) {
         this._page = page;
     },
+
     paramREC: function() {
         var search = window.location.hash.split("?")[1];
         if (!search) return undefined;
@@ -169,6 +175,7 @@ var TEMPLE = {
         });
         return result;
     },
+
     paramREM: function(param) {
         if (!this.paramREC() || !(param in this.paramREC())) {
             return;
@@ -187,6 +194,7 @@ var TEMPLE = {
         window.history.replaceState(null, "", newUrl);
         this._syncCurrentURL();
     },
+
     paramSET: function(kvPairs, createNewEntry = false) {
         const parts = window.location.hash.split("?");
         const pathPart = parts[0] || "#";
@@ -207,6 +215,7 @@ var TEMPLE = {
         }
         this._syncCurrentURL();
     },
+
     _link_rec: function(origin) {
         var parts = origin.split("?");
         var pathPart = parts[0].split("#");
