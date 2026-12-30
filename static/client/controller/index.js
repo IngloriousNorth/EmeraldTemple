@@ -149,6 +149,7 @@ function go() {
 
         //uses document.on so the event is caught regardless of DT recs
         assertTorrentButtons();
+        assertWTButton();
 
         TEMPLE.initialize(config, ()=>{
             console.info("And let this be our fundamental principle: for the receiving of information with ease, is naturally pleasing... -- Aristotle")

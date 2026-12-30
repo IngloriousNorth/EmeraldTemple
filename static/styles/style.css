@@ -365,7 +365,7 @@ aside input::placeholder, aside input{
 }
 
 .node_graph{
-  border-bottom:33px solid DIMGRAY !important;
+  border-bottom:40px solid palegoldenrod !important;
   border-bottom-left-radius:47px;
   border-bottom-right-radius:32px;
   height:300px !important;
@@ -2118,14 +2118,14 @@ body{
 .torrentsTable thead th{
   background:linear-gradient(silver, #777, slategray) !important;
   border-bottom:none !important;
-  box-shadow:none !important;
+  box-shadow:2px 2px 2px seagreen !important;
   font-family:"Cinzel Decorative", sans-serif !important;
   font-size:16px !important;
   font-weight:bold;
-  text-shadow:1px 1px coral !important;
+  text-shadow:1px 1px black !important;
   text-align:left !important;
   box-shadow:6px 0px -9px goldenrod !important;
-  border-bottom:2px dotted whitesmoke;
+  border-bottom:3px dotted silver;
   position:relative;
   z-index:9998;
   color:whitesmoke !important;
@@ -2134,7 +2134,7 @@ body{
 .torrentsTable td{
   color:dimgray;
   text-align:left;
-  background: lightcyan !important;
+  background: gold !important;
   padding:16px 0 16px 0 !important;
   font-size:22px !important;
   font-family: "Jersey 15", sans-serif !important;
@@ -2850,7 +2850,7 @@ div.TEMPLE.webtorrent{
     border-spacing: 0; /* Prevents gaps between cells when separate */
     box-shadow: 2px 3px 2px lightgoldenrodyellow;
 
-    border:3px dotted seagreen !important;
+    border:3px dotted gold !important;
     /* 2. Set your border radius */
     border-radius: 14px; 
     /* 3. Clip any children (like the table header background) to the curve */
