@@ -2049,8 +2049,8 @@ table.dataTable > thead > tr > th:not(.torrentsTable th)::after {
 }
 
 table.dataTable tr.dtrg-group th{
-  background:linear-gradient(135deg, palegoldenrod, #03fc6c);
-  box-shadow:2px 2px 4px silver;
+  background:linear-gradient(90deg, palegoldenrod, #03fc8c);
+  box-shadow:2px 2px 4px goldenrod;
   padding-top:33px;
   padding-bottom:33px;
   padding-left:7px;
