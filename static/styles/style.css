@@ -130,7 +130,7 @@ aside{
   box-sizing: border-box;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 4px dotted gold;
+  border: 4px dotted goldenrod;
   font-family:"Cinzel Decorative", sans-serif;
   text-shadow:1px 1px #777;
   background: linear-gradient(palegoldenrod, goldenrod, darkgoldenrod);
@@ -141,7 +141,7 @@ aside{
   font-size:14px;
   margin:0 auto;
   margin-top:5px;
-  box-shadow:2px 2px 2px cyan;
+  box-shadow:2px 2px 2px gold;
 }
 
 .selectArea select option{
@@ -712,7 +712,7 @@ a.sources{
 
 .dt-container{
   position:absolute !important;
-  z-index:9997;
+  z-index:1;
   padding-top:100px;
   padding-bottom:100px;
   background:orangered;
@@ -883,6 +883,7 @@ a.sources{
   text-align:center;
   position:relative;
   z-index:9997;
+
   padding:55px 0px 55px 0px;
 }
 
@@ -1530,7 +1531,7 @@ h1 a, h1 a:visited{
 }
 
 .titleBreak{
-  z-index:9998;
+  z-index:9997;
   position:absolute;
   top:33px;
 }
@@ -2140,7 +2141,7 @@ body{
 
 .dt-container .dt-processing {
   position: absolute;
-  z-index: 10000;
+  z-index: 1;
 }
 
 .apa-text{
@@ -2357,6 +2358,17 @@ div.upload{
     overflow-x:hidden;
   }
 
+  /* aside */
+  .glyphs, .tabs, .selectArea{
+    width:88% !important;
+  }
+
+  .tabs{
+    display: grid;
+    justify-items: center;
+    list-style: none;
+  }
+
   .torrentClasses a{
     padding-top:5px;
     padding-bottom:0px;
@@ -2507,7 +2519,7 @@ h1{
 
   aside{
     display:none;
-    z-index:9999 !important;
+    z-index:9998 !important;
     position:fixed !important;
   }
 
