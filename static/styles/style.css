@@ -2350,8 +2350,8 @@ div.upload{
 }
 
 .webtorrent .titleBreak{
-  padding-top:33px;
-  padding-bottom:33px;
+  padding-top:33px !important;
+  padding-bottom:33px !important;
   top:0;
   position:relative;
 }
