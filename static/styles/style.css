@@ -425,10 +425,6 @@ body.is-seed .show-leech {
    display: none;
 }
 
-div.webtorrent{
-
-}
-
 /* Ensure the parent containers expand to full height */
 div.webtorrent,
 .output {
@@ -523,10 +519,6 @@ label{
 .grid_1 input:not(.copyright){
   height:25px;
   font-size:16px;
-}
-
-.webtorrent .output:not(.webtorrent .output:first-child){
-  margin-top:45px;
 }
 
 .file-entry:has(embed) {
@@ -884,7 +876,7 @@ a.sources{
   position:relative;
   z-index:9997;
 
-  padding:55px 0px 55px 0px;
+  padding:0px !important;
 }
 
 h2{
@@ -2002,6 +1994,10 @@ header{
 
 }
 
+.file-entry:first-child{
+  margin-top:55px;
+}
+
 .torrentsTable td{
   border-bottom:1px solid silver;
 }
@@ -2353,10 +2349,20 @@ div.upload{
   width:calc(100% - 10px);
 }
 
+.webtorrent .titleBreak{
+  padding-top:33px;
+  padding-bottom:33px;
+  top:0;
+  position:relative;
+}
+
 @media only screen and (max-width: 1079px) {
   body, div.TEMPLE{
     overflow-x:hidden;
   }
+
+  /*whoops */
+  /* why was i thinking of mobile? */
 
   /* aside */
   .glyphs, .tabs, .selectArea{

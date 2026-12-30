@@ -1624,7 +1624,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
 
        if(torrent.infoHash){
             query += 'MATCH (s:Source {uuid : $uniqueID}) ' +
-            "SET s.name = $title, s.adjDate = $adjDate, s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
+            "SET s.name = $title, s.type = $type, s.adjDate = $adjDate, s.updated = toFloat(TIMESTAMP()), s.top10 = DATETIME(), s.coverUrl = $coverUrl " +
             'WITH s ' +
             'FOREACH( ' + 
               'class IN $classes | MERGE (c:Class {name : class}) ' +
@@ -1658,6 +1658,7 @@ app.post("/upload/:uuid", requireValidInfoHash, check("APA").trim().escape(), ch
       params["classes"] = classes;
       params["uniqueID"] = he.encode(req.params.uuid);
       params["name"] = he.encode(req.body.title)
+      params["type"] = he.encode(req.body.type)
       params["adjDate"] = adjDate;
       params["classes"] = classes;
       params["sourceTitle"] = he.encode(req.body.title)
