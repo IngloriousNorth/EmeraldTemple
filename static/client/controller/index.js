@@ -60,6 +60,8 @@ const config = {
                 }
                 else{
                     assertNodeNameFromData();
+                    processGlyph();
+                    
                 }
             }
         },

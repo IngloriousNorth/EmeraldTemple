@@ -10,7 +10,7 @@ function insertTableData(data){
 	tableData = data;
 }
 
-const types = ["Nonfiction", "Fiction", "Spiritual", "Journal Article", "Play", "Textbook", "Poetry", "Short Story", "Essay", "Lecture", "Letter", "Children's Book", "Classical Music", "Renaissance Art", "Documentary"]
+const types = ["Nonfiction", "Fiction", "Spiritual", "Journal Article", "Play", "Textbook", "Poetry", "Short Story", "Essay", "Lecture", "Letter", "Children's Book", "Opera", "Classical Music", "Renaissance Art", "Documentary"]
 const media = ["Ebook", "Audiobook", "Sheet Music", "Performance", "Painting", "Video Short", "Feature Film"]
 const formats = ["PDF", "mp3", "FLAC", "JPEG", "png", "mkv", "mp4"]
 const music_resolutions = ["Unknown kbps", "64kbps", "128kbps", "192kbps", "VBR", "320kbps", "CD", "Vinyl"]

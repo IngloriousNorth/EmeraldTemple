@@ -259,7 +259,7 @@ function ensureUploadModal() {
 
 		<div class="upload-modal-dialog">
 			<div class="upload-modal-header">
-				<div id="uploadHeading"><a href="#upload">Upload</a></div>
+				<div id="uploadHeading"><a href="#upload">Public Domain Upload</a></div>
 				<button type="button" id="closeUploadModalBtn" class="upload-modal-close" aria-label="Close">&times;</button>
 			</div>
 			<div id="errorsDiv"></div>
@@ -545,7 +545,7 @@ function seedUploadFiles(fileList) {
 			uploadModel.torrent.name = torrent.name;
 			uploadModel.torrent.infoHash = torrent.infoHash;
 			uploadModel.torrent.rawBytes = rawBytes;
-			uploadModel.torrent.hex = rawBytes ? hex(rawBytes) : "";
+			uploadModel.torrent.hex = rawBytes ? hex(rawBytes) : "";w
 
 			renderTorrentLinks(uploadModel.torrent);
 		});
